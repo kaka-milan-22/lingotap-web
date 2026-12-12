@@ -1,0 +1,39 @@
+{
+  "name": "lingotap-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build && node scripts/headers.mjs",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "test:seo": "node scripts/seo.mjs",
+    "audit:lh": "node scripts/lighthouse.mjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@lucide/astro": "^1.90.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "cheerio": "^1.2.0",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^13.8.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "serve-handler": "^6.1.8",
+    "typescript": "^5.9.3"
+  }
+}

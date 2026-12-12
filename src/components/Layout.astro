@@ -1,0 +1,250 @@
+---
+import { Moon, Sun, Menu } from "@lucide/astro";
+import Head from "./Head.astro";
+import Install from "./Install.astro";
+import Languages from "./Languages.astro";
+import Social from "./Social.astro";
+import {
+  langs,
+  path,
+  guideLang,
+  profile,
+  repo,
+  x,
+  install,
+  origin,
+  type Lang,
+} from "../lib/site";
+import { copy } from "../lib/copy";
+import "../styles/site.css";
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  slug?: string;
+  alternates?: Lang[];
+  graph?: object[];
+  crumbs?: { label: string; url: string }[];
+  missing?: boolean;
+}
+const {
+    lang,
+    title,
+    description,
+    slug = "",
+    alternates = [...langs],
+    graph = [],
+    crumbs = [],
+    missing,
+  } = Astro.props,
+  t = copy(lang),
+  home = path(lang),
+  guides = path(guideLang(lang), "guides");
+const nav = [
+  [t.features, home + "#features"],
+  [t.how, home + "#how"],
+  [t.faq, home + "#faq"],
+  [t.changes, path(lang, "changelog")],
+];
+const footer = [
+  [
+    t.product,
+    [
+      [t.features, home + "#features"],
+      [t.how, home + "#how"],
+      ["Chrome Web Store", install("footer"), "chrome_store_click"],
+      [t.changes, path(lang, "changelog")],
+    ],
+  ],
+  [
+    t.resources,
+    [
+      [t.guides, guides],
+      [t.faq, home + "#faq"],
+      [t.policy, path(lang, "privacy")],
+      [t.ghRepo, repo, "github_repository_click"],
+      [t.issue, repo + "/issues"],
+    ],
+  ],
+  [
+    t.developer,
+    [
+      [t.about, path(lang, "about")],
+      [t.follow, x, "x_profile_click"],
+      [t.ghProfile, profile, "github_profile_click"],
+      ["IT Tools", "https://tools.kakacn.com", "related_project_click"],
+    ],
+  ],
+] as const;
+const ga = /^G-[A-Z0-9]+$/.test(import.meta.env.PUBLIC_GA_ID || "")
+  ? import.meta.env.PUBLIC_GA_ID
+  : "";
+const canonical = origin + path(lang, slug);
+const schema = missing
+  ? []
+  : [
+      {
+        "@type": "WebPage",
+        "@id": canonical + "#page",
+        url: canonical,
+        name: title,
+        description,
+        inLanguage: lang,
+      },
+      ...graph,
+      ...(crumbs.length
+        ? [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: crumbs.map((c, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: c.label,
+                item: origin + c.url,
+              })),
+            },
+          ]
+        : []),
+    ];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <Head
+      {...{
+        lang,
+        slug,
+        title,
+        description,
+        alternates,
+        graph: schema,
+        missing,
+      }}
+    />
+  </head>
+  <body data-ga={ga} data-copied={t.copied}>
+    <a class="skip" href="#main">
+      {t.skip}
+    </a>
+    <header class="top">
+      <div class="bar wrap">
+        <a class="brand" href={home}>
+          <img src="/logo.png" alt="" width="44" height="44" />
+          LingoTap
+        </a>
+        <nav class="wide-nav" aria-label={t.menu}>
+          {nav.map(([label, url]) => (
+            <a href={url}>{label}</a>
+          ))}
+        </nav>
+        <div class="actions">
+          <div class="header-social">
+            <Social />
+          </div>
+          <div class="header-lang">
+            <Languages {...{ lang, slug, alternates }} />
+          </div>
+          <button class="icon theme" aria-label={t.theme} aria-pressed="false">
+            <Moon class="moon" size={22} />
+            <Sun class="sun" size={22} />
+          </button>
+          <Install lang={lang} position="navbar" />
+          <details class="dropdown mobile-menu">
+            <summary aria-label={t.menu}>
+              <Menu />
+            </summary>
+            <div>
+              {[...nav, [t.guides, guides]].map(([label, url]) => (
+                <a
+                  rel={
+                    url.startsWith("http") ? "noopener noreferrer" : undefined
+                  }
+                  href={url}
+                >
+                  {label}
+                </a>
+              ))}
+              <Social />
+              <Languages {...{ lang, slug, alternates }} />
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      {crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          {crumbs.map((c, i) =>
+            i === crumbs.length - 1 ? (
+              <span aria-current="page">{c.label}</span>
+            ) : (
+              <>
+                <a href={c.url}>{c.label}</a>
+                <span aria-hidden="true">/</span>
+              </>
+            ),
+          )}
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href={home}>
+            <img src="/logo.png" alt="" width="38" height="38" />
+            LingoTap
+          </a>
+          <p>
+            {t.first} {t.second}
+          </p>
+          <Social />
+        </div>
+        {footer.map(([label, links]) => (
+          <details class="footgroup" open>
+            <summary>
+              <h2>{label}</h2>
+            </summary>
+            {links.map((link) => (
+              <a
+                href={link[1]}
+                rel={
+                  link[1].startsWith("http") ? "noopener noreferrer" : undefined
+                }
+                data-event={link.length === 3 ? link[2] : undefined}
+                data-position="footer"
+              >
+                {link[0]}
+              </a>
+            ))}
+          </details>
+        ))}
+      </div>
+      <div class="wrap footbase">
+        <span>
+          © {new Date().getFullYear()} LingoTap. Built by{" "}
+          <a
+            href={profile}
+            data-event="github_profile_click"
+            rel="noopener noreferrer"
+          >
+            Kaka
+          </a>
+          .
+        </span>
+        <Languages {...{ lang, slug, alternates }} />
+        {ga && <button id="analytics-settings">{t.analytics}</button>}
+      </div>
+    </footer>
+    {ga && (
+      <aside class="consent" hidden>
+        <p>{t.consentAsk}</p>
+        <button id="allow">{t.allow}</button>
+        <button id="decline">{t.decline}</button>
+      </aside>
+    )}
+    <p id="notice" role="status" class="notice"></p>
+    <script src="../lib/client.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,172 @@
+---
+import { CirclePlay, Link as LinkIcon, ArrowUpRight } from "@lucide/astro";
+import Layout from "./Layout.astro";
+import Install from "./Install.astro";
+import Demo from "./Demo.astro";
+import { type Lang, origin, store, repo, path, guideLang } from "../lib/site";
+import { copy, faq } from "../lib/copy";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props,
+  t = copy(lang),
+  questions = faq(lang),
+  home = path(lang),
+  media = lang.replace("-", "_");
+const title =
+  lang === "en"
+    ? "LingoTap – Learn English While Browsing | Chrome Extension"
+    : t.first + t.second + " | LingoTap";
+const description =
+  lang === "en"
+    ? "Learn English while browsing with LingoTap. Translate words in context, listen to pronunciation, and save vocabulary with real examples in Chrome."
+    : t.what + " " + t.intro;
+const graph = [
+  {
+    "@type": "WebSite",
+    "@id": origin + "/#website",
+    name: "LingoTap",
+    url: origin + "/",
+  },
+  {
+    "@type": "SoftwareApplication",
+    name: "LingoTap",
+    description: t.what,
+    url: origin + "/",
+    image: origin + "/logo.png",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Desktop operating systems with Google Chrome",
+    downloadUrl: store,
+    author: { "@id": origin + "/about/#person" },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: questions.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+---
+
+<Layout {...{ lang, title, description, graph }}>
+  <section class="hero">
+    <div class="pitch">
+      <h1>
+        {t.first}
+        <em>{t.second}</em>
+      </h1>
+      <p>{t.intro}</p>
+      <div class="ctas">
+        <Install lang={lang} position="hero" />
+        <a href="#demo" class="demo-start watch">
+          <CirclePlay size={25} />
+          {t.watch}
+        </a>
+        <a href="#demo" class="demo-start button try">
+          <CirclePlay size={23} />
+          {t.tryDemo}
+        </a>
+        <button
+          class="copy"
+          data-event="copy_desktop_link"
+          data-copy={origin + home}
+        >
+          <LinkIcon size={17} />
+          {t.copy}
+        </button>
+      </div>
+    </div>
+    <Demo lang={lang} />
+  </section>
+  <section class="how band" id="how">
+    <h2>{t.how}</h2>
+    <ol>
+      {[
+        [t.steps1, t.readStep],
+        [t.steps2, t.meaningStep],
+        [t.steps3, t.saveStep],
+      ].map(([h, p], i) => (
+        <li>
+          <span>0{i + 1}</span>
+          <h3>{h}</h3>
+          <p>{p}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section id="features" class="band editorial">
+    <h2>{t.features}</h2>
+    {[
+      [t.f1, t.providers, t.languages, "02-context"],
+      [t.f2, t.local, t.backup, "04-vocabulary"],
+    ].map(([h, a, b, file], i) => (
+      <article class:list={["spread", { reverse: i === 1 }]}>
+        <div>
+          <h3>{h}</h3>
+          <p>{i ? t.collect : t.context}</p>
+          <p>{a}</p>
+          <p>{b}</p>
+          {!i && <p>{t.speech}</p>}
+          {i === 1 && (
+            <>
+              <Install lang={lang} position="features" />
+              <a class="mobile-action" href={path(guideLang(lang), "guides")}>
+                {t.guides} →
+              </a>
+            </>
+          )}
+        </div>
+        <img
+          loading="lazy"
+          decoding="async"
+          width="800"
+          height="500"
+          src={"/media/" + media + "-" + file + ".webp"}
+          alt={i ? t.steps3 : t.steps2}
+        />
+      </article>
+    ))}
+  </section>
+  <section class="band split">
+    <h2>{t.privacy}</h2>
+    <div>
+      <p>{t.history}</p>
+      <a class="line" href={path(lang, "privacy")}>
+        {t.privacy} <ArrowUpRight size={16} />
+      </a>{" "}
+      ·{" "}
+      <a
+        class="line"
+        rel="noopener noreferrer"
+        href={repo}
+        data-event="github_repository_click"
+      >
+        GitHub
+      </a>
+    </div>
+  </section>
+  <section class="band split" id="faq">
+    <h2>{t.faq}</h2>
+    <div class="faqs">
+      {questions.map((q) => (
+        <details>
+          <summary>
+            {q.question}
+            <span>+</span>
+          </summary>
+          <p>{q.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section class="band guide-promo">
+    <h2>{t.guides}</h2>
+    <a class="line" href={path(guideLang(lang), "guides")}>
+      {t.guides}
+      {guideLang(lang) !== lang ? " (English)" : ""} <ArrowUpRight size={18} />
+    </a>
+  </section>
+</Layout>

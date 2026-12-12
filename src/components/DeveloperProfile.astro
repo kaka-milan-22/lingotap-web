@@ -1,0 +1,300 @@
+---
+import {
+  ArrowUpRight,
+  Blocks,
+  KeyRound,
+  ScanSearch,
+  Terminal,
+} from "@lucide/astro";
+import { copy } from "../lib/copy";
+import { profile, repo, x, type Lang } from "../lib/site";
+interface Props {
+  lang: Lang;
+}
+const t = copy(Astro.props.lang);
+const projects = [
+  {
+    name: "LingoTap",
+    url: repo,
+    description:
+      "Translate a passage in Chrome and keep the words you learn alongside their original sentences.",
+    tags: ["TypeScript", "WXT"],
+    icon: null,
+  },
+  {
+    name: "IT Tools",
+    url: "https://tools.kakacn.com",
+    description:
+      "A browser-based collection of developer utilities for working with text, encodings and network data.",
+    tags: ["Vue 3", "TypeScript"],
+    icon: Blocks,
+  },
+  {
+    name: "AnB",
+    url: profile + "/AnB",
+    description:
+      "A self-hosted secrets vault for AI agents that keeps the master key in a separate daemon.",
+    tags: ["Go", "mTLS"],
+    icon: KeyRound,
+  },
+  {
+    name: "RepoAudit",
+    url: profile + "/repoaudit",
+    description:
+      "Inspect repositories for malicious code, exposed credentials and software supply chain risks.",
+    tags: ["Python", "Static analysis"],
+    icon: ScanSearch,
+  },
+  {
+    name: "kops",
+    url: profile + "/kops",
+    description:
+      "Give Claude Code read-only access to Kubernetes inventory and diagnostics through kubectl.",
+    tags: ["Python", "MCP", "Kubernetes"],
+    icon: Terminal,
+  },
+];
+---
+
+<article class="profile">
+  <header class="profile-header">
+    <img
+      class="profile-avatar"
+      src="/media/kaka.webp"
+      width="100"
+      height="100"
+      alt="Kaka"
+    />
+    <div>
+      <h1>{t.hello}</h1>
+      <p class="role" lang="en">
+        Senior DevOps Engineer &amp; Independent Developer
+      </p>
+      <div class="intro">
+        <p>{t.bio}</p>
+        <p>{t.motivation}</p>
+      </div>
+      <div class="profile-social">
+        {[
+          [t.ghProfile, profile, "github", "github_profile_click"],
+          [t.follow, x, "x", "x_profile_click"],
+        ].map(([label, url, icon, event]) => (
+          <a href={url} data-event={event} rel="noopener noreferrer">
+            <img
+              class="brand-glyph"
+              src={"/brand/" + icon + ".svg"}
+              width="17"
+              height="17"
+              alt=""
+            />
+            {label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </header>
+  <section aria-labelledby="projects-title">
+    <h2 id="projects-title">{t.projects}</h2>
+    <ul class="project-grid">
+      {projects.map(({ name, url, description, tags, icon: Icon }) => (
+        <li>
+          <a
+            class="project-card"
+            href={url}
+            rel="noopener noreferrer"
+            data-event={
+              url === repo ? "github_repository_click" : "related_project_click"
+            }
+            aria-labelledby={"project-" + name.replaceAll(" ", "-")}
+          >
+            <div class="card-head">
+              <span class="project-mark">
+                {Icon ? (
+                  <Icon size={21} />
+                ) : (
+                  <img src="/logo.png" width="36" height="36" alt="" />
+                )}
+              </span>
+              <h3 id={"project-" + name.replaceAll(" ", "-")}>{name}</h3>
+              <ArrowUpRight class="outbound" size={18} />
+            </div>
+            <p lang="en">{description}</p>
+            <ul class="tags" lang="en">
+              {tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</article>
+<style>
+  .profile {
+    max-width: 944px;
+    margin: 0 auto clamp(60px, 7vw, 100px);
+  }
+  .profile-header {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    padding: 12px 0 34px;
+  }
+  .profile-avatar {
+    border-radius: 50%;
+    border: 1px solid var(--border-hover);
+    box-shadow: var(--shadow-md);
+    aspect-ratio: 1;
+  }
+  .profile h1 {
+    font-size: clamp(40px, 4vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .role {
+    margin: 8px 0 16px;
+    color: var(--text-secondary);
+    font-size: clamp(16px, 1.5vw, 19px);
+    font-weight: 520;
+  }
+  .intro {
+    max-width: 68ch;
+  }
+  .intro p + p {
+    margin-top: 7px;
+  }
+  .profile-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .profile-social a {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 15px;
+    border: 1px solid var(--border-hover);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--heading);
+    font-size: 14px;
+    font-weight: 550;
+    box-shadow: var(--shadow-sm);
+  }
+  .profile-social a:hover {
+    background: var(--surface-hover);
+    border-color: var(--text-muted);
+  }
+  .profile section {
+    border-top: 1px solid var(--border);
+    padding-top: 26px;
+  }
+  .profile h2 {
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    font-size: clamp(25px, 2.5vw, 32px);
+    line-height: 1.25;
+    margin-bottom: 18px;
+  }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    color: var(--text);
+  }
+  .project-card:hover,
+  .project-card:focus-visible {
+    color: var(--text);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-md);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .project-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .card-head h3 {
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+  .outbound {
+    margin-left: auto;
+    color: var(--text-muted);
+  }
+  .project-card p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+  .tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+  .tags li {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 520;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .project-card {
+      transition:
+        transform 0.16s,
+        box-shadow 0.16s,
+        border-color 0.16s;
+    }
+    .project-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+  @media (max-width: 639px) {
+    .profile-header {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 4px 0 26px;
+    }
+    .profile-avatar {
+      width: 88px;
+      height: 88px;
+    }
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+    .project-card {
+      padding: 20px;
+    }
+  }
+</style>

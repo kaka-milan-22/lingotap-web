@@ -1,0 +1,21 @@
+---
+title: "在 LingoTap 配置 OpenAI、Claude 或本地模型"
+description: "在设置中选择服务商，并在保存前测试文本生成模型。请求从扩展直接发往你配置的 API。"
+updated: "2026-12-12"
+category: "translation"
+related: ["translate-selected-text-in-chrome", "use-ai-to-learn-english"]
+---
+
+在设置中选择服务商，并在保存前测试文本生成模型。请求从扩展直接发往你配置的 API。
+
+## 连接在线账户
+
+选择 OpenAI 或 Claude（Anthropic），填写对应的 API Key。点加载模型，允许访问所需主机，选择账户可用的文本生成模型。向量模型和音频模型不能翻译测试句。
+
+## 连接兼容服务
+
+网关请选择自定义 OpenAI 兼容服务，并填写 API base URL。远程地址使用 HTTPS；本地回环服务可用 HTTP，如 `http://localhost:11434/v1`。仅当服务允许匿名访问时留空密钥。没有模型列表接口时，可手填模型 ID。
+
+## 阅读前验证
+
+点测试翻译。它发送固定样例，无需选中私人文本。失败时检查主机权限、路径、密钥和模型 ID。成功后保存，刷新文章标签页。可翻译 “The server is running locally”，观察 locally 的译法。

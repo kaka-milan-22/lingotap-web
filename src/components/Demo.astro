@@ -1,0 +1,200 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  RotateCw,
+  LockKeyhole,
+  Bookmark,
+  Volume2,
+  Globe,
+  Star,
+  EllipsisVertical,
+  Plus,
+  Check,
+} from "@lucide/astro";
+import { copy } from "../lib/copy";
+import type { Lang } from "../lib/site";
+interface Props {
+  lang: Lang;
+}
+const t = copy(Astro.props.lang);
+---
+
+<div
+  class="scene"
+  id="demo"
+  data-saved={t.saved}
+  data-save={t.save}
+  aria-label={t.demo}
+>
+  <div class="browser">
+    <div class="tabs" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <div>
+        <Globe size={12} /> Alpine Journal <span>×</span>
+      </div>
+      <Plus size={14} />
+    </div>
+    <div class="address" aria-hidden="true">
+      <ArrowLeft />
+      <ArrowRight />
+      <RotateCw />
+      <span>
+        <LockKeyhole size={12} /> alpinejournal.co/field-notes{" "}
+        <Star size={14} />
+      </span>
+      <EllipsisVertical />
+    </div>
+    <img
+      class="alps"
+      src="/media/alps-818.webp"
+      srcset="/media/alps-410.webp 410w, /media/alps-818.webp 818w"
+      sizes="(max-width: 900px) 92vw, 55vw"
+      width="818"
+      height="210"
+      fetchpriority="high"
+      alt="Alpine ridgeline and pine trees in the morning sun"
+    />
+    <article class="passage" lang="en">
+      <div class="edition">
+        <span>Alpine Journal</span>
+        <span class="live">{t.demo}</span>
+      </div>
+      <h2>A quiet morning in the Alps</h2>
+      <p>
+        We set off at dawn, following a{" "}
+        <button class="word" aria-controls="meaning" aria-expanded="true">
+          winding
+        </button>{" "}
+        trail through the pines.
+      </p>
+    </article>
+  </div>
+  <p class="demo-prompt" hidden>
+    {t.prompt}
+  </p>
+  <div id="meaning" class="meaning">
+    <div class="term">
+      <strong lang="en">winding</strong>
+      <span>/ˈwaɪndɪŋ/</span>
+      <button class="icon sound" aria-label={t.listen}>
+        <Volume2 size={22} />
+      </button>
+    </div>
+    <p>
+      <em lang="en">adj.</em> {t.definition}
+    </p>
+    <p class="example" hidden>
+      {t.example}
+    </p>
+    <button class="save" aria-pressed="false">
+      <Bookmark size={18} />
+      <Check size={18} class="tick" />
+      <span>{t.save}</span>
+    </button>
+  </div>
+  <audio preload="none" src="/media/winding.mp3"></audio>
+</div>
+<script>
+  import { track, notice } from "../lib/client";
+  const scene = document.querySelector<HTMLElement>("#demo")!;
+  const word = scene.querySelector<HTMLButtonElement>(".word")!,
+    meaning = scene.querySelector<HTMLElement>(".meaning")!,
+    save = scene.querySelector<HTMLButtonElement>(".save")!;
+  let started = false,
+    completed = false;
+  function positionArrow() {
+    const card = meaning.getBoundingClientRect(),
+      term = word.getBoundingClientRect();
+    if (card.width)
+      meaning.style.setProperty(
+        "--arrow",
+        Math.max(
+          18,
+          Math.min(card.width - 18, term.left + term.width / 2 - card.left),
+        ) + "px",
+      );
+  }
+  const observer = new ResizeObserver(positionArrow);
+  observer.observe(scene);
+  observer.observe(meaning);
+  document.fonts.ready.then(positionArrow);
+  const prompt = scene.querySelector<HTMLElement>(".demo-prompt")!,
+    example = scene.querySelector<HTMLElement>(".example")!;
+  function start() {
+    prompt.hidden = true;
+    example.hidden = false;
+    if (!started) {
+      track("demo_start");
+      started = true;
+    }
+    meaning.hidden = false;
+    word.setAttribute("aria-expanded", "true");
+  }
+  word.addEventListener("click", start);
+  document.addEventListener("selectionchange", () => {
+    const selection = window.getSelection();
+    if (
+      selection?.toString().trim().toLowerCase() === "winding" &&
+      scene.contains(selection.anchorNode)
+    )
+      start();
+  });
+  for (const link of document.querySelectorAll(".demo-start"))
+    link.addEventListener("click", () => {
+      if (!started) {
+        track("demo_start");
+        started = true;
+      }
+      meaning.hidden = true;
+      prompt.hidden = false;
+      word.setAttribute("aria-expanded", "false");
+      word.focus({ preventScroll: true });
+      word.animate(
+        [
+          { outline: "3px solid var(--focus)" },
+          { outline: "3px solid transparent" },
+        ],
+        {
+          duration: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? 0
+            : 900,
+        },
+      );
+    });
+  scene.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      meaning.hidden = true;
+      word.setAttribute("aria-expanded", "false");
+      word.focus();
+    }
+  });
+  scene.querySelector(".sound")?.addEventListener("click", async () => {
+    start();
+    track("pronunciation_click");
+    const audio = scene.querySelector("audio")!;
+    audio.currentTime = 0;
+    try {
+      await audio.play();
+    } catch {
+      notice("/ˈwaɪndɪŋ/");
+    }
+  });
+  save.addEventListener("click", () => {
+    start();
+    const saved = save.getAttribute("aria-pressed") !== "true";
+    save.setAttribute("aria-pressed", String(saved));
+    save.querySelector("span")!.textContent = (
+      saved ? scene.dataset.saved : scene.dataset.save
+    )!;
+    if (saved) {
+      track("save_word_demo");
+      if (!completed) {
+        track("demo_complete");
+        completed = true;
+      }
+    }
+  });
+</script>

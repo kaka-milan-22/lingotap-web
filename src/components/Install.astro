@@ -1,0 +1,31 @@
+---
+import { install, type Lang } from "../lib/site";
+import { copy } from "../lib/copy";
+interface Props {
+  lang: Lang;
+  position: string;
+}
+const { lang, position } = Astro.props;
+---
+
+<a
+  class="install button"
+  data-event="chrome_store_click"
+  data-position={position}
+  href={install(position)}
+  rel="noopener noreferrer"
+>
+  {position === "hero" && (
+    <svg
+      aria-hidden="true"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M12 1a11 11 0 0 1 9.6 5.6H12a5.4 5.4 0 0 0-4.9 3.1L3.8 4A11 11 0 0 1 12 1ZM2.7 5.4l4.8 8.3a5.4 5.4 0 0 0 5.4 3.7l-3.2 5.4A11 11 0 0 1 2.7 5.4Zm8.9 17.6 4.8-8.3a5.4 5.4 0 0 0-.4-6.5h6.3A11 11 0 0 1 11.6 23Z" />
+      <circle cx="12" cy="12" r="3.7" />
+    </svg>
+  )}
+  {copy(lang).add}
+</a>

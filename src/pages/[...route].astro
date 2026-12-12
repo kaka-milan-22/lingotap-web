@@ -1,0 +1,245 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../components/Layout.astro";
+import DeveloperProfile from "../components/DeveloperProfile.astro";
+import Home from "../components/Home.astro";
+import Install from "../components/Install.astro";
+import { copy } from "../lib/copy";
+import {
+  langs,
+  path,
+  repo,
+  profile,
+  x,
+  origin,
+  contentDate,
+  type Lang,
+} from "../lib/site";
+export async function getStaticPaths() {
+  const guides = await getCollection("guides");
+  const routes: { lang: Lang; slug: string }[] = [];
+  for (const lang of langs)
+    for (const slug of ["", "privacy", "changelog", "about"])
+      routes.push({ lang, slug });
+
+  for (const lang of ["en", "zh-CN"] as const)
+    routes.push({ lang, slug: "guides" });
+  for (const entry of guides) {
+    const [locale, key] = entry.id.split("/");
+    routes.push({
+      lang: locale === "zh-cn" ? "zh-CN" : "en",
+      slug: "guides/" + key,
+    });
+  }
+  return routes.map((r) => ({
+    params: { route: path(r.lang, r.slug).slice(1, -1) || undefined },
+    props: r,
+  }));
+}
+const { lang, slug } = Astro.props,
+  t = copy(lang),
+  zh = lang === "zh-CN",
+  all = await getCollection("guides");
+const localeGuides = all.filter((e) =>
+  e.id.startsWith(lang.toLowerCase() + "/"),
+);
+const entry = localeGuides.find((e) => slug === "guides/" + e.id.split("/")[1]);
+const Content = entry ? (await render(entry)).Content : null;
+const index = slug === "guides",
+  about = slug === "about",
+  privacy = slug === "privacy",
+  changes = slug === "changelog";
+const label =
+  entry?.data.title ||
+  (index ? t.guides : about ? t.about : privacy ? t.privacy : t.changes);
+const description =
+  entry?.data.description ||
+  (index
+    ? zh
+      ? "从网页阅读、语境翻译到生词复习，按主题查找可实际操作的 LingoTap 学习指南。"
+      : "Practical guides to reading English websites, translating selected text and reviewing vocabulary with LingoTap."
+    : about
+      ? t.motivation
+      : privacy
+        ? t.local
+        : t.release);
+const crumbs = [
+  { label: t.home, url: path(lang) },
+  ...(entry ? [{ label: t.guides, url: path(lang, "guides") }] : []),
+  { label, url: path(lang, slug) },
+];
+const alternates = entry
+  ? langs.filter((l) =>
+      all.some((e) => e.id === l.toLowerCase() + "/" + entry.id.split("/")[1]),
+    )
+  : index
+    ? (["en", "zh-CN"] as Lang[])
+    : [...langs];
+const canonical = origin + path(lang, slug);
+const graph = about
+  ? [
+      {
+        "@type": "Person",
+        "@id": origin + "/about/#person",
+        name: "Kaka",
+        jobTitle: "Senior DevOps Engineer",
+        url: origin + "/about/",
+        image: origin + "/media/kaka.webp",
+        sameAs: [profile, x],
+      },
+    ]
+  : entry
+    ? [
+        {
+          "@type": "Article",
+          headline: label,
+          description,
+          dateModified: entry.data.updated,
+          inLanguage: lang,
+          mainEntityOfPage: canonical,
+          image: origin + "/media/share-" + lang + ".png",
+          ...(entry.data.author
+            ? { author: { "@id": origin + "/about/#person" } }
+            : {}),
+        },
+      ]
+    : [];
+const categoryNames = {
+  reading: zh ? "英语阅读" : "English learning",
+  translation: zh ? "语境翻译" : "Translation",
+  vocabulary: zh ? "生词复习" : "Vocabulary",
+};
+const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
+---
+
+{!slug ? (
+  <Home lang={lang} />
+) : (
+  <Layout
+    {...{ lang, slug, description, alternates, crumbs, graph }}
+    title={label + " | LingoTap"}
+  >
+    {index ? (
+      <div class="guide-index">
+        <h1>{zh ? "英语学习指南" : "Reading guides"}</h1>
+        <p class="lede">{description}</p>
+        {Object.entries(categoryNames).map(([key, name]) => (
+          <section class="index-section">
+            <h2>{name}</h2>
+            <div>
+              {localeGuides
+                .filter((e) => e.data.category === key)
+                .map((e) => (
+                  <article>
+                    <h3>
+                      <a href={urlFor(e.id)}>{e.data.title}</a>
+                    </h3>
+                    <p>{e.data.description}</p>
+                  </article>
+                ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    ) : about ? (
+      <DeveloperProfile lang={lang} />
+    ) : (
+      <article class="prose">
+        <h1>{label}</h1>
+        {entry && Content && (
+          <>
+            <p class="dateline">
+              {entry.data.author && (
+                <>
+                  <a href={path(lang, "about")}>
+                    {zh ? "作者：Kaka" : "Written by Kaka"}
+                  </a>{" "}
+                  ·{" "}
+                </>
+              )}
+              {entry.data.reviewer && (
+                <>
+                  <a href={path(lang, "about")}>
+                    {zh ? "审核：Kaka" : "Reviewed by Kaka"}
+                  </a>{" "}
+                  ·{" "}
+                </>
+              )}
+              {t.updated}{" "}
+              <time datetime={entry.data.updated}>{entry.data.updated}</time>
+            </p>
+            <Content />
+            <Install lang={lang} position="article" />
+            <div class="sharing">
+              <a
+                href={
+                  "https://x.com/intent/post?" +
+                  new URLSearchParams({ text: label, url: canonical })
+                }
+                data-event="share_on_x"
+                rel="noopener noreferrer"
+              >
+                {zh ? "分享到 X" : "Share on X"}
+              </a>
+              <button data-copy={canonical}>
+                {zh ? "复制链接" : "Copy link"}
+              </button>
+            </div>
+            <h2>{t.related}</h2>
+            {entry.data.related
+              .map((s) => localeGuides.find((e) => e.id.endsWith("/" + s)))
+              .filter((e) => !!e)
+              .map((e) => (
+                <a class="related" href={urlFor(e.id)}>
+                  {e.data.title}
+                </a>
+              ))}
+          </>
+        )}
+        {privacy && (
+          <>
+            <p class="dateline">
+              {t.updated} {contentDate}
+            </p>
+            <h2>{t.qlocal}</h2>
+            <p>{t.local}</p>
+            <h2>{t.qhistory}</h2>
+            <p>{t.history}</p>
+            <p>{t.providers}</p>
+            <h2>{t.listen}</h2>
+            <p>{t.speech}</p>
+            <h2>{t.qbackup}</h2>
+            <p>{t.backup}</p>
+            <h2>{t.controls}</h2>
+            <p>{t.manage}</p>
+            <h2>{t.analytics}</h2>
+            <p>{t.consentInfo}</p>
+            <a rel="noopener noreferrer" href={repo + "/blob/code/PRIVACY.md"}>
+              {t.privacy} · GitHub
+            </a>
+          </>
+        )}
+        {changes && (
+          <>
+            <h2>v1.0.7</h2>
+            <p class="dateline">
+              <time datetime="2026-12-12">2026-12-12</time>
+            </p>
+            <p>{t.release}</p>
+            <div class="sharing">
+              <a rel="noopener noreferrer" href={repo + "/releases/tag/v1.0.7"}>
+                GitHub Release
+              </a>
+              <a
+                rel="noopener noreferrer"
+                href={repo + "/blob/code/CHANGELOG.md"}
+              >
+                {t.changes} · code
+              </a>
+            </div>
+          </>
+        )}
+      </article>
+    )}
+  </Layout>
+)}

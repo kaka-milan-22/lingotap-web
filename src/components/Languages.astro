@@ -1,0 +1,33 @@
+---
+import { path, names, langs, type Lang } from "../lib/site";
+import { copy } from "../lib/copy";
+import { Globe, ChevronDown } from "@lucide/astro";
+interface Props {
+  lang: Lang;
+  slug: string;
+  alternates: Lang[];
+}
+const { lang, slug, alternates } = Astro.props;
+---
+
+<details class="dropdown languages">
+  <summary aria-label={copy(lang).language}>
+    <Globe size={18} />
+    <span>{lang.startsWith("zh") ? lang : lang.toUpperCase()}</span>
+    <ChevronDown size={13} />
+  </summary>
+  <div>
+    {langs.map((l) => (
+      <a
+        href={path(l, alternates.includes(l) ? slug : "")}
+        lang={l}
+        hreflang={l}
+        aria-current={l === lang ? "true" : undefined}
+        data-event="language_change"
+      >
+        {names[l]}
+        {!alternates.includes(l) && " · " + copy(l).home}
+      </a>
+    ))}
+  </div>
+</details>

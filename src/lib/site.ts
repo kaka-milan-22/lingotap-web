@@ -1,0 +1,41 @@
+export const origin = "https://lingotap.kakacn.com";
+export const profile = "https://github.com/kaka-milan-22";
+export const repo = profile + "/LingoTap";
+export const x = "https://x.com/kakadevops";
+export const store =
+  "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg";
+export const install = (position: string) =>
+  store +
+  "?" +
+  new URLSearchParams({
+    utm_source: "lingotap_website",
+    utm_medium: "referral",
+    utm_campaign: "organic",
+    utm_content: position,
+  });
+export const langs = [
+  "en",
+  "zh-CN",
+  "zh-TW",
+  "ja",
+  "ko",
+  "es",
+  "fr",
+  "it",
+] as const;
+export type Lang = (typeof langs)[number];
+export const names: Record<Lang, string> = {
+  en: "English",
+  "zh-CN": "简体中文",
+  "zh-TW": "繁體中文",
+  ja: "日本語",
+  ko: "한국어",
+  es: "Español",
+  fr: "Français",
+  it: "Italiano",
+};
+export const path = (lang: Lang, slug = "") =>
+  (lang === "en" ? "/" : "/" + lang.toLowerCase() + "/") +
+  (slug ? slug + "/" : "");
+export const guideLang = (lang: Lang) => (lang === "zh-CN" ? "zh-CN" : "en");
+export const contentDate = "2026-12-12";

@@ -1,0 +1,21 @@
+---
+title: "Listen to English pronunciation in Chrome"
+description: "Play the whole sentence first, then listen to a word on its own. LingoTap can use a local system voice without a speech API key."
+updated: "2026-12-12"
+category: "reading"
+related: ["learn-english-while-browsing", "read-english-websites-for-language-learning"]
+---
+
+Play the whole sentence first, then listen to a word on its own. LingoTap can use a local system voice without a speech API key.
+
+## Listen for changing stress
+
+Compare “They record every session” with “Keep a record of the session.” Listen to record in both sentences and mark the syllable you hear most clearly. Use the speaker in the translation popup to replay the original.
+
+## Choose a voice
+
+In Settings, leave Read aloud on System voice for local playback. If the extension reports a missing voice, install an English voice in your operating system and try again. Check the device’s output and volume as well.
+
+## Use optional AI audio deliberately
+
+Choose the OpenAI voice only if you want to send the selected text to OpenAI. Save the setting; with a different translation provider, supply a separate OpenAI speech key. Read the sentence aloud yourself and compare rhythm on a second listen.
