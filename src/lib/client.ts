@@ -1,3 +1,4 @@
+import { attribution } from "./attribution";
 const root = document.documentElement;
 const read = (key: string) => {
   try {
@@ -40,7 +41,7 @@ function enable() {
   analytics.gtag("js", new Date());
   analytics.gtag("config", ga, {
     page_location: location.origin + pagePath,
-    page_referrer: "",
+    ...attribution(location.href, document.referrer),
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });

@@ -3,6 +3,8 @@ dist/
 .astro/
 reports/*
 !reports/seo-audit.*
+!reports/seo-health.json
+!reports/seo-health.md
 !reports/seo-production.*
 test-results/
 .playwright-cli/

@@ -48,4 +48,6 @@ export const isGuideArticle = (slug: string) =>
 export const shareImage = (lang: Lang, slug: string) =>
   isGuideArticle(slug)
     ? "/media/guides/" + lang + "/" + slug.slice(7) + ".jpg"
-    : "/media/share-" + lang + ".png";
+    : slug
+      ? "/media/pages/" + lang + "/" + slug.replaceAll("/", "-") + ".jpg"
+      : "/media/share-" + lang + ".png";

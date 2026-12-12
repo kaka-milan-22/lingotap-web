@@ -19,7 +19,7 @@ cf dns records list -z kakacn.com --name lingotap.kakacn.com | jq 'map({type,nam
 | NODE_VERSION | 24.23.0 |
 | PNPM_VERSION | 10.32.1 |
 | PUBLIC_GA_ID | 可选，GA4 Measurement ID |
-| PUBLIC_GOOGLE_SITE_VERIFICATION | 可选，HTML tag 的 content 值 |
+| PUBLIC_GOOGLE_SITE_VERIFICATION | 生产必需，使用已验证 HTML tag 的 content 值 |
 
 Production 和 Preview 分别设置环境变量。Preview 建议留空 GA4，避免污染生产流量。所有 PUBLIC_ 变量均为可公开的构建输入。修改变量后需要重新构建。
 
@@ -39,3 +39,7 @@ public/_headers 是模板。pnpm build 按最终 HTML 的 inline scripts 生成 
 ## 自定义域名
 
 由域名管理员在 Pages 项目的 Custom domains 中添加 `lingotap.kakacn.com`，按控制台提示完成 DNS 验证和 TLS 配置。生产生效后核对 canonical、robots.txt、Sitemap 和 404 响应，再按 SEO.md 的步骤配置 Search Console。回滚时选择已验证的历史 Pages deployment，其 HTML、脚本及 CSP headers 应成套发布。
+
+## Production verification guard
+
+生产使用 `pnpm build`。该命令验证已确认的 ownership tag，缺少显式输入时从正式 HTTPS 首页恢复标记，并校验构建产物。纯本地离线预览使用 `pnpm build:local`。Direct Upload 将构建进程和 Pages 托管分开；GA4 需要在实际构建进程注入。详情见[监控与构建验收](docs/seo-monitoring.md)。

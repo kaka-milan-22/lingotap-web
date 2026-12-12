@@ -54,3 +54,5 @@ Logo 来自扩展原图，功能截图来自仓库的各语言商店素材，Alp
 配置与维护见 [部署说明](DEPLOYMENT.md)、[SEO 手册](SEO.md) 和 [内容指南](CONTENT_GUIDE.md)。
 
 技术审计与内容运营见 [审计结论](docs/seo-audit.md)、[页面与关键词](docs/keyword-mapping.md)、[内容策略](docs/content-strategy.md)、[Search Console](docs/google-search-console.md) 和 [90 天计划](docs/seo-growth-plan.md)。开发者邮箱统一维护在 `src/lib/site.ts`。
+
+公开站点日常检查使用 `pnpm seo:health`。[SEO monitoring](docs/seo-monitoring.md) · [Distribution](docs/distribution.md)。
