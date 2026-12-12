@@ -98,5 +98,90 @@
   "feedbackHelp": "Pour donner votre avis ou poser une question en privé, écrivez directement à Kaka.",
   "privacyContact": "Pour toute question sur la confidentialité ou le traitement des données, écrivez à Kaka. Évitez de joindre des clés API ou des informations sensibles.",
   "copyManual": "Copiez ce lien manuellement :",
-  "audioError": "Lecture audio indisponible. La transcription figure ci-dessus."
+  "audioError": "Lecture audio indisponible. La transcription figure ci-dessus.",
+  "apiGuides": {
+    "gettingStarted": "Configurer votre fournisseur d’IA",
+    "openaiCard": "Créez une clé API et configurez OpenAI.",
+    "claudeCard": "Connectez votre clé API Anthropic.",
+    "custom": "Fournisseur personnalisé",
+    "customCard": "Utilisez un service compatible avec OpenAI.",
+    "getKey": "Obtenir une clé API {p}",
+    "view": "Voir le guide pas à pas",
+    "contents": "Sommaire",
+    "create": "Créer une clé",
+    "configure": "Configurer LingoTap",
+    "trouble": "Dépannage",
+    "security": "Sécurité de la clé",
+    "billing": "Facturation",
+    "back": "Retour aux guides",
+    "symptom": "Problème",
+    "check": "Vérification",
+    "faq": [
+      {
+        "question": "Faut-il une clé API pour utiliser LingoTap ?",
+        "answer": "LingoTap utilise votre propre clé (BYOK). Pour traduire avec OpenAI ou Claude, il faut une clé du fournisseur choisi. Un service local qui accepte les requêtes anonymes permet de laisser ce champ vide. La voix système fonctionne sans clé."
+      },
+      {
+        "question": "Comment obtenir une clé API OpenAI ?",
+        "answer": "Connectez-vous à OpenAI Platform. Dans la page API Keys du projet, choisissez Create new secret key et copiez la clé avant de fermer la fenêtre."
+      },
+      {
+        "question": "Comment obtenir une clé API Claude ?",
+        "answer": "Dans Claude Console, ouvrez API keys et choisissez Create key. Nommez la clé, sélectionnez l’espace de travail et copiez le secret."
+      },
+      {
+        "question": "LingoTap est-il gratuit ?",
+        "answer": "LingoTap est une extension Chrome gratuite et open source. Votre fournisseur d’IA peut facturer l’utilisation de son API. LingoTap ne vend pas de clés et ne garantit aucun crédit gratuit."
+      },
+      {
+        "question": "ChatGPT Plus ou Pro inclut-il l’utilisation de l’API OpenAI ?",
+        "answer": "Aucun de ces abonnements ne couvre les appels de LingoTap. OpenAI Platform mesure et facture l’utilisation de l’API séparément de ChatGPT."
+      },
+      {
+        "question": "Claude Pro ou Max inclut-il l’utilisation de l’API Claude ?",
+        "answer": "Pro n’inclut pas de crédits API. Les abonnés Max éligibles peuvent associer une organisation Console et réclamer des crédits API mensuels. Vérifiez votre solde avant de traduire. L’usage de l’API est comptabilisé séparément des conversations."
+      },
+      {
+        "question": "Où ma clé API est-elle conservée ?",
+        "answer": "La clé reste dans chrome.storage.local du profil Chrome actif, sans Chrome Sync ni chiffrement supplémentaire par l’extension. Le catalogue, les tests et les traductions présentent la clé au fournisseur. La traduction envoie le texte sélectionné, et une fiche de vocabulaire peut aussi transmettre le mot, son sens et le texte source. La voix OpenAI envoie le passage à lire avec une clé OpenAI. Remplacez ou effacez la clé dans les paramètres, enregistrez et révoquez l’ancienne chez le fournisseur."
+      },
+      {
+        "question": "Peut-on traduire sans payer une API d’IA ?",
+        "answer": "Lancez Ollama sur votre ordinateur et téléchargez un modèle de dialogue local adapté à la mémoire et à l’espace disque disponibles. Laissez le serveur actif et indiquez http://localhost:11434/v1 et l’identifiant exact du modèle installé dans le profil personnalisé. La compatibilité et la vitesse dépendent du modèle et du matériel."
+      },
+      {
+        "question": "Puis-je utiliser un autre fournisseur d’IA ?",
+        "answer": "Choisissez Personnalisé (compatible OpenAI). Renseignez l’URL de base HTTPS, l’identifiant du modèle de texte et la clé si le service en exige une. Autorisez l’accès à cet hôte. HTTP est réservé aux adresses de bouclage."
+      },
+      {
+        "question": "Pourquoi ma clé API ne fonctionne-t-elle pas ?",
+        "answer": "Vérifiez la saisie et la validité de la clé, le solde, la limite de fréquence et vos droits sur le modèle. Pour un service personnalisé, contrôlez aussi l’URL de base. Vérifiez la connexion réseau et l’autorisation d’accès à l’hôte dans Chrome."
+      }
+    ],
+    "indexDescription": "Choisissez un modèle de traduction distant ou local et réglez la lecture à voix haute séparément.",
+    "securityText": "Ne partagez jamais votre clé. Saisissez-la uniquement dans les paramètres de l’extension LingoTap. Si elle figure dans une capture publique, révoquez-la et remplacez-la.",
+    "troubleshooting": [
+      [
+        "Clé refusée",
+        "Vérifiez le fournisseur et copiez toute la clé active."
+      ],
+      [
+        "Crédit ou fréquence limitée",
+        "Vérifiez le solde et les limites. En cas d’appels trop rapprochés, patientez avant de réessayer."
+      ],
+      [
+        "Modèle inaccessible",
+        "Rechargez la liste ou saisissez l’identifiant d’un modèle de texte autorisé."
+      ],
+      [
+        "Échec de connexion",
+        "Contrôlez l’URL de base, le réseau et l’autorisation d’accès à l’hôte dans Chrome."
+      ]
+    ],
+    "share": "Partager sur X"
+  },
+  "builtBy": "Développé par",
+  "breadcrumb": "Fil d’Ariane",
+  "published": "Publié le",
+  "copyUrl": "Copier le lien"
 }

@@ -98,5 +98,90 @@
   "feedbackHelp": "Email Kaka directly for feedback or private questions.",
   "privacyContact": "For questions about privacy or how LingoTap handles data, email Kaka. Please leave API keys and sensitive text out of your message.",
   "copyManual": "Copy this link manually:",
-  "audioError": "Audio is unavailable. See the pronunciation above."
+  "audioError": "Audio is unavailable. See the pronunciation above.",
+  "apiGuides": {
+    "gettingStarted": "Get started with your AI provider",
+    "openaiCard": "Get an API key and configure OpenAI.",
+    "claudeCard": "Connect your Anthropic API key.",
+    "custom": "Custom provider",
+    "customCard": "Use an OpenAI-compatible service.",
+    "getKey": "Get {p} API Key",
+    "view": "View step-by-step guide",
+    "contents": "Contents",
+    "create": "Get your key",
+    "configure": "Configure LingoTap",
+    "trouble": "Troubleshooting",
+    "security": "Security",
+    "billing": "Billing",
+    "back": "Back to guides",
+    "symptom": "Symptom",
+    "check": "What to check",
+    "faq": [
+      {
+        "question": "Do I need an API key to use LingoTap?",
+        "answer": "LingoTap uses BYOK (Bring Your Own Key). OpenAI and Claude translations need a key from the selected provider. A custom local service that accepts anonymous requests can use an empty key. System Voice needs no speech key."
+      },
+      {
+        "question": "How do I get an OpenAI API key?",
+        "answer": "Sign in to OpenAI Platform, open API Keys in your project and choose Create new secret key. Copy the key before closing the dialog."
+      },
+      {
+        "question": "How do I get a Claude API key?",
+        "answer": "Sign in to Claude Console, open API keys and choose Create key. Name the key, select your workspace and copy the secret."
+      },
+      {
+        "question": "Is LingoTap free to use?",
+        "answer": "LingoTap is a free, open-source Chrome extension. Your AI provider may charge for API usage. LingoTap does not sell keys or guarantee free credits."
+      },
+      {
+        "question": "Does ChatGPT Plus or Pro include OpenAI API usage?",
+        "answer": "Neither subscription covers calls from LingoTap. OpenAI Platform tracks and bills API usage separately from ChatGPT."
+      },
+      {
+        "question": "Does Claude Pro or Max include Claude API usage?",
+        "answer": "Pro does not include API credits. Eligible Max subscribers can link a Console organization and claim monthly API credits. Check your Console balance before translating. API usage is metered separately from chats."
+      },
+      {
+        "question": "Where is my API key stored?",
+        "answer": "Keys stay in chrome.storage.local in this Chrome profile, outside Chrome Sync, without extra encryption by LingoTap. Model lists, tests and translations authenticate directly with your provider. Translation sends your selection. Vocabulary details can include the word, its meaning and source text. Optional OpenAI speech sends the text to read with an OpenAI key. Replace or clear the key in Settings, save and revoke the old key with the provider."
+      },
+      {
+        "question": "Can I use LingoTap without paying for an AI API?",
+        "answer": "Run Ollama on your computer and download a local chat model that fits your memory and disk. Keep the server running and choose Custom with http://localhost:11434/v1 and the exact installed model ID. Compatibility and speed depend on the model and hardware."
+      },
+      {
+        "question": "Can I use other AI providers?",
+        "answer": "Choose Custom (OpenAI-compatible). Enter the service’s HTTPS Base URL, its text model ID and its API key if required. Allow access to that host. HTTP is supported only on loopback addresses."
+      },
+      {
+        "question": "Why is my API key not working?",
+        "answer": "Check for a mistyped or revoked key, insufficient credit, a rate limit or missing model access. For a custom service, verify the Base URL. Allow the API host in Chrome and check your connection."
+      }
+    ],
+    "indexDescription": "Choose a hosted or local translation model and set up read-aloud independently.",
+    "securityText": "Never share your key. Enter it only in LingoTap extension settings. If it appears in a screenshot or public message, revoke it at the provider and replace it.",
+    "troubleshooting": [
+      [
+        "Key rejected",
+        "Copy the full active key from the correct provider."
+      ],
+      [
+        "Credit or rate limit",
+        "Check the balance and usage limits. Wait before retrying a rate-limited request."
+      ],
+      [
+        "Model unavailable",
+        "Load the list again or enter an accessible text model ID."
+      ],
+      [
+        "Cannot connect",
+        "Check the Base URL and network, then grant the requested Chrome host permission."
+      ]
+    ],
+    "share": "Share on X"
+  },
+  "builtBy": "Built by",
+  "breadcrumb": "Breadcrumb",
+  "published": "Published",
+  "copyUrl": "Copy link"
 }

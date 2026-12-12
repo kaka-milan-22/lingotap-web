@@ -95,7 +95,7 @@ test("static content without JavaScript, store attribution, custom 404", async (
 }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("http://127.0.0.1:4389/");
-  await expect(page.locator(".faqs details")).toHaveCount(10);
+  await expect(page.locator(".faqs details")).toHaveCount(17);
   for (const c of await page.locator("[data-event=chrome_store_click]").all()) {
     const u = new URL((await c.getAttribute("href"))!);
     expect(u.searchParams.get("utm_content")).toBe(

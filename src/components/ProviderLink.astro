@@ -1,0 +1,25 @@
+---
+import { copy } from "../lib/copy";
+import { brands, guideSlugs, keyUrls, type Provider } from "../lib/providers";
+import { path, type Lang } from "../lib/site";
+interface Props {
+  lang: Lang;
+  provider: Provider;
+  official?: boolean;
+  placement: string;
+}
+const { lang, provider, official, placement } = Astro.props;
+const ui = copy(lang).apiGuides;
+const external = official && provider !== "custom";
+---
+
+<a
+  class:list={[external ? "key-button" : "provider-link"]}
+  href={external ? keyUrls[provider] : path(lang, guideSlugs[provider])}
+  rel={external ? "noopener noreferrer" : undefined}
+  data-event={external ? provider + "_api_key_click" : "provider_setup_click"}
+  data-provider={provider}
+  data-position={placement}
+>
+  <slot>{external ? ui.getKey.replace("{p}", brands[provider]) : ui.view}</slot>
+</a>

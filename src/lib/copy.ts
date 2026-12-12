@@ -10,10 +10,7 @@ export const faq = (lang: Lang) => {
   return (
     [
       "what",
-      "free",
       "setup",
-      "keys",
-      "providers",
       "context",
       "local",
       "backup",

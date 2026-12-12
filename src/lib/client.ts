@@ -1,3 +1,4 @@
+import { guideSlugs } from "./providers";
 import { attribution } from "./attribution";
 const root = document.documentElement;
 const read = (key: string) => {
@@ -49,7 +50,12 @@ function enable() {
   script.async = true;
   script.src = "https://www.googletagmanager.com/gtag/js?id=" + ga;
   document.head.append(script);
-  if (document.body.dataset.article) track("guide_view");
+  const article = document.body.dataset.article;
+  if (article) track("guide_view");
+  for (const provider of ["openai", "claude"] as const) {
+    if (guideSlugs[provider] === "guides/" + article)
+      track(provider + "_api_guide_view", "article", provider);
+  }
 }
 const consent = document.querySelector<HTMLElement>(".consent");
 if (consent) {
@@ -69,12 +75,13 @@ if (consent) {
       else if (analytics.gtag) location.reload();
     });
 }
-export function track(event: string, position?: string) {
+export function track(event: string, position?: string, provider?: string) {
   if (read("analytics") === "yes")
     analytics.gtag?.("event", event, {
       page_path: pagePath,
       language: document.documentElement.lang,
-      ...(document.body.dataset.article
+      ...(provider ? { provider } : {}),
+      ...(document.body.dataset.article && !provider
         ? { article_slug: document.body.dataset.article }
         : {}),
       ...(position ? { cta_location: position } : {}),
@@ -132,7 +139,7 @@ document.addEventListener("click", async (e) => {
   const el = e.target instanceof Element ? e.target : null;
   const event = el?.closest<HTMLElement>("[data-event]");
   if (event?.dataset.event) {
-    track(event.dataset.event, event.dataset.position);
+    track(event.dataset.event, event.dataset.position, event.dataset.provider);
     if (
       event.dataset.event === "chrome_store_click" &&
       ["guides", "article_bottom"].includes(event.dataset.position || "")
@@ -173,3 +180,11 @@ function footerLayout() {
 }
 footerLayout();
 small.addEventListener("change", footerLayout);
+
+for (const item of document.querySelectorAll<HTMLDetailsElement>(
+  "[data-api-faq]",
+)) {
+  item.addEventListener("toggle", () => {
+    if (item.open) track("api_faq_expand", "faq", item.dataset.provider);
+  });
+}

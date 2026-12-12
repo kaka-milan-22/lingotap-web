@@ -98,5 +98,90 @@
   "feedbackHelp": "ご意見や公開したくないご質問は、Kaka にメールでお送りください。",
   "privacyContact": "プライバシーやデータの取り扱いについては、Kaka にメールでお問い合わせください。API キーや機密情報は記載しないでください。",
   "copyManual": "このリンクを手動でコピーしてください。",
-  "audioError": "音声を再生できません。上の発音記号をご確認ください。"
+  "audioError": "音声を再生できません。上の発音記号をご確認ください。",
+  "apiGuides": {
+    "gettingStarted": "翻訳に使う AI サービスを設定する",
+    "openaiCard": "API キーを取得して OpenAI を設定します。",
+    "claudeCard": "Anthropic の API キーで接続します。",
+    "custom": "カスタムプロバイダー",
+    "customCard": "OpenAI 互換サービスを利用します。",
+    "getKey": "{p} の API キーを取得",
+    "view": "詳しい手順を見る",
+    "contents": "目次",
+    "create": "キーの発行",
+    "configure": "LingoTap の設定",
+    "trouble": "トラブルシューティング",
+    "security": "キーの管理",
+    "billing": "料金について",
+    "back": "ガイド一覧に戻る",
+    "symptom": "症状",
+    "check": "確認すること",
+    "faq": [
+      {
+        "question": "LingoTap に API キーは必要ですか？",
+        "answer": "LingoTap は自分のキーを使う BYOK 方式です。OpenAI と Claude での翻訳には各社のキーが必要です。認証不要のローカルサービスでは空欄にできます。システム音声に読み上げ用キーは不要です。"
+      },
+      {
+        "question": "OpenAI の API キーはどこで取得できますか？",
+        "answer": "OpenAI Platform にログインし、プロジェクトの API Keys で Create new secret key を選びます。画面を閉じる前にキーをコピーしてください。"
+      },
+      {
+        "question": "Claude の API キーはどこで取得できますか？",
+        "answer": "Claude Console の API keys を開き、Create key を選びます。名前とワークスペースを指定してキーをコピーします。"
+      },
+      {
+        "question": "LingoTap は無料ですか？",
+        "answer": "LingoTap は無料のオープンソースの Chrome 拡張機能です。AI サービスの API 利用には料金が発生することがあります。キーの販売や無料枠の保証は行っていません。"
+      },
+      {
+        "question": "ChatGPT Plus や Pro に API 利用料は含まれますか？",
+        "answer": "どちらの契約にも LingoTap からの API 利用料は含まれません。OpenAI Platform がチャットとは別に利用量を集計し、請求します。"
+      },
+      {
+        "question": "Claude Pro や Max に API 利用枠はありますか？",
+        "answer": "Pro に API クレジットは含まれません。対象の Max 契約者は Console の組織を連携して月ごとの API クレジットを受け取れます。翻訳前に残高を確認してください。チャットと API の利用量は別々に計算されます。"
+      },
+      {
+        "question": "API キーはどこに保存されますか？",
+        "answer": "現在の Chrome プロファイルの chrome.storage.local に保存されます。Chrome Sync の対象外で、拡張機能による追加の暗号化はありません。モデル一覧の取得、テスト、翻訳では接続先にキーを送ります。翻訳では選択した文章、語彙情報の生成では単語や意味、原文も送る場合があります。OpenAI 音声は読み上げる文章と OpenAI キーを送ります。設定でキーを変更または消去して保存し、古いキーを発行元で失効させてください。"
+      },
+      {
+        "question": "有料の AI API を使わずに翻訳できますか？",
+        "answer": "Ollama を起動し、パソコンのメモリと空き容量に収まるローカルの対話モデルを用意します。カスタム設定に http://localhost:11434/v1 とインストール済みモデルの正確な ID を入力します。速度や互換性はモデルと機器に依存します。"
+      },
+      {
+        "question": "別の AI サービスも使えますか？",
+        "answer": "カスタム（OpenAI 互換） を選び、サービスの HTTPS Base URL、テキストモデルの ID、必要な場合はキーを入力し、ホストへのアクセスを許可します。HTTP はループバックアドレスでのみ使えます。"
+      },
+      {
+        "question": "API キーで接続できないのはなぜですか？",
+        "answer": "入力漏れや失効、残高不足、リクエストの頻度制限、モデルの利用権限を確認します。カスタム接続では Base URL も確認してください。Chrome のホスト権限とネットワーク接続も必要です。"
+      }
+    ],
+    "indexDescription": "クラウドまたはローカルの翻訳モデルを選び、読み上げを個別に設定します。",
+    "securityText": "キーは他人と共有せず、LingoTap 拡張機能の設定にのみ入力してください。スクリーンショットなどで公開したら、発行元で失効させて新しいキーに切り替えます。",
+    "troubleshooting": [
+      [
+        "認証に失敗する",
+        "発行元とキーの有効性を確認し、全文をコピーします。"
+      ],
+      [
+        "残高や頻度の制限",
+        "残高と利用上限を確認し、頻度制限の場合は少し待ってから再試行します。"
+      ],
+      [
+        "モデルを使えない",
+        "一覧を再取得するか、利用できるテキストモデルの ID を入力します。"
+      ],
+      [
+        "接続できない",
+        "Base URL、ネットワーク、Chrome のホスト権限を確認します。"
+      ]
+    ],
+    "share": "X で共有"
+  },
+  "builtBy": "開発者",
+  "breadcrumb": "パンくずリスト",
+  "published": "公開日",
+  "copyUrl": "リンクをコピー"
 }

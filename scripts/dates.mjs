@@ -17,7 +17,8 @@ export function modified(url) {
     : "en";
   if (parts[1] === "developer-english") return dates.guides;
   if (parts[0] === "guides" && parts[1]) {
-    const locale = prefix === "zh-cn" ? "zh-CN" : prefix;
+    const locale =
+      prefix === "zh-cn" ? "zh-CN" : prefix === "zh-tw" ? "zh-TW" : prefix;
     const markdown = readFileSync(
       new URL(
         "../src/content/guides/" + locale + "/" + parts[1] + ".md",

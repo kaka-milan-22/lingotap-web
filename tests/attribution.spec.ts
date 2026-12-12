@@ -34,7 +34,7 @@ test("only registered campaign tuples and safe referring origins reach analytics
 
 async function installMockTag(
   page: import("@playwright/test").Page,
-  target: string,
+  target: string | RegExp,
 ) {
   let loads = 0;
   await page.route("https://www.googletagmanager.com/**", (route) => {
@@ -138,4 +138,58 @@ test("consented mobile demo and referral clicks use fixed event names", async ({
     "github_repository_click",
   ])
     expect(events.filter((e) => e === event)).toHaveLength(1);
+});
+
+test("provider analytics sends fixed fields once per interaction", async ({
+  page,
+}) => {
+  await installMockTag(
+    page,
+    /http:\/\/127\.0\.0\.1:4389\/(?:guides\/how-to-get-.*|$)/,
+  );
+  await page.route("https://www.googletagmanager.com/**", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: "" }),
+  );
+  const events = () =>
+    page.evaluate(() =>
+      (Reflect.get(window, "dataLayer") as Array<ArrayLike<unknown>>)
+        .map((e) => Array.from(e))
+        .filter((e) => e[0] === "event"),
+    );
+  for (const provider of ["openai", "claude"]) {
+    await page.goto(
+      "/guides/how-to-get-" + provider + "-api-key/?unused=private_sample",
+    );
+    if (await page.locator("#allow").isVisible())
+      await page.locator("#allow").click();
+    await page.locator(".key-button").evaluate((el) => {
+      el.addEventListener("click", (e) => e.preventDefault(), { once: true });
+      (el as HTMLAnchorElement).click();
+    });
+    const list = await events();
+    for (const name of [
+      provider + "_api_guide_view",
+      provider + "_api_key_click",
+    ]) {
+      const hits = list.filter((e) => e[1] === name);
+      expect(hits).toHaveLength(1);
+      expect(hits[0][2]).toEqual({
+        provider,
+        language: "en",
+        page_path: "/guides/how-to-get-" + provider + "-api-key/",
+        cta_location: "article",
+      });
+    }
+  }
+  await page.goto("/");
+  const item = page.locator('details[data-provider="openai"]');
+  await item.locator("summary").click();
+  await item.locator("summary").click();
+  await page.locator('#providers [data-provider="openai"]').evaluate((el) => {
+    el.addEventListener("click", (e) => e.preventDefault(), { once: true });
+    (el as HTMLAnchorElement).click();
+  });
+  const list = await events();
+  for (const name of ["provider_setup_click", "api_faq_expand"])
+    expect(list.filter((e) => e[1] === name)).toHaveLength(1);
 });

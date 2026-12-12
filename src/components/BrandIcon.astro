@@ -1,0 +1,18 @@
+---
+import GitHub from "../../public/brand/github.svg";
+import X from "../../public/brand/x.svg";
+interface Props {
+  name: "github" | "x";
+  size: number;
+}
+const { name, size } = Astro.props;
+const Icon = name === "github" ? GitHub : X;
+---
+
+<Icon
+  class="brand-glyph"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+/>

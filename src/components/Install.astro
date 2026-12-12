@@ -32,14 +32,22 @@ const { lang, position, articleSlug } = Astro.props;
   {articleSlug || position === "guides"
     ? lang === "zh-CN"
       ? "将 LingoTap 添加至 Chrome"
-      : "Add LingoTap to Chrome"
+      : lang === "en"
+        ? "Add LingoTap to Chrome"
+        : copy(lang).add
     : copy(lang).add}
 </a>
 
 {(articleSlug || position === "guides") && (
   <div class="guide-mobile">
     <a href={path(lang) + "#demo"}>{copy(lang).tryDemo}</a>
-    <CopyLink lang={lang} placement="guide" url={origin + path(lang, articleSlug ? "guides/" + articleSlug : "guides")} />
+    <CopyLink
+      lang={lang}
+      placement="guide"
+      url={
+        origin + path(lang, articleSlug ? "guides/" + articleSlug : "guides")
+      }
+    />
   </div>
 )}
 <style>

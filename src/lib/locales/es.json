@@ -98,5 +98,90 @@
   "feedbackHelp": "Para compartir ideas o hacer una consulta privada, escribe a Kaka por correo.",
   "privacyContact": "Si tienes dudas sobre privacidad o tratamiento de datos, escribe a Kaka. Omite las claves de API y cualquier texto sensible.",
   "copyManual": "Copia este enlace manualmente:",
-  "audioError": "No se puede reproducir el audio. Consulta la transcripción de arriba."
+  "audioError": "No se puede reproducir el audio. Consulta la transcripción de arriba.",
+  "apiGuides": {
+    "gettingStarted": "Configura tu proveedor de IA",
+    "openaiCard": "Consigue una clave API y configura OpenAI.",
+    "claudeCard": "Conecta tu clave API de Anthropic.",
+    "custom": "Proveedor personalizado",
+    "customCard": "Usa un servicio compatible con OpenAI.",
+    "getKey": "Obtener una clave API de {p}",
+    "view": "Ver la guía paso a paso",
+    "contents": "Contenido",
+    "create": "Crear la clave",
+    "configure": "Configurar LingoTap",
+    "trouble": "Solución de problemas",
+    "security": "Seguridad de la clave",
+    "billing": "Facturación",
+    "back": "Volver a las guías",
+    "symptom": "Problema",
+    "check": "Qué comprobar",
+    "faq": [
+      {
+        "question": "¿Necesito una clave API para usar LingoTap?",
+        "answer": "LingoTap utiliza tu propia clave (BYOK). Para traducir con OpenAI o Claude necesitas la clave del proveedor elegido. Un servicio local que acepte solicitudes anónimas permite dejarla en blanco. La voz del sistema funciona sin clave."
+      },
+      {
+        "question": "¿Cómo consigo una clave API de OpenAI?",
+        "answer": "Inicia sesión en OpenAI Platform y abre API Keys en tu proyecto. Elige Create new secret key y copia la clave antes de cerrar la ventana."
+      },
+      {
+        "question": "¿Cómo consigo una clave API de Claude?",
+        "answer": "Abre API keys en Claude Console y pulsa Create key. Ponle un nombre a la clave, selecciona tu espacio de trabajo y copia el valor."
+      },
+      {
+        "question": "¿LingoTap es gratis?",
+        "answer": "LingoTap es una extensión de Chrome gratuita y de código abierto. Tu proveedor de IA puede cobrar por el uso de la API. LingoTap no vende claves ni garantiza créditos gratuitos."
+      },
+      {
+        "question": "¿ChatGPT Plus o Pro incluye el uso de la API de OpenAI?",
+        "answer": "Ninguna de estas suscripciones cubre las llamadas de LingoTap. OpenAI Platform registra y factura el uso de la API por separado."
+      },
+      {
+        "question": "¿Claude Pro o Max incluye el uso de la API de Claude?",
+        "answer": "Pro no incluye créditos de API. Si tu suscripción Max cumple los requisitos, puedes vincular una organización de Console y solicitar créditos mensuales. Consulta el saldo antes de traducir. El consumo de API se contabiliza aparte del chat."
+      },
+      {
+        "question": "¿Dónde se guarda mi clave API?",
+        "answer": "Se guarda en chrome.storage.local del perfil actual de Chrome, sin Chrome Sync ni cifrado adicional de LingoTap. El catálogo, las pruebas y la traducción envían credenciales al proveedor. La traducción envía el texto seleccionado. Las fichas de vocabulario pueden enviar la palabra, su significado y el texto original. La voz de OpenAI envía el texto que se leerá y una clave de OpenAI. Cambia o borra la clave en los ajustes, guarda los cambios y revoca la anterior en el proveedor."
+      },
+      {
+        "question": "¿Puedo traducir sin pagar una API de IA?",
+        "answer": "Ejecuta Ollama en tu ordenador y descarga un modelo de chat local que quepa en la memoria y en el disco. Mantén el servidor activo e introduce http://localhost:11434/v1 y el identificador exacto del modelo instalado en la configuración personalizada. La compatibilidad y la velocidad dependen del modelo y del equipo."
+      },
+      {
+        "question": "¿Puedo usar otros proveedores de IA?",
+        "answer": "Selecciona Personalizado (compatible con OpenAI). Introduce la URL base HTTPS, el identificador del modelo de texto y la clave si el servicio la exige. Permite el acceso al servidor. HTTP solo se admite en direcciones de bucle local."
+      },
+      {
+        "question": "¿Por qué no funciona mi clave API?",
+        "answer": "Comprueba si la clave está incompleta o revocada, si tienes saldo y si has alcanzado el límite de solicitudes. Revisa el acceso al modelo, la URL base, el permiso de Chrome para el servidor y la conexión de red."
+      }
+    ],
+    "indexDescription": "Elige un modelo de traducción remoto o local y configura la lectura en voz alta por separado.",
+    "securityText": "Nunca compartas la clave. Introdúcela solo en los ajustes de la extensión LingoTap. Si aparece en una captura o mensaje público, revócala y sustitúyela.",
+    "troubleshooting": [
+      [
+        "Clave rechazada",
+        "Comprueba el proveedor y copia toda la clave activa."
+      ],
+      [
+        "Saldo o frecuencia limitada",
+        "Revisa el saldo y los límites. Espera antes de repetir solicitudes demasiado frecuentes."
+      ],
+      [
+        "Modelo no disponible",
+        "Recarga la lista o introduce el identificador de un modelo de texto autorizado."
+      ],
+      [
+        "Error de conexión",
+        "Revisa la URL base, la red y el permiso de acceso al servidor en Chrome."
+      ]
+    ],
+    "share": "Compartir en X"
+  },
+  "builtBy": "Desarrollado por",
+  "breadcrumb": "Ruta de navegación",
+  "published": "Publicado",
+  "copyUrl": "Copiar enlace"
 }

@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
+import ProviderLink from "../components/ProviderLink.astro";
+import { guideSlugs } from "../lib/providers";
 import Layout from "../components/Layout.astro";
 import CopyLink from "../components/CopyLink.astro";
 import DeveloperProfile from "../components/DeveloperProfile.astro";
@@ -28,12 +30,13 @@ export async function getStaticPaths() {
     for (const slug of ["", "privacy", "changelog", "about", "contact"])
       routes.push({ lang, slug });
 
+  for (const lang of langs) routes.push({ lang, slug: "guides" });
   for (const lang of ["en", "zh-CN"] as const)
-    routes.push({ lang, slug: "guides" }, { lang, slug: guideHub });
+    routes.push({ lang, slug: guideHub });
   for (const entry of guides) {
     const [locale, key] = entry.id.split("/");
     routes.push({
-      lang: locale === "zh-cn" ? "zh-CN" : "en",
+      lang: langs.find((l) => l.toLowerCase() === locale)!,
       slug: "guides/" + key,
     });
   }
@@ -50,7 +53,17 @@ const localeGuides = all.filter((e) =>
   e.id.startsWith(lang.toLowerCase() + "/"),
 );
 const entry = localeGuides.find((e) => slug === "guides/" + e.id.split("/")[1]);
-const Content = entry ? (await render(entry)).Content : null;
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const ui = t.apiGuides;
+const provider =
+  slug === guideSlugs.openai
+    ? "openai"
+    : slug === guideSlugs.claude
+      ? "claude"
+      : undefined;
+const configGuide = slug === guideSlugs.custom;
+const coreLocale = lang === "en" || zh;
 const hub = slug === guideHub;
 const hubLabel = zh ? "开发者英语学习路径" : "English for developers";
 const index = slug === "guides",
@@ -80,7 +93,9 @@ const description =
   (index
     ? zh
       ? "从网页阅读、语境翻译到生词复习，按主题查找可实际操作的 LingoTap 学习指南。"
-      : "Practical guides to reading English websites, translating selected text and reviewing vocabulary with LingoTap."
+      : !coreLocale
+        ? ui.gettingStarted + ". " + ui.indexDescription
+        : "Practical guides to reading English websites, translating selected text and reviewing vocabulary with LingoTap."
     : about
       ? t.motivation
       : privacy
@@ -97,7 +112,7 @@ const alternates = entry
   ? langs.filter((l) =>
       all.some((e) => e.id === l.toLowerCase() + "/" + entry.id.split("/")[1]),
     )
-  : index || hub
+  : hub
     ? (["en", "zh-CN"] as Lang[])
     : [...langs];
 const canonical = origin + path(lang, slug);
@@ -171,38 +186,52 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
 ) : (
   <Layout
     {...{ lang, slug, description, alternates, crumbs, graph }}
-    title={label + " | LingoTap"}
+    title={(index && !coreLocale ? ui.gettingStarted : label) + " | LingoTap"}
   >
     {index || hub ? (
       <div class="guide-index">
-        <h1>{hub ? hubLabel : zh ? "英语学习指南" : "Reading guides"}</h1>
+        <h1>
+          {hub
+            ? hubLabel
+            : zh
+              ? "英语学习指南"
+              : coreLocale
+                ? "Reading guides"
+                : t.guides}
+        </h1>
         <p class="lede">{description}</p>
         {hub ? (
           <DeveloperPath lang={lang} entries={localeGuides} />
         ) : (
-          Object.entries(categoryNames).map(([key, name]) => (
-            <section class="index-section">
-              <h2>
-                {key === "developer" ? (
-                  <a href={path(lang, guideHub)}>{name}</a>
-                ) : (
-                  name
-                )}
-              </h2>
-              <div>
-                {localeGuides
-                  .filter((e) => e.data.category === key)
-                  .map((e) => (
-                    <article>
-                      <h3>
-                        <a href={urlFor(e.id)}>{e.data.title}</a>
-                      </h3>
-                      <p>{e.data.description}</p>
-                    </article>
-                  ))}
-              </div>
-            </section>
-          ))
+          Object.entries(categoryNames)
+            .filter(([key]) =>
+              localeGuides.some((e) => e.data.category === key),
+            )
+            .map(([key, name]) => (
+              <section class="index-section">
+                <h2>
+                  {key === "developer" ? (
+                    <a href={path(lang, guideHub)}>{name}</a>
+                  ) : coreLocale ? (
+                    name
+                  ) : (
+                    ui.gettingStarted
+                  )}
+                </h2>
+                <div>
+                  {localeGuides
+                    .filter((e) => e.data.category === key)
+                    .map((e) => (
+                      <article>
+                        <h3>
+                          <a href={urlFor(e.id)}>{e.data.title}</a>
+                        </h3>
+                        <p>{e.data.description}</p>
+                      </article>
+                    ))}
+                </div>
+              </section>
+            ))
         )}
         <Install lang={lang} position="guides" />
       </div>
@@ -221,7 +250,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
             >
               {entry.data.published && (
                 <>
-                  {zh ? "首次发布" : "Published"}{" "}
+                  {t.published}{" "}
                   <time datetime={entry.data.published}>
                     {entry.data.published}
                   </time>{" "}
@@ -247,8 +276,80 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
               {t.updated}{" "}
               <time datetime={entry.data.updated}>{entry.data.updated}</time>
             </p>
-            <Content />
-            {slug === "guides/how-to-configure-ai-providers" && (
+            {provider && (
+              <>
+                <ProviderLink {lang} {provider} official placement="article" />
+                <nav class="api-toc" aria-label={ui.contents}>
+                  <h2>{ui.contents}</h2>
+                  <ul>
+                    {[
+                      ...(rendered?.headings ?? []).map((h) => [
+                        h.slug,
+                        h.text,
+                      ]),
+                      ["troubleshooting", ui.trouble],
+                      ["security", ui.security],
+                      ["faq", t.faq],
+                    ].map(([id, text]) => (
+                      <li>
+                        <a href={"#" + id}>{text}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </>
+            )}
+            <div class:list={[{ "api-article": provider }]}>
+              <Content />
+            </div>
+            {provider && (
+              <>
+                <h2 id="troubleshooting">{ui.trouble}</h2>
+                <table class="api-table">
+                  <thead>
+                    <tr>
+                      <th>{ui.symptom}</th>
+                      <th>{ui.check}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ui.troubleshooting.map(([problem, fix]) => (
+                      <tr>
+                        <th scope="row">{problem}</th>
+                        <td>{fix}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <aside class="api-warning">
+                  <h2 id="security">{ui.security}</h2>
+                  <p>{ui.securityText}</p>
+                </aside>
+                <h2 id="faq">{t.faq}</h2>
+                {[ui.faq[provider === "openai" ? 4 : 5], ui.faq[6]].map((q) => (
+                  <details>
+                    <summary>{q.question}</summary>
+                    <p>{q.answer}</p>
+                  </details>
+                ))}
+              </>
+            )}
+            {configGuide && (
+              <>
+                <div class="provider-actions">
+                  {(["openai", "claude"] as const).map((p) => (
+                    <ProviderLink {lang} provider={p} placement="configuration">
+                      {ui.getKey.replace(
+                        "{p}",
+                        p === "openai" ? "OpenAI" : "Claude",
+                      )}
+                    </ProviderLink>
+                  ))}
+                </div>
+                {coreLocale && <p>{ui.faq[7].answer}</p>}
+              </>
+            )}
+            {configGuide && coreLocale && (
               <figure>
                 <img
                   src={`/media/${lang.replace("-", "_")}-provider-settings-800.webp`}
@@ -291,9 +392,14 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
                 data-event="share_on_x"
                 rel="noopener noreferrer"
               >
-                {zh ? "分享到 X" : "Share on X"}
+                {ui.share}
               </a>
-              <CopyLink lang={lang} placement="share" url={canonical} label={zh ? "复制链接" : "Copy link"} />
+              <CopyLink
+                lang={lang}
+                placement="share"
+                url={canonical}
+                label={t.copyUrl}
+              />
             </div>
             <h2>{t.related}</h2>
             {entry.data.related
@@ -304,13 +410,26 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
                   {e.data.title}
                 </a>
               ))}
+            {(provider || configGuide) && (
+              <a
+                class:list={[
+                  "back-to-guides",
+                  { related: entry.data.related.length === 2 },
+                ]}
+                href={path(lang, "guides")}
+              >
+                {ui.back}
+              </a>
+            )}
           </>
         )}
         {slug === "contact" && (
           <>
             <p>{t.contactIntro}</p>
             <div class="sharing">
-              <!--email_off--><a href={mailto}>{email}</a><!--/email_off-->
+              <!--email_off-->
+              <a href={mailto}>{email}</a>
+              <!--/email_off-->
               <a
                 href={profile}
                 rel="noopener noreferrer"
@@ -341,7 +460,9 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
             </a>
             <h2>{t.feedback}</h2>
             <p>{t.feedbackHelp}</p>
-            <!--email_off--><a href={mailto}>{t.emailLabel}</a><!--/email_off-->
+            <!--email_off-->
+            <a href={mailto}>{t.emailLabel}</a>
+            <!--/email_off-->
           </>
         )}
         {privacy && (
@@ -364,7 +485,9 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
             <p>{t.consentInfo}</p>
             <h2>{t.contactInfo}</h2>
             <p>
-              {t.privacyContact} <!--email_off--><a href={mailto}>{email}</a><!--/email_off-->
+              {t.privacyContact} <!--email_off-->
+              <a href={mailto}>{email}</a>
+              <!--/email_off-->
             </p>
             <p>
               <a href={path(lang, "contact")}>{t.contact}</a>

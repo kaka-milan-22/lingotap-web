@@ -3,7 +3,7 @@ title: "在 LingoTap 配置 OpenAI、Claude 或本地模型"
 description: "在设置中选择服务商，并在保存前测试文本生成模型。请求从扩展直接发往你配置的 API。"
 updated: "2026-12-12"
 category: "tutorials"
-related: ["how-to-use-lingotap", "use-ai-to-learn-english", "listen-to-english-pronunciation-in-chrome"]
+related: ["how-to-get-openai-api-key", "how-to-get-claude-api-key", "how-to-use-lingotap", "use-ai-to-learn-english", "listen-to-english-pronunciation-in-chrome"]
 published: "2026-12-12"
 ---
 
@@ -26,3 +26,7 @@ published: "2026-12-12"
 已知网关的文本模型 ID 时，模型列表加载失败可先手填并测试，有些兼容服务没有列表端点。目录正常但翻译失败时，检查是否误选了 embedding 模型。设置测试正常、网页仍使用旧配置时，保存后刷新。截图或反馈中不要包含密钥。
 
 样例成功后，[完成第一次网页翻译](../how-to-use-lingotap/)。
+
+## 翻译与朗读
+
+系统语音使用匹配的本地声音。启用 OpenAI 语音后，朗读的文本会发送至 OpenAI，并使用你的 API 账户。 使用 OpenAI 翻译时，OpenAI 朗读沿用同一密钥。使用 Claude 或自定义翻译服务时，可单独填写 OpenAI 朗读密钥，或选择系统语音。

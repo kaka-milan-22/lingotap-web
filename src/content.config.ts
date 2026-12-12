@@ -16,7 +16,7 @@ const guides = defineCollection({
       "pronunciation",
       "tutorials",
     ]),
-    related: z.array(z.string()).min(3).max(5),
+    related: z.array(z.string()).min(2).max(5),
     reviewer: z.literal("Kaka").optional(),
     author: z.literal("Kaka").optional(),
   }),

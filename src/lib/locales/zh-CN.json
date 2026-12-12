@@ -98,5 +98,90 @@
   "feedbackHelp": "如有反馈或希望私下交流，可以直接发邮件给 Kaka。",
   "privacyContact": "如需咨询隐私或数据处理问题，请发邮件联系 Kaka。请勿附上 API Key 或敏感文本。",
   "copyManual": "请手动复制此链接：",
-  "audioError": "暂时无法播放，请参考上方音标。"
+  "audioError": "暂时无法播放，请参考上方音标。",
+  "apiGuides": {
+    "gettingStarted": "开始配置你的 AI 服务商",
+    "openaiCard": "申请 API 密钥并配置 OpenAI。",
+    "claudeCard": "连接你的 Anthropic API 密钥。",
+    "custom": "自定义服务商",
+    "customCard": "使用兼容 OpenAI 的服务。",
+    "getKey": "获取 {p} API 密钥",
+    "view": "查看分步教程",
+    "contents": "目录",
+    "create": "申请密钥",
+    "configure": "配置 LingoTap",
+    "trouble": "故障排查",
+    "security": "密钥安全",
+    "billing": "费用说明",
+    "back": "返回指南",
+    "symptom": "现象",
+    "check": "处理方法",
+    "faq": [
+      {
+        "question": "使用 LingoTap 需要 API 密钥吗？",
+        "answer": "LingoTap 采用 BYOK（自带密钥）。使用 OpenAI 或 Claude 翻译需要对应服务商的密钥。允许匿名请求的自定义本地服务可以留空。本地系统语音无需朗读密钥。"
+      },
+      {
+        "question": "OpenAI API Key 怎么申请？",
+        "answer": "登录 OpenAI Platform，进入项目的 API Keys 页面，点击 Create new secret key，关闭窗口前复制密钥。"
+      },
+      {
+        "question": "Claude API Key 怎么申请？",
+        "answer": "登录 Claude Console，在 API keys 页面选择 Create key，填写名称，选好工作区后复制密钥。"
+      },
+      {
+        "question": "LingoTap 免费吗？",
+        "answer": "LingoTap 是免费开源的 Chrome 扩展。AI 服务商可能按 API 用量收费。LingoTap 不出售密钥，也不保证第三方提供免费额度。"
+      },
+      {
+        "question": "ChatGPT Plus 或 Pro 包含 API 用量吗？",
+        "answer": "这两种订阅均不涵盖 LingoTap 的请求。OpenAI Platform 单独统计 API 用量和费用。"
+      },
+      {
+        "question": "Claude Pro 或 Max 包含 API 用量吗？",
+        "answer": "Pro 不包含 API 额度。符合条件的 Max 订阅用户可关联 Console 组织，领取每月 API 额度。翻译前请查看 Console 余额。API 用量与聊天用量分开计算。"
+      },
+      {
+        "question": "我的 API 密钥存在哪里？",
+        "answer": "密钥保存在当前 Chrome 配置文件的 chrome.storage.local 中，不参与 Chrome Sync，扩展未额外加密。加载模型、测试和翻译时会向所选服务商发送凭据。翻译发送选中文字，生成词条时还可能发送单词、释义和原文。可选的 OpenAI 朗读会发送朗读文本及 OpenAI 密钥。可在设置中替换或清空密钥并保存，再到服务商处撤销旧密钥。"
+      },
+      {
+        "question": "可以不付 AI API 费用吗？",
+        "answer": "可以在电脑上运行 Ollama，下载适合本机内存和磁盘容量的本地对话模型。保持服务运行，在自定义服务中填写 http://localhost:11434/v1 和已安装模型的准确 ID。兼容性和速度取决于模型与硬件。"
+      },
+      {
+        "question": "可以使用其他 AI 服务商吗？",
+        "answer": "选择 自定义（兼容 OpenAI），填写服务商的 HTTPS Base URL、文本模型 ID 和服务要求的 API 密钥，再允许访问该主机。只有本机回环地址支持 HTTP。"
+      },
+      {
+        "question": "为什么 API 密钥无法使用？",
+        "answer": "先检查密钥是否完整、有效，再查看余额、请求频率限制和模型访问权限。自定义服务还需核对 Base URL。确认 Chrome 已允许访问 API 主机，网络也能连接。"
+      }
+    ],
+    "indexDescription": "选择云端或本地翻译模型，单独设置朗读服务。",
+    "securityText": "不要与任何人分享密钥。只在 LingoTap 扩展设置中输入。如果截图或公开消息泄露密钥，请立即在服务商处撤销并更换。",
+    "troubleshooting": [
+      [
+        "密钥被拒绝",
+        "检查是否完整复制了对应服务商的有效密钥。"
+      ],
+      [
+        "额度或频率受限",
+        "查看余额与用量限制。请求过于频繁时请稍后再试。"
+      ],
+      [
+        "模型不可用",
+        "重新加载列表，或填写有权使用的文本模型 ID。"
+      ],
+      [
+        "连接失败",
+        "检查 Base URL、网络和 Chrome 的主机访问权限。"
+      ]
+    ],
+    "share": "分享到 X"
+  },
+  "builtBy": "开发者",
+  "breadcrumb": "面包屑导航",
+  "published": "首次发布",
+  "copyUrl": "复制链接"
 }

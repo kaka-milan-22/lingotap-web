@@ -1,6 +1,8 @@
 ---
 import { CirclePlay, ArrowUpRight } from "@lucide/astro";
 import CopyLink from "./CopyLink.astro";
+import ProviderLink from "./ProviderLink.astro";
+import { providers, brands, guideSlugs } from "../lib/providers";
 import Layout from "./Layout.astro";
 import Install from "./Install.astro";
 import Demo from "./Demo.astro";
@@ -11,7 +13,7 @@ interface Props {
 }
 const { lang } = Astro.props,
   t = copy(lang),
-  questions = faq(lang),
+  questions = [...faq(lang), ...t.apiGuides.faq],
   home = path(lang),
   media = lang.replace("-", "_");
 const title = t.homeTitle,
@@ -129,7 +131,7 @@ const graph = [
           {i === 1 && (
             <>
               <Install lang={lang} position="features" />
-              <a class="mobile-action" href={path(guideLang(lang), "guides")}>
+              <a class="mobile-action" href={path(lang, "guides")}>
                 {t.guides} →
               </a>
             </>
@@ -166,37 +168,75 @@ const graph = [
       </a>
     </div>
   </section>
+  <section class="band provider-start" id="providers">
+    <h2>{t.apiGuides.gettingStarted}</h2>
+    <div class="provider-cards">
+      {providers.map((provider) => (
+        <ProviderLink {lang} {provider} placement="getting_started">
+          <strong>
+            {provider === "custom" ? t.apiGuides.custom : brands[provider]}
+          </strong>
+          <span>
+            {
+              t.apiGuides[
+                provider === "custom"
+                  ? "customCard"
+                  : provider === "openai"
+                    ? "openaiCard"
+                    : "claudeCard"
+              ]
+            }
+          </span>
+        </ProviderLink>
+      ))}
+    </div>
+  </section>
   <section class="band split" id="faq">
     <h2>{t.faq}</h2>
     <div class="faqs">
-      {questions.map((q) => (
-        <details>
-          <summary>
-            {q.question}
-            <span>+</span>
-          </summary>
-          <p>{q.answer}</p>
-        </details>
-      ))}
+      {questions.map((q) => {
+        const n = t.apiGuides.faq.indexOf(q);
+        const provider = n === 1 ? "openai" : n === 2 ? "claude" : undefined;
+        return (
+          <details data-api-faq={n >= 0 || undefined} data-provider={provider}>
+            <summary>
+              {q.question}
+              <span>+</span>
+            </summary>
+            <p>{q.answer}</p>
+            {provider && (
+              <div class="provider-actions">
+                <ProviderLink {lang} {provider} official placement="faq" />
+                <ProviderLink {lang} {provider} placement="faq" />
+              </div>
+            )}
+          </details>
+        );
+      })}
     </div>
   </section>
   <section class="band split">
     <h2>{t.featured}</h2>
     <div>
-      {featured.map(([slug, label]) => (
+      {(guideLocale === lang
+        ? featured
+        : providers.map((p) => [
+            guideSlugs[p],
+            p === "custom" ? t.apiGuides.custom : brands[p],
+          ])
+      ).map(([slug, label]) => (
         <a
           class="related line"
-          href={path(guideLocale, slug)}
-          lang={guideLocale}
-          hreflang={guideLocale}
+          href={path(lang, slug)}
+          lang={lang}
+          hreflang={lang}
         >
           {label}
-          {guideLocale !== lang ? " (English)" : ""}
         </a>
       ))}
-      <a class="line" href={path(guideLocale, "guides")}>
+      <a class="line" href={path(lang, "guides")}>
         {t.guides}
-        {guideLocale !== lang ? " (English)" : ""} <ArrowUpRight size={16} />
+        <ArrowUpRight size={16} />
       </a>
     </div>
   </section>

@@ -1,4 +1,5 @@
 ---
+import BrandIcon from "./BrandIcon.astro";
 import {
   ArrowUpRight,
   Blocks,
@@ -81,13 +82,7 @@ const projects = [
           [t.follow, x, "x", "x_profile_click"],
         ].map(([label, url, icon, event]) => (
           <a href={url} data-event={event} rel="noopener noreferrer">
-            <img
-              class="brand-glyph"
-              src={"/brand/" + icon + ".svg"}
-              width="17"
-              height="17"
-              alt=""
-            />
+            <BrandIcon name={icon === "github" ? "github" : "x"} size={17} />
             {label}
           </a>
         ))}

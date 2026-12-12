@@ -7,7 +7,6 @@ import Social from "./Social.astro";
 import {
   langs,
   path,
-  guideLang,
   mailto,
   profile,
   repo,
@@ -42,7 +41,7 @@ const {
   } = Astro.props,
   t = copy(lang),
   home = path(lang),
-  guides = path(guideLang(lang), "guides");
+  guides = path(lang, "guides");
 const nav = [
   [t.features, home + "#features"],
   [t.how, home + "#how"],
@@ -62,7 +61,7 @@ const footer = [
   [
     t.resources,
     [
-      [guideLang(lang) === lang ? t.guides : t.guides + " (English)", guides],
+      [t.guides, guides],
       [t.faq, home + "#faq"],
       [t.policy, path(lang, "privacy")],
       [t.contact, path(lang, "contact")],
@@ -177,7 +176,7 @@ const schema = missing
               {[
                 ...nav,
                 [
-                  guideLang(lang) === lang ? t.guides : t.guides + " (English)",
+                  t.guides,
                   guides,
                 ],
               ].map(([label, url]) => (
@@ -199,7 +198,7 @@ const schema = missing
     </header>
     <main id="main" class="wrap">
       {crumbs.length > 0 && (
-        <nav class="crumbs" aria-label="Breadcrumb">
+        <nav class="crumbs" aria-label={t.breadcrumb}>
           {crumbs.map((c, i) =>
             i === crumbs.length - 1 ? (
               <span aria-current="page">{c.label}</span>
@@ -250,7 +249,7 @@ const schema = missing
       </div>
       <div class="wrap footbase">
         <span>
-          © {new Date().getFullYear()} LingoTap. Built by{" "}
+          © {new Date().getFullYear()} LingoTap. {t.builtBy}{" "}
           <a
             href={profile}
             data-event="github_profile_click"

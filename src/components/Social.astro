@@ -1,4 +1,5 @@
 ---
+import BrandIcon from "./BrandIcon.astro";
 import { repo, x } from "../lib/site";
 ---
 
@@ -10,7 +11,7 @@ import { repo, x } from "../lib/site";
     aria-label="LingoTap · GitHub"
     data-event="github_repository_click"
   >
-    <img src="/brand/github.svg" width="19" height="19" alt="" />
+    <BrandIcon name="github" size={19} />
   </a>
   <a
     class="icon"
@@ -19,6 +20,6 @@ import { repo, x } from "../lib/site";
     aria-label="Kaka · X"
     data-event="x_profile_click"
   >
-    <img src="/brand/x.svg" width="16" height="16" alt="" />
+    <BrandIcon name="x" size={16} />
   </a>
 </div>

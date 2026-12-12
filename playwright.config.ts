@@ -3,10 +3,13 @@ export default defineConfig({
   testDir: "./tests",
   workers: 3,
   projects: [
-    { name: "site", testIgnore: "**/mobile-feedback.spec.ts" },
+    {
+      name: "site",
+      testIgnore: ["**/mobile-feedback.spec.ts", "**/provider-guides.spec.ts"],
+    },
     ...(["chromium", "webkit"] as const).map((browserName) => ({
       name: "mobile-" + browserName,
-      testMatch: "**/mobile-feedback.spec.ts",
+      testMatch: ["**/mobile-feedback.spec.ts", "**/provider-guides.spec.ts"],
       use: {
         ...devices["iPhone 15 Pro"],
         browserName,

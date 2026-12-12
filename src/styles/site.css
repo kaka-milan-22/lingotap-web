@@ -15,6 +15,7 @@
   font-display: swap;
 }
 :root {
+  --brand-icon: #18181b;
   --bg: #fafbfc;
   --surface: #fff;
   --surface-secondary: #f3f5f7;
@@ -46,6 +47,7 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
+  --brand-icon: #e4e4e7;
   --bg: #16181c;
   --surface: #202329;
   --surface-secondary: #292d32;
@@ -195,11 +197,8 @@ summary:hover {
 [data-theme="dark"] .sun {
   display: block;
 }
-.social img {
+.social .brand-glyph {
   display: block;
-}
-[data-theme="dark"] .social img {
-  filter: invert(1);
 }
 .dropdown {
   position: relative;
@@ -1011,12 +1010,6 @@ footer {
     display: none;
   }
 }
-.social img[src="/brand/x.svg"] {
-  filter: invert(1);
-}
-[data-theme="dark"] .social img[src="/brand/x.svg"] {
-  filter: none;
-}
 @media (min-width: 980px) {
   .header-social {
     display: block;
@@ -1052,15 +1045,6 @@ footer {
 .prose h2 {
   letter-spacing: -0.025em;
 }
-.profile-social .brand-glyph[src="/brand/x.svg"] {
-  filter: invert(1);
-}
-[data-theme="dark"] .profile-social .brand-glyph {
-  filter: invert(1);
-}
-[data-theme="dark"] .profile-social .brand-glyph[src="/brand/x.svg"] {
-  filter: none;
-}
 main:has(.profile) > .crumbs {
   max-width: 944px;
   margin: 10px auto 8px;
@@ -1082,7 +1066,7 @@ main:has(.profile) > .crumbs {
 .meaning :focus-visible {
   outline-color: var(--popup-action);
 }
-.top .social img,
+.top .social .brand-glyph,
 .top .theme svg,
 .top .languages summary > svg:first-child {
   width: 19px;
@@ -1128,3 +1112,35 @@ main:has(.profile) > .crumbs {
   .pitch > p { font-size: 16px; line-height: 1.55; margin: 16px auto 18px; }
   .ctas .try { min-height: 46px; }
 }
+
+.provider-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.provider-cards a, .api-toc, .api-warning {
+  background: var(--surface-secondary);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+.provider-cards a:hover { border-color: var(--primary); }
+.provider-cards strong, .provider-cards span { display: block; }
+.provider-cards strong { color: var(--primary); }
+.provider-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin: .75rem 0; }
+.key-button, .prose a.key-button { display: inline-block; padding: .7rem 1rem; background: var(--primary); color: var(--primary-text); border-radius: .6rem; text-decoration: none; }
+.api-toc { margin: 1.5rem 0; }
+.prose .api-toc h2, .prose .api-warning h2 { margin-top: 0; }
+.api-toc ul, .api-article ol { padding-inline-start: 1.5rem; }
+.api-article ol { list-style: decimal; }
+.api-article li { margin-block: .7rem; }
+.api-article > p:first-child, .api-article h2:nth-of-type(2) + p, .api-warning { border-inline-start: 3px solid var(--primary); padding-inline-start: 1rem; }
+.api-table { width:100%; border-collapse: collapse; }
+.api-table td, .api-table th { padding: .75rem; text-align: start; vertical-align: top; border-bottom: 1px solid var(--border); }
+.api-warning { margin-block: 2rem; }
+.prose:has(.api-article), .provider-start, .faqs { overflow-wrap: anywhere; }
+@media (max-width: 639px) { .provider-cards { grid-template-columns: 1fr; } }
+
+.brand-glyph { color: var(--brand-icon); }
+a:is(:hover, :focus-visible) > .brand-glyph { color: var(--primary); }

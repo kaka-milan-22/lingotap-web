@@ -1,4 +1,5 @@
 // Run after a build when guide titles change. Commit the JPEGs for browser-free Pages builds.
+import { existsSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import { load } from "cheerio";
 import { readFile, readdir, mkdir } from "node:fs/promises";
@@ -29,6 +30,8 @@ try {
     const path = new URL($('meta[property="og:image"]').attr("content"))
       .pathname;
     if (!path.startsWith("/media/pages/") && !path.startsWith("/media/guides/"))
+      continue;
+    if (process.argv.includes("--missing-only") && existsSync("public" + path))
       continue;
     if (slug && process.argv.includes("--pages-only")) continue;
     const lang = $("html").attr("lang"),
