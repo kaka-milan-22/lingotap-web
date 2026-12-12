@@ -2,7 +2,7 @@
 
 ## 线上基线与本地构建
 
-| 检查项 | 正式站点（只读抓取） | 本地发布候选版本 |
+| 检查项 | 上线前生产基线 | 发布版本 |
 |---|---:|---:|
 | Sitemap 中可索引 URL | 54 | 84 |
 | 英文 / 简中页面 | 15 / 15 | 27 / 27 |
@@ -11,11 +11,13 @@
 | 首页最大点击深度 | 3 | 3 |
 | 断链 / 孤立页 / 重复元数据 | 0 / 0 / 0 | 0 / 0 / 0 |
 | Structured Data 错误 | 0 | 0 |
-| SEO 警告 | 42 | 60 |
+| SEO 警告 | 42 | 40 |
 
 现网普通 HTTP 客户端可取得完整 HTML、robots.txt、XML Sitemap 及其列出的页面。正式域名允许抓取，pages.dev 根域返回 X-Robots-Tag noindex。/en/、/en/guides/、/guides 均一次跳转至正式带尾斜杠 URL。实际选定的 Canonical、Googlebot 渲染与索引状态须由所有者在 Search Console 查看。以上数值不含独立返回 404 的错误页。[线上报告](../reports/seo-production.md) · [逐 URL 与重定向记录](../reports/seo-production.json)
 
-原站已有 SSG 和有效的国际路由；限制主要在指南覆盖面、文章实操深度，以及索引与专题的语义。现网 20 篇文章均缺少明确作者和 datePublished，两种 Guides 索引缺少 CollectionPage。本地补入已公开文章的首次发布日期；新稿首次公开后再更新 published。40 篇文章等待确认作者身份，另有 20 篇新稿等待真实首次公开日期。这两类提示完整保留在报告中。[本地报告](../reports/seo-audit.md) · [机器可读结果](../reports/seo-audit.json)
+上线前 20 篇文章均缺少明确作者和 datePublished，两种 Guides 索引缺少 CollectionPage。2026-12-12 发布时，20 篇新稿记录了实际首次公开日。现有 40 条提示全部为指南待确认作者署名。[上线前报告](https://github.com/kaka-milan-22/lingotap-web/blob/69b948d/reports/seo-production.md) · [当前本地报告](../reports/seo-audit.md) · [当前生产报告](../reports/seo-production.md)
+
+正式部署为 Cloudflare Pages `10b06bce`，站点源代码提交为 `69b948d`。已通过正式域名复核原生邮件链接与移动端复制反馈。联系方式测试仅验证真实 href，涉及 Analytics 的交互测试在浏览器内取消协议导航，防止 macOS 打开邮件草稿。Search Console 提交尚待具有站点权限的 Google 账号完成授权。
 
 ## 实施与复核
 

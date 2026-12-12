@@ -3,7 +3,7 @@
 | Metric | Result |
 |---|---|
 | scope | local build |
-| checkedAt | 2026-12-12T06:06:38.488Z |
+| checkedAt | 2026-12-12T06:09:15.510Z |
 | totalPages | 85 |
 | indexablePages | 84 |
 | pagesPerLanguage | {"en":27,"zh-TW":5,"zh-CN":27,"ko":5,"ja":5,"it":5,"fr":5,"es":5} |

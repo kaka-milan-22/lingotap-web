@@ -1,6 +1,6 @@
 {
   "environment": "local build",
-  "checkedAt": "2026-12-12T06:06:38.488Z",
+  "checkedAt": "2026-12-12T06:09:15.510Z",
   "totalPages": 85,
   "indexablePages": 84,
   "pagesPerLanguage": {
@@ -64,21 +64,6 @@
   "errors": [],
   "externalChecks": [
     {
-      "url": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg",
-      "status": 200,
-      "final": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg"
-    },
-    {
-      "url": "https://x.com/kakadevops",
-      "status": 200,
-      "final": "https://x.com/kakadevops"
-    },
-    {
-      "url": "https://tools.kakacn.com/",
-      "status": 200,
-      "final": "https://tools.kakacn.com/"
-    },
-    {
       "url": "https://github.com/kaka-milan-22/LingoTap",
       "status": 200,
       "final": "https://github.com/kaka-milan-22/LingoTap"
@@ -87,6 +72,16 @@
       "url": "https://github.com/kaka-milan-22/LingoTap/issues",
       "status": 200,
       "final": "https://github.com/kaka-milan-22/LingoTap/issues"
+    },
+    {
+      "url": "https://tools.kakacn.com/",
+      "status": 200,
+      "final": "https://tools.kakacn.com/"
+    },
+    {
+      "url": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg",
+      "status": 200,
+      "final": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg"
     },
     {
       "url": "https://github.com/kaka-milan-22",
@@ -109,19 +104,9 @@
       "final": "https://github.com/kaka-milan-22/LingoTap/blob/code/CHANGELOG.md"
     },
     {
-      "url": "https://github.com/kaka-milan-22/LingoTap/issues/new?title=Feature+request",
-      "status": 200,
-      "final": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fkaka-milan-22%2FLingoTap%2Fissues%2Fnew%3Ftitle%3DFeature%2Brequest"
-    },
-    {
       "url": "https://github.com/kaka-milan-22/AnB",
       "status": 200,
       "final": "https://github.com/kaka-milan-22/AnB"
-    },
-    {
-      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
-      "status": 200,
-      "final": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
     },
     {
       "url": "https://github.com/kaka-milan-22/repoaudit",
@@ -134,14 +119,19 @@
       "final": "https://github.com/kaka-milan-22/kops"
     },
     {
-      "url": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section",
+      "url": "https://x.com/kakadevops",
       "status": 200,
-      "final": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section"
+      "final": "https://x.com/kakadevops"
     },
     {
-      "url": "https://dictionary.cambridge.org/dictionary/english/put-off",
+      "url": "https://github.com/kaka-milan-22/LingoTap/issues/new?title=Feature+request",
       "status": 200,
-      "final": "https://dictionary.cambridge.org/dictionary/english/put-off"
+      "final": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fkaka-milan-22%2FLingoTap%2Fissues%2Fnew%3Ftitle%3DFeature%2Brequest"
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "status": 200,
+      "final": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
     },
     {
       "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project",
@@ -149,9 +139,9 @@
       "final": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project"
     },
     {
-      "url": "https://www.rfc-editor.org/rfc/rfc8174.html",
+      "url": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section",
       "status": 200,
-      "final": "https://www.rfc-editor.org/rfc/rfc8174.html"
+      "final": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section"
     },
     {
       "url": "https://sre.google/sre-book/postmortem-culture/",
@@ -159,9 +149,19 @@
       "final": "https://sre.google/sre-book/postmortem-culture/"
     },
     {
+      "url": "https://dictionary.cambridge.org/dictionary/english/put-off",
+      "status": 200,
+      "final": "https://dictionary.cambridge.org/dictionary/english/put-off"
+    },
+    {
       "url": "https://x.com/intent/post",
       "status": 200,
       "final": "https://x.com/i/jf/onboarding/web?redirect_after_login=%2Fintent%2Fpost&mode=login"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8174.html",
+      "status": 200,
+      "final": "https://www.rfc-editor.org/rfc/rfc8174.html"
     }
   ],
   "redirectChecks": [],
@@ -215,14 +215,6 @@
       "type": "WebPage"
     },
     {
-      "path": "/zh-cn/privacy/",
-      "lang": "zh-CN",
-      "title": "隐私与透明度 | LingoTap",
-      "h1": "隐私与透明度",
-      "status": 200,
-      "type": "WebPage"
-    },
-    {
       "path": "/zh-cn/",
       "lang": "zh-CN",
       "title": "LingoTap - Chrome 划词翻译与英语学习插件",
@@ -237,6 +229,14 @@
       "h1": "英语学习指南",
       "status": 200,
       "type": "CollectionPage"
+    },
+    {
+      "path": "/zh-cn/privacy/",
+      "lang": "zh-CN",
+      "title": "隐私与透明度 | LingoTap",
+      "h1": "隐私与透明度",
+      "status": 200,
+      "type": "WebPage"
     },
     {
       "path": "/zh-cn/guides/use-ai-to-learn-english/",

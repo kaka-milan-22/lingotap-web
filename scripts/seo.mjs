@@ -464,7 +464,9 @@ try {
   for (const width of live ? [390] : [375, 820, 1280]) {
     await page.setViewportSize({ width, height: 850 });
     for (const p of paths) {
-      await page.goto(site.base + p, { waitUntil: "domcontentloaded" });
+      // Measure the rendered layout after external stylesheets have loaded.
+      await page.goto(site.base + p, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
       check(
         (await page.locator("main").innerText()) &&
           (await page.evaluate(
