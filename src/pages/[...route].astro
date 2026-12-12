@@ -1,17 +1,23 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../components/Layout.astro";
+import CopyLink from "../components/CopyLink.astro";
 import DeveloperProfile from "../components/DeveloperProfile.astro";
 import Home from "../components/Home.astro";
+import DeveloperPath from "../components/DeveloperPath.astro";
 import Install from "../components/Install.astro";
 import { copy } from "../lib/copy";
 import {
+  guideHub,
+  shareImage,
   langs,
   path,
   repo,
   profile,
   x,
   origin,
+  email,
+  mailto,
   contentDate,
   type Lang,
 } from "../lib/site";
@@ -19,11 +25,11 @@ export async function getStaticPaths() {
   const guides = await getCollection("guides");
   const routes: { lang: Lang; slug: string }[] = [];
   for (const lang of langs)
-    for (const slug of ["", "privacy", "changelog", "about"])
+    for (const slug of ["", "privacy", "changelog", "about", "contact"])
       routes.push({ lang, slug });
 
   for (const lang of ["en", "zh-CN"] as const)
-    routes.push({ lang, slug: "guides" });
+    routes.push({ lang, slug: "guides" }, { lang, slug: guideHub });
   for (const entry of guides) {
     const [locale, key] = entry.id.split("/");
     routes.push({
@@ -45,15 +51,32 @@ const localeGuides = all.filter((e) =>
 );
 const entry = localeGuides.find((e) => slug === "guides/" + e.id.split("/")[1]);
 const Content = entry ? (await render(entry)).Content : null;
+const hub = slug === guideHub;
+const hubLabel = zh ? "开发者英语学习路径" : "English for developers";
 const index = slug === "guides",
   about = slug === "about",
   privacy = slug === "privacy",
   changes = slug === "changelog";
 const label =
   entry?.data.title ||
-  (index ? t.guides : about ? t.about : privacy ? t.privacy : t.changes);
+  (hub
+    ? hubLabel
+    : index
+      ? t.guides
+      : about
+        ? t.about
+        : privacy
+          ? t.privacy
+          : slug === "contact"
+            ? t.contact
+            : t.changes);
 const description =
   entry?.data.description ||
+  (hub
+    ? zh
+      ? "从阅读技术文档、跟进 GitHub 项目，到写好 Kubernetes 事件交接，用五篇实战指南练习工程英语。"
+      : "Practice English for software engineering through technical manuals, GitHub reviews, Kubernetes documentation and remote incident handoffs."
+    : "") ||
   (index
     ? zh
       ? "从网页阅读、语境翻译到生词复习，按主题查找可实际操作的 LingoTap 学习指南。"
@@ -62,17 +85,19 @@ const description =
       ? t.motivation
       : privacy
         ? t.local
-        : t.release);
+        : slug === "contact"
+          ? t.contactIntro
+          : t.release);
 const crumbs = [
   { label: t.home, url: path(lang) },
-  ...(entry ? [{ label: t.guides, url: path(lang, "guides") }] : []),
+  ...(entry || hub ? [{ label: t.guides, url: path(lang, "guides") }] : []),
   { label, url: path(lang, slug) },
 ];
 const alternates = entry
   ? langs.filter((l) =>
       all.some((e) => e.id === l.toLowerCase() + "/" + entry.id.split("/")[1]),
     )
-  : index
+  : index || hub
     ? (["en", "zh-CN"] as Lang[])
     : [...langs];
 const canonical = origin + path(lang, slug);
@@ -82,32 +107,61 @@ const graph = about
         "@type": "Person",
         "@id": origin + "/about/#person",
         name: "Kaka",
-        jobTitle: "Senior DevOps Engineer",
-        url: origin + "/about/",
+        email,
+        jobTitle: "Senior DevOps Engineer & Independent Developer",
+        url: origin + path(lang, "about"),
         image: origin + "/media/kaka.webp",
         sameAs: [profile, x],
       },
     ]
-  : entry
+  : index || hub
     ? [
         {
-          "@type": "Article",
-          headline: label,
-          description,
-          dateModified: entry.data.updated,
-          inLanguage: lang,
-          mainEntityOfPage: canonical,
-          image: origin + "/media/share-" + lang + ".png",
-          ...(entry.data.author
-            ? { author: { "@id": origin + "/about/#person" } }
-            : {}),
+          "@type": "ItemList",
+          "@id": canonical + "#list",
+          itemListElement: localeGuides
+            .filter((e) => !hub || e.data.category === "developer")
+            .map((e, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: e.data.title,
+              url: origin + path(lang, "guides/" + e.id.split("/")[1]),
+            })),
         },
       ]
-    : [];
+    : entry
+      ? [
+          {
+            "@type": "Article",
+            headline: label,
+            description,
+            dateModified: entry.data.updated,
+            ...(entry.data.published
+              ? { datePublished: entry.data.published }
+              : {}),
+            inLanguage: lang,
+            mainEntityOfPage: canonical,
+            image: origin + shareImage(lang, slug),
+            ...(entry.data.author
+              ? {
+                  author: {
+                    "@type": "Person",
+                    name: "Kaka",
+                    "@id": origin + "/about/#person",
+                    url: origin + path(lang, "about"),
+                  },
+                }
+              : {}),
+          },
+        ]
+      : [];
 const categoryNames = {
+  developer: hubLabel,
+  pronunciation: zh ? "发音练习" : "Pronunciation",
+  tutorials: zh ? "LingoTap 使用教程" : "LingoTap tutorials",
   reading: zh ? "英语阅读" : "English learning",
-  translation: zh ? "语境翻译" : "Translation",
-  vocabulary: zh ? "生词复习" : "Vocabulary",
+  translation: zh ? "语境翻译" : "Contextual translation",
+  vocabulary: zh ? "生词积累" : "Vocabulary building",
 };
 const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
 ---
@@ -119,27 +173,38 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
     {...{ lang, slug, description, alternates, crumbs, graph }}
     title={label + " | LingoTap"}
   >
-    {index ? (
+    {index || hub ? (
       <div class="guide-index">
-        <h1>{zh ? "英语学习指南" : "Reading guides"}</h1>
+        <h1>{hub ? hubLabel : zh ? "英语学习指南" : "Reading guides"}</h1>
         <p class="lede">{description}</p>
-        {Object.entries(categoryNames).map(([key, name]) => (
-          <section class="index-section">
-            <h2>{name}</h2>
-            <div>
-              {localeGuides
-                .filter((e) => e.data.category === key)
-                .map((e) => (
-                  <article>
-                    <h3>
-                      <a href={urlFor(e.id)}>{e.data.title}</a>
-                    </h3>
-                    <p>{e.data.description}</p>
-                  </article>
-                ))}
-            </div>
-          </section>
-        ))}
+        {hub ? (
+          <DeveloperPath lang={lang} entries={localeGuides} />
+        ) : (
+          Object.entries(categoryNames).map(([key, name]) => (
+            <section class="index-section">
+              <h2>
+                {key === "developer" ? (
+                  <a href={path(lang, guideHub)}>{name}</a>
+                ) : (
+                  name
+                )}
+              </h2>
+              <div>
+                {localeGuides
+                  .filter((e) => e.data.category === key)
+                  .map((e) => (
+                    <article>
+                      <h3>
+                        <a href={urlFor(e.id)}>{e.data.title}</a>
+                      </h3>
+                      <p>{e.data.description}</p>
+                    </article>
+                  ))}
+              </div>
+            </section>
+          ))
+        )}
+        <Install lang={lang} position="guides" />
       </div>
     ) : about ? (
       <DeveloperProfile lang={lang} />
@@ -148,7 +213,21 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
         <h1>{label}</h1>
         {entry && Content && (
           <>
-            <p class="dateline">
+            <p
+              class="dateline"
+              data-first-publication-pending={
+                entry.data.published ? undefined : "true"
+              }
+            >
+              {entry.data.published && (
+                <>
+                  {zh ? "首次发布" : "Published"}{" "}
+                  <time datetime={entry.data.published}>
+                    {entry.data.published}
+                  </time>{" "}
+                  ·{" "}
+                </>
+              )}
               {entry.data.author && (
                 <>
                   <a href={path(lang, "about")}>
@@ -169,7 +248,40 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
               <time datetime={entry.data.updated}>{entry.data.updated}</time>
             </p>
             <Content />
-            <Install lang={lang} position="article" />
+            {slug === "guides/how-to-configure-ai-providers" && (
+              <figure>
+                <img
+                  src={`/media/${lang.replace("-", "_")}-provider-settings-800.webp`}
+                  srcset={`/media/${lang.replace("-", "_")}-provider-settings-400.webp 400w, /media/${lang.replace("-", "_")}-provider-settings-800.webp 800w`}
+                  sizes="(max-width:780px) 92vw, 730px"
+                  alt={
+                    zh
+                      ? "LingoTap 设置中的服务商和模型选择界面"
+                      : "Provider and model selection in LingoTap Settings"
+                  }
+                  width="800"
+                  height="500"
+                  loading="lazy"
+                />
+                <figcaption>
+                  {zh
+                    ? "扩展设置：先选择服务商，再测试文本模型。"
+                    : "Extension Settings. Select the provider before testing a text model."}
+                </figcaption>
+              </figure>
+            )}
+            {slug === "guides/how-to-use-lingotap" && (
+              <a class="related" href={path(lang) + "#demo"}>
+                {zh
+                  ? "先在本地演示中试一次选词和收藏"
+                  : "Try selecting and saving a word in the local demo"}
+              </a>
+            )}
+            <Install
+              lang={lang}
+              position="article_bottom"
+              articleSlug={entry.id.split("/")[1]}
+            />
             <div class="sharing">
               <a
                 href={
@@ -181,9 +293,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
               >
                 {zh ? "分享到 X" : "Share on X"}
               </a>
-              <button data-copy={canonical}>
-                {zh ? "复制链接" : "Copy link"}
-              </button>
+              <CopyLink lang={lang} placement="share" url={canonical} label={zh ? "复制链接" : "Copy link"} />
             </div>
             <h2>{t.related}</h2>
             {entry.data.related
@@ -194,6 +304,44 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
                   {e.data.title}
                 </a>
               ))}
+          </>
+        )}
+        {slug === "contact" && (
+          <>
+            <p>{t.contactIntro}</p>
+            <div class="sharing">
+              <!--email_off--><a href={mailto}>{email}</a><!--/email_off-->
+              <a
+                href={profile}
+                rel="noopener noreferrer"
+                data-event="github_profile_click"
+              >
+                {t.ghProfile}
+              </a>
+              <a
+                href={x}
+                rel="noopener noreferrer"
+                data-event="x_profile_click"
+              >
+                {t.follow}
+              </a>
+            </div>
+            <h2>{t.bug}</h2>
+            <p>{t.bugHelp}</p>
+            <a href={repo + "/issues"} rel="noopener noreferrer">
+              GitHub Issues
+            </a>
+            <h2>{t.request}</h2>
+            <p>{t.requestHelp}</p>
+            <a
+              href={repo + "/issues/new?title=Feature+request"}
+              rel="noopener noreferrer"
+            >
+              {t.request}
+            </a>
+            <h2>{t.feedback}</h2>
+            <p>{t.feedbackHelp}</p>
+            <!--email_off--><a href={mailto}>{t.emailLabel}</a><!--/email_off-->
           </>
         )}
         {privacy && (
@@ -214,6 +362,13 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
             <p>{t.manage}</p>
             <h2>{t.analytics}</h2>
             <p>{t.consentInfo}</p>
+            <h2>{t.contactInfo}</h2>
+            <p>
+              {t.privacyContact} <!--email_off--><a href={mailto}>{email}</a><!--/email_off-->
+            </p>
+            <p>
+              <a href={path(lang, "contact")}>{t.contact}</a>
+            </p>
             <a rel="noopener noreferrer" href={repo + "/blob/code/PRIVACY.md"}>
               {t.privacy} · GitHub
             </a>

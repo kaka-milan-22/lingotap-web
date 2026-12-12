@@ -1,18 +1,20 @@
 ---
-import { install, type Lang } from "../lib/site";
+import CopyLink from "./CopyLink.astro";
+import { install, origin, path, type Lang } from "../lib/site";
 import { copy } from "../lib/copy";
 interface Props {
   lang: Lang;
   position: string;
+  articleSlug?: string;
 }
-const { lang, position } = Astro.props;
+const { lang, position, articleSlug } = Astro.props;
 ---
 
 <a
   class="install button"
   data-event="chrome_store_click"
   data-position={position}
-  href={install(position)}
+  href={install(position, articleSlug)}
   rel="noopener noreferrer"
 >
   {position === "hero" && (
@@ -27,5 +29,38 @@ const { lang, position } = Astro.props;
       <circle cx="12" cy="12" r="3.7" />
     </svg>
   )}
-  {copy(lang).add}
+  {articleSlug || position === "guides"
+    ? lang === "zh-CN"
+      ? "将 LingoTap 添加至 Chrome"
+      : "Add LingoTap to Chrome"
+    : copy(lang).add}
 </a>
+
+{(articleSlug || position === "guides") && (
+  <div class="guide-mobile">
+    <a href={path(lang) + "#demo"}>{copy(lang).tryDemo}</a>
+    <CopyLink lang={lang} placement="guide" url={origin + path(lang, articleSlug ? "guides/" + articleSlug : "guides")} />
+  </div>
+)}
+<style>
+  .guide-mobile {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .guide-mobile > * {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  @media (min-width: 980px) {
+    .guide-mobile {
+      display: none;
+    }
+  }
+  :global([data-mobile="true"]) .guide-mobile {
+    display: flex;
+  }
+</style>

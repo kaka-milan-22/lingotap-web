@@ -3,7 +3,8 @@ title: "Choose English websites that make good reading practice"
 description: "Pick a short page about something you already understand. Familiar subject matter lets you spend attention on how English expresses an idea."
 updated: "2026-12-12"
 category: "reading"
-related: ["learn-english-while-browsing", "listen-to-english-pronunciation-in-chrome"]
+related: ["learn-english-while-browsing", "read-english-news-without-translating-every-word", "learn-english-reading-wikipedia"]
+published: "2026-12-12"
 ---
 
 Pick a short page about something you already understand. Familiar subject matter lets you spend attention on how English expresses an idea.
@@ -19,3 +20,9 @@ In a recipe, follow action verbs: “Fold the berries into the batter” asks fo
 ## Return to the original page
 
 After each lookup, close the overlay and reread the paragraph. At the end, write one sentence answering the question you came with. Keep one expression that helped you answer it.
+
+## Compare two candidate pages
+
+Read the first two sentences of a familiar tool's release note and of a general-interest feature. Close both and describe each in one line. Choose the one for which you can name an event and one detail. If both are easy, choose the one whose style you want to imitate: a release note for succinct changes, a feature for description. Recheck after a paragraph instead of committing to the entire page.
+
+With a page in hand, [build a one-paragraph reading routine](../learn-english-while-browsing/).

@@ -3,7 +3,8 @@ title: "把日常浏览变成英语阅读练习"
 description: "用一篇本来就想读完的文章练英语。每段只查一个影响理解的表达，然后回到原文。"
 updated: "2026-12-12"
 category: "reading"
-related: ["listen-to-english-pronunciation-in-chrome", "read-english-websites-for-language-learning"]
+related: ["read-english-websites-for-language-learning", "read-english-news-without-translating-every-word", "learn-english-vocabulary-in-context"]
+published: "2026-12-12"
 ---
 
 用一篇本来就想读完的文章练英语。每段只查一个影响理解的表达，然后回到原文。
@@ -19,3 +20,9 @@ related: ["listen-to-english-pronunciation-in-chrome", "read-english-websites-fo
 ## 用回忆收尾
 
 关掉浮窗，用一句英语复述迷路的原因。想用 rolled in 描述天气，就连同原句收藏。下次复习，先试着补全 “The fog ___ before noon”。
+
+## 不查第二遍，也能回答什么？
+
+试读 “By noon the fog had lifted, revealing the trail again.”。先回答发生了什么、什么时候发生。如果复述成「徒步者举起了什么」，回去找 had lifted 的主语。读完一段，再决定是否收藏这个搭配。
+
+想换材料时，可用[首段筛选练习](../read-english-websites-for-language-learning/)。

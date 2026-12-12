@@ -12,11 +12,25 @@ const write = (key: string, value: string) => {
   } catch {}
 };
 const ga = document.body.dataset.ga;
+const pagePath = document.body.dataset.pagePath;
 type AnalyticsWindow = Window & {
   dataLayer: unknown[];
   gtag?: (...args: unknown[]) => void;
 };
 const analytics = window as unknown as AnalyticsWindow;
+// Keep native email navigation private, including GA enhanced outbound measurement.
+for (const type of ["click", "auxclick"])
+  window.addEventListener(
+    type,
+    (event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest('a[href^="mailto:"]')
+      )
+        event.stopImmediatePropagation();
+    },
+    { capture: true },
+  );
 function enable() {
   if (!ga || analytics.gtag) return;
   analytics.dataLayer = analytics.dataLayer || [];
@@ -25,7 +39,7 @@ function enable() {
   };
   analytics.gtag("js", new Date());
   analytics.gtag("config", ga, {
-    page_location: location.origin + location.pathname,
+    page_location: location.origin + pagePath,
     page_referrer: "",
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
@@ -34,6 +48,7 @@ function enable() {
   script.async = true;
   script.src = "https://www.googletagmanager.com/gtag/js?id=" + ga;
   document.head.append(script);
+  if (document.body.dataset.article) track("guide_view");
 }
 const consent = document.querySelector<HTMLElement>(".consent");
 if (consent) {
@@ -55,7 +70,14 @@ if (consent) {
 }
 export function track(event: string, position?: string) {
   if (read("analytics") === "yes")
-    analytics.gtag?.("event", event, position ? { position } : {});
+    analytics.gtag?.("event", event, {
+      page_path: pagePath,
+      language: document.documentElement.lang,
+      ...(document.body.dataset.article
+        ? { article_slug: document.body.dataset.article }
+        : {}),
+      ...(position ? { cta_location: position } : {}),
+    });
 }
 const theme = document.querySelector<HTMLButtonElement>(".theme");
 theme?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
@@ -69,28 +91,57 @@ theme?.addEventListener("click", () => {
     ?.setAttribute("content", dark ? "#16181c" : "#fafbfc");
   track("theme_change");
 });
-export function notice(message: string) {
-  const p = document.querySelector("#notice");
-  if (p) p.textContent = message;
+const copyAttempts = new WeakMap<HTMLElement, symbol>();
+const copyTimers = new WeakMap<HTMLElement, number>();
+let announceTimer: number;
+function announce(message: string) {
+  const region = document.querySelector("#notice");
+  if (!region) return;
+  region.textContent = message;
+  window.clearTimeout(announceTimer);
+  announceTimer = window.setTimeout(() => {
+    region.textContent = "";
+  }, 2000);
+}
+
+async function copyLink(button: HTMLElement) {
+  const url = button.dataset.copy!;
+  const attempt = Symbol();
+  copyAttempts.set(button, attempt);
+  window.clearTimeout(copyTimers.get(button));
+  try {
+    await navigator.clipboard.writeText(url);
+    if (copyAttempts.get(button) !== attempt) return;
+    button.dataset.copied = "true";
+    announce(document.body.dataset.copied!);
+    copyTimers.set(
+      button,
+      window.setTimeout(() => {
+        delete button.dataset.copied;
+      }, 2000),
+    );
+  } catch {
+    if (copyAttempts.get(button) !== attempt) return;
+    delete button.dataset.copied;
+    // The native prompt makes the canonical URL selectable even inside WebViews.
+    window.prompt(document.body.dataset.copyManual, url);
+  }
 }
 document.addEventListener("click", async (e) => {
   const el = e.target instanceof Element ? e.target : null;
   const event = el?.closest<HTMLElement>("[data-event]");
   if (event?.dataset.event) {
     track(event.dataset.event, event.dataset.position);
+    if (
+      event.dataset.event === "chrome_store_click" &&
+      ["guides", "article_bottom"].includes(event.dataset.position || "")
+    )
+      track("guide_cta_click", event.dataset.position);
     if (event.dataset.event === "github_repository_click")
       track("github_click");
   }
   const copy = el?.closest<HTMLElement>("[data-copy]");
-  if (copy) {
-    const url = copy.dataset.copy || location.href;
-    try {
-      await navigator.clipboard.writeText(url);
-      notice(document.body.dataset.copied || "Copied");
-    } catch {
-      window.prompt("Copy link", url);
-    }
-  }
+  if (copy) await copyLink(copy);
   for (const menu of document.querySelectorAll<HTMLDetailsElement>(
     "details.dropdown[open]",
   ))

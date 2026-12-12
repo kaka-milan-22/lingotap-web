@@ -1,5 +1,6 @@
 ---
-import { CirclePlay, Link as LinkIcon, ArrowUpRight } from "@lucide/astro";
+import { CirclePlay, ArrowUpRight } from "@lucide/astro";
+import CopyLink from "./CopyLink.astro";
 import Layout from "./Layout.astro";
 import Install from "./Install.astro";
 import Demo from "./Demo.astro";
@@ -13,14 +14,33 @@ const { lang } = Astro.props,
   questions = faq(lang),
   home = path(lang),
   media = lang.replace("-", "_");
-const title =
-  lang === "en"
-    ? "LingoTap – Learn English While Browsing | Chrome Extension"
-    : t.first + t.second + " | LingoTap";
-const description =
-  lang === "en"
-    ? "Learn English while browsing with LingoTap. Translate words in context, listen to pronunciation, and save vocabulary with real examples in Chrome."
-    : t.what + " " + t.intro;
+const title = t.homeTitle,
+  description = t.homeDescription;
+const guideLocale = guideLang(lang);
+const featured =
+  guideLocale === "zh-CN"
+    ? [
+        ["guides/developer-english", "开发者英语学习路径"],
+        [
+          "guides/translate-selected-text-in-chrome",
+          "在 Chrome 中翻译选中的文字",
+        ],
+        [
+          "guides/remember-english-words-with-real-sentences",
+          "用真实例句复习英语单词",
+        ],
+      ]
+    : [
+        ["guides/developer-english", "English for developers"],
+        [
+          "guides/translate-selected-text-in-chrome",
+          "Translate selected text in Chrome",
+        ],
+        [
+          "guides/remember-english-words-with-real-sentences",
+          "Remember words with real sentences",
+        ],
+      ];
 const graph = [
   {
     "@type": "WebSite",
@@ -37,7 +57,10 @@ const graph = [
     applicationCategory: "EducationalApplication",
     operatingSystem: "Desktop operating systems with Google Chrome",
     downloadUrl: store,
-    author: { "@id": origin + "/about/#person" },
+    author: {
+      "@id": origin + "/about/#person",
+      url: origin + path(lang, "about"),
+    },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   },
   {
@@ -69,14 +92,7 @@ const graph = [
           <CirclePlay size={23} />
           {t.tryDemo}
         </a>
-        <button
-          class="copy"
-          data-event="copy_desktop_link"
-          data-copy={origin + home}
-        >
-          <LinkIcon size={17} />
-          {t.copy}
-        </button>
+        <CopyLink lang={lang} placement="hero" url={origin + home} />
       </div>
     </div>
     <Demo lang={lang} />
@@ -125,7 +141,9 @@ const graph = [
           width="800"
           height="500"
           src={"/media/" + media + "-" + file + ".webp"}
-          alt={i ? t.steps3 : t.steps2}
+          srcset={`/media/${media}-${file}-400.webp 400w, /media/${media}-${file}.webp 800w`}
+          sizes="(min-width: 680px) 48vw, 92vw"
+          alt={i ? t.vocabularyAlt : t.contextAlt}
         />
       </article>
     ))}
@@ -162,11 +180,24 @@ const graph = [
       ))}
     </div>
   </section>
-  <section class="band guide-promo">
-    <h2>{t.guides}</h2>
-    <a class="line" href={path(guideLang(lang), "guides")}>
-      {t.guides}
-      {guideLang(lang) !== lang ? " (English)" : ""} <ArrowUpRight size={18} />
-    </a>
+  <section class="band split">
+    <h2>{t.featured}</h2>
+    <div>
+      {featured.map(([slug, label]) => (
+        <a
+          class="related line"
+          href={path(guideLocale, slug)}
+          lang={guideLocale}
+          hreflang={guideLocale}
+        >
+          {label}
+          {guideLocale !== lang ? " (English)" : ""}
+        </a>
+      ))}
+      <a class="line" href={path(guideLocale, "guides")}>
+        {t.guides}
+        {guideLocale !== lang ? " (English)" : ""} <ArrowUpRight size={16} />
+      </a>
+    </div>
   </section>
 </Layout>

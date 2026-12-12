@@ -1,7 +1,9 @@
 node_modules/
 dist/
 .astro/
-reports/
+reports/*
+!reports/seo-audit.*
+!reports/seo-production.*
 test-results/
 .playwright-cli/
 .env

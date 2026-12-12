@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 export const dates = {
   home: "2026-12-12",
+  contact: "2026-12-12",
   privacy: "2026-12-12",
   changelog: "2026-12-12",
   about: "2026-12-12",
@@ -14,6 +15,7 @@ export function modified(url) {
   )
     ? parts.shift()
     : "en";
+  if (parts[1] === "developer-english") return dates.guides;
   if (parts[0] === "guides" && parts[1]) {
     const locale = prefix === "zh-cn" ? "zh-CN" : prefix;
     const markdown = readFileSync(

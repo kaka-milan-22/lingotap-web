@@ -9,7 +9,9 @@
     "preview": "astro preview",
     "test": "playwright test",
     "test:seo": "node scripts/seo.mjs",
-    "audit:lh": "node scripts/lighthouse.mjs"
+    "audit:lh": "node scripts/lighthouse.mjs",
+    "images:guides": "node scripts/guide-images.mjs",
+    "audit:production": "node scripts/seo.mjs --production"
   },
   "engines": {
     "node": ">=22.23.4"

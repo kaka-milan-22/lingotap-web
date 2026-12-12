@@ -73,6 +73,7 @@ test("accessible contrast on all page templates", async ({ page }) => {
     "/guides/how-to-use-lingotap/",
     "/changelog/",
     "/privacy/",
+    "/contact/",
     "/missing-ui-test/",
   ]) {
     await page.goto(url);

@@ -8,11 +8,14 @@ import {
   langs,
   path,
   guideLang,
+  mailto,
   profile,
   repo,
   x,
   install,
   origin,
+  isGuideArticle,
+  guideHub,
   type Lang,
 } from "../lib/site";
 import { copy } from "../lib/copy";
@@ -59,9 +62,10 @@ const footer = [
   [
     t.resources,
     [
-      [t.guides, guides],
+      [guideLang(lang) === lang ? t.guides : t.guides + " (English)", guides],
       [t.faq, home + "#faq"],
       [t.policy, path(lang, "privacy")],
+      [t.contact, path(lang, "contact")],
       [t.ghRepo, repo, "github_repository_click"],
       [t.issue, repo + "/issues"],
     ],
@@ -70,6 +74,7 @@ const footer = [
     t.developer,
     [
       [t.about, path(lang, "about")],
+      [t.contactMe, mailto],
       [t.follow, x, "x_profile_click"],
       [t.ghProfile, profile, "github_profile_click"],
       ["IT Tools", "https://tools.kakacn.com", "related_project_click"],
@@ -84,7 +89,15 @@ const schema = missing
   ? []
   : [
       {
-        "@type": "WebPage",
+        "@type":
+          slug === "guides" || slug === guideHub
+            ? "CollectionPage"
+            : slug === "contact"
+              ? "ContactPage"
+              : "WebPage",
+        ...(slug === "guides" || slug === guideHub
+          ? { mainEntity: { "@id": canonical + "#list" } }
+          : {}),
         "@id": canonical + "#page",
         url: canonical,
         name: title,
@@ -123,7 +136,13 @@ const schema = missing
       }}
     />
   </head>
-  <body data-ga={ga} data-copied={t.copied}>
+  <body
+    data-page-path={missing ? "/404/" : path(lang, slug)}
+    data-article={isGuideArticle(slug) ? slug.slice(7) : undefined}
+    data-ga={ga}
+    data-copied={t.copied}
+    data-copy-manual={t.copyManual}
+  >
     <a class="skip" href="#main">
       {t.skip}
     </a>
@@ -155,7 +174,13 @@ const schema = missing
               <Menu />
             </summary>
             <div>
-              {[...nav, [t.guides, guides]].map(([label, url]) => (
+              {[
+                ...nav,
+                [
+                  guideLang(lang) === lang ? t.guides : t.guides + " (English)",
+                  guides,
+                ],
+              ].map(([label, url]) => (
                 <a
                   rel={
                     url.startsWith("http") ? "noopener noreferrer" : undefined
@@ -206,6 +231,7 @@ const schema = missing
             <summary>
               <h2>{label}</h2>
             </summary>
+            <!--email_off-->
             {links.map((link) => (
               <a
                 href={link[1]}
@@ -218,6 +244,7 @@ const schema = missing
                 {link[0]}
               </a>
             ))}
+            <!--/email_off-->
           </details>
         ))}
       </div>
@@ -244,7 +271,7 @@ const schema = missing
         <button id="decline">{t.decline}</button>
       </aside>
     )}
-    <p id="notice" role="status" class="notice"></p>
+    <p id="notice" role="status" aria-live="polite" aria-atomic="true" class="sr-status"></p>
     <script src="../lib/client.ts"></script>
   </body>
 </html>

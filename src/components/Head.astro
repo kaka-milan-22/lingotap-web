@@ -1,5 +1,11 @@
 ---
-import { origin, path, type Lang } from "../lib/site";
+import {
+  origin,
+  path,
+  isGuideArticle,
+  shareImage,
+  type Lang,
+} from "../lib/site";
 interface Props {
   lang: Lang;
   slug: string;
@@ -12,12 +18,12 @@ interface Props {
 const { lang, slug, title, description, alternates, graph, missing } =
   Astro.props;
 const canonical = origin + path(lang, slug),
-  image = origin + "/media/share-" + lang + ".png";
+  image = origin + shareImage(lang, slug);
 const verify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
 
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="robots" content={missing ? "noindex, follow" : "index, follow"} />
@@ -33,7 +39,7 @@ const verify = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 <meta property="og:site_name" content="LingoTap" />
 <meta
   property="og:type"
-  content={slug.startsWith("guides/") ? "article" : "website"}
+  content={isGuideArticle(slug) ? "article" : "website"}
 />
 <meta
   property="og:locale"

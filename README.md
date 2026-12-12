@@ -21,7 +21,7 @@ pnpm dev
 | --- | --- |
 | `src/pages/` | 首页、内容页、404、robots.txt |
 | `src/components/` | SEO Head、通用布局、导航、安装 CTA、阅读 Demo |
-| `src/content/guides/{en,zh-CN}/` | 20 篇独立 Markdown 文章 |
+| `src/content/guides/{en,zh-CN}/` | 40 篇独立 Markdown 文章 |
 | `src/lib/locales/` | 八种语言的产品、隐私和开发者文案 |
 | `src/styles/` | 两套 Design Tokens、响应式版式、字体和交互样式 |
 | `public/media/` | Alpine 插画、功能截图、发音、开发者头像和分享图 |
@@ -52,3 +52,5 @@ Logo 来自扩展原图，功能截图来自仓库的各语言商店素材，Alp
 开发者头像来自 GitHub 公开资料。GitHub 图标来自 Primer Octicons，X 图标来自官方品牌资源。IT Tools 的仓库主页指向 tools.kakacn.com。[GitHub Profile](https://github.com/kaka-milan-22) · [IT Tools 仓库](https://github.com/kaka-milan-22/it-tools) · [AnB 仓库](https://github.com/kaka-milan-22/AnB) · [Octicons](https://github.com/primer/octicons) · [X Brand Toolkit](https://about.x.com/en/who-we-are/brand-toolkit)
 
 配置与维护见 [部署说明](DEPLOYMENT.md)、[SEO 手册](SEO.md) 和 [内容指南](CONTENT_GUIDE.md)。
+
+技术审计与内容运营见 [审计结论](docs/seo-audit.md)、[页面与关键词](docs/keyword-mapping.md)、[内容策略](docs/content-strategy.md)、[Search Console](docs/google-search-console.md) 和 [90 天计划](docs/seo-growth-plan.md)。开发者邮箱统一维护在 `src/lib/site.ts`。

@@ -3,7 +3,8 @@ title: "从同一个词的不同例句理解词义"
 description: "用两句含有同一个词的英文作对照。先找出决定词义的线索，再决定要留哪条例句。"
 updated: "2026-12-12"
 category: "vocabulary"
-related: ["save-english-words-while-reading", "build-an-english-vocabulary-list"]
+related: ["learn-english-phrasal-verbs-in-context", "remember-english-words-with-real-sentences", "save-english-words-while-reading"]
+published: "2026-12-12"
 ---
 
 用两句含有同一个词的英文作对照。先找出决定词义的线索，再决定要留哪条例句。
@@ -19,3 +20,9 @@ related: ["save-english-words-while-reading", "build-an-english-vocabulary-list"
 ## 对照复习
 
 结果里出现 bank 时，分别从两句中收藏。生词本会将同词例句归组。先只读原句，说出决定词义的证据；新用法值得比较时再增加例句。
+
+## 两种解释都通顺时看证据
+
+“The branch was cut off during the storm” 既可能指树枝，也可能指失联的分支机构。前一句若提到倒下的树或中断的链路，就把它选进来。用自己的话说明哪条细节排除了另一种读法，线索不足时保留歧义。
+
+遇到多词表达时，可以[用宾语位置检验短语动词](../learn-english-phrasal-verbs-in-context/)。

@@ -1,17 +1,19 @@
 export const origin = "https://lingotap.kakacn.com";
+export const email = "kakazhang10@gmail.com";
+export const mailto = "mailto:" + email;
 export const profile = "https://github.com/kaka-milan-22";
 export const repo = profile + "/LingoTap";
 export const x = "https://x.com/kakadevops";
 export const store =
   "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg";
-export const install = (position: string) =>
+export const install = (position: string, articleSlug?: string) =>
   store +
   "?" +
   new URLSearchParams({
     utm_source: "lingotap_website",
     utm_medium: "referral",
-    utm_campaign: "organic",
-    utm_content: position,
+    utm_campaign: articleSlug || position === "guides" ? "guides" : "organic",
+    utm_content: articleSlug || position,
   });
 export const langs = [
   "en",
@@ -39,3 +41,11 @@ export const path = (lang: Lang, slug = "") =>
   (slug ? slug + "/" : "");
 export const guideLang = (lang: Lang) => (lang === "zh-CN" ? "zh-CN" : "en");
 export const contentDate = "2026-12-12";
+
+export const guideHub = "guides/developer-english";
+export const isGuideArticle = (slug: string) =>
+  slug.startsWith("guides/") && slug !== guideHub;
+export const shareImage = (lang: Lang, slug: string) =>
+  isGuideArticle(slug)
+    ? "/media/guides/" + lang + "/" + slug.slice(7) + ".jpg"
+    : "/media/share-" + lang + ".png";

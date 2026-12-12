@@ -1,0 +1,842 @@
+{
+  "environment": "local build",
+  "checkedAt": "2026-12-12T06:06:38.488Z",
+  "totalPages": 85,
+  "indexablePages": 84,
+  "pagesPerLanguage": {
+    "en": 27,
+    "zh-TW": 5,
+    "zh-CN": 27,
+    "ko": 5,
+    "ja": 5,
+    "it": 5,
+    "fr": 5,
+    "es": 5
+  },
+  "totalGuides": 40,
+  "maximumClickDepth": 3,
+  "brokenLinks": [],
+  "orphanPages": [],
+  "duplicateMetadata": [],
+  "structuredDataErrors": [],
+  "warnings": [
+    "/zh-cn/guides/use-ai-to-learn-english/ no confirmed author byline",
+    "/zh-cn/guides/translate-selected-text-in-chrome/ no confirmed author byline",
+    "/zh-cn/guides/save-english-words-while-reading/ no confirmed author byline",
+    "/zh-cn/guides/remember-english-words-with-real-sentences/ no confirmed author byline",
+    "/zh-cn/guides/read-kubernetes-documentation-in-english/ no confirmed author byline",
+    "/zh-cn/guides/read-english-websites-for-language-learning/ no confirmed author byline",
+    "/zh-cn/guides/read-english-news-without-translating-every-word/ no confirmed author byline",
+    "/zh-cn/guides/practice-english-pronunciation-online/ no confirmed author byline",
+    "/zh-cn/guides/listen-to-english-pronunciation-in-chrome/ no confirmed author byline",
+    "/zh-cn/guides/learn-english-while-browsing/ no confirmed author byline",
+    "/zh-cn/guides/learn-english-vocabulary-in-context/ no confirmed author byline",
+    "/zh-cn/guides/learn-english-reading-wikipedia/ no confirmed author byline",
+    "/zh-cn/guides/learn-english-reading-technical-documentation/ no confirmed author byline",
+    "/zh-cn/guides/learn-english-reading-github/ no confirmed author byline",
+    "/zh-cn/guides/learn-english-phrasal-verbs-in-context/ no confirmed author byline",
+    "/zh-cn/guides/how-to-use-lingotap/ no confirmed author byline",
+    "/zh-cn/guides/how-to-configure-ai-providers/ no confirmed author byline",
+    "/zh-cn/guides/english-vocabulary-for-devops-engineers/ no confirmed author byline",
+    "/zh-cn/guides/english-for-remote-software-engineers/ no confirmed author byline",
+    "/zh-cn/guides/build-an-english-vocabulary-list/ no confirmed author byline",
+    "/guides/use-ai-to-learn-english/ no confirmed author byline",
+    "/guides/translate-selected-text-in-chrome/ no confirmed author byline",
+    "/guides/save-english-words-while-reading/ no confirmed author byline",
+    "/guides/remember-english-words-with-real-sentences/ no confirmed author byline",
+    "/guides/read-kubernetes-documentation-in-english/ no confirmed author byline",
+    "/guides/read-english-websites-for-language-learning/ no confirmed author byline",
+    "/guides/read-english-news-without-translating-every-word/ no confirmed author byline",
+    "/guides/practice-english-pronunciation-online/ no confirmed author byline",
+    "/guides/listen-to-english-pronunciation-in-chrome/ no confirmed author byline",
+    "/guides/learn-english-while-browsing/ no confirmed author byline",
+    "/guides/learn-english-vocabulary-in-context/ no confirmed author byline",
+    "/guides/learn-english-reading-wikipedia/ no confirmed author byline",
+    "/guides/learn-english-reading-technical-documentation/ no confirmed author byline",
+    "/guides/learn-english-reading-github/ no confirmed author byline",
+    "/guides/learn-english-phrasal-verbs-in-context/ no confirmed author byline",
+    "/guides/how-to-use-lingotap/ no confirmed author byline",
+    "/guides/how-to-configure-ai-providers/ no confirmed author byline",
+    "/guides/english-vocabulary-for-devops-engineers/ no confirmed author byline",
+    "/guides/english-for-remote-software-engineers/ no confirmed author byline",
+    "/guides/build-an-english-vocabulary-list/ no confirmed author byline"
+  ],
+  "errors": [],
+  "externalChecks": [
+    {
+      "url": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg",
+      "status": 200,
+      "final": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg"
+    },
+    {
+      "url": "https://x.com/kakadevops",
+      "status": 200,
+      "final": "https://x.com/kakadevops"
+    },
+    {
+      "url": "https://tools.kakacn.com/",
+      "status": 200,
+      "final": "https://tools.kakacn.com/"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/LingoTap",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/LingoTap"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/LingoTap/issues",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/LingoTap/issues"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/LingoTap/blob/code/PRIVACY.md",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/LingoTap/blob/code/PRIVACY.md"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.7",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.7"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/LingoTap/blob/code/CHANGELOG.md",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/LingoTap/blob/code/CHANGELOG.md"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/LingoTap/issues/new?title=Feature+request",
+      "status": 200,
+      "final": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fkaka-milan-22%2FLingoTap%2Fissues%2Fnew%3Ftitle%3DFeature%2Brequest"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/AnB",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/AnB"
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "status": 200,
+      "final": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/repoaudit",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/repoaudit"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/kops",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/kops"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section",
+      "status": 200,
+      "final": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section"
+    },
+    {
+      "url": "https://dictionary.cambridge.org/dictionary/english/put-off",
+      "status": 200,
+      "final": "https://dictionary.cambridge.org/dictionary/english/put-off"
+    },
+    {
+      "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project",
+      "status": 200,
+      "final": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8174.html",
+      "status": 200,
+      "final": "https://www.rfc-editor.org/rfc/rfc8174.html"
+    },
+    {
+      "url": "https://sre.google/sre-book/postmortem-culture/",
+      "status": 200,
+      "final": "https://sre.google/sre-book/postmortem-culture/"
+    },
+    {
+      "url": "https://x.com/intent/post",
+      "status": 200,
+      "final": "https://x.com/i/jf/onboarding/web?redirect_after_login=%2Fintent%2Fpost&mode=login"
+    }
+  ],
+  "redirectChecks": [],
+  "pages": [
+    {
+      "path": "/",
+      "lang": "en",
+      "title": "LingoTap – Learn English While Browsing | Chrome Extension",
+      "h1": "Learn Englishas you browse.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/",
+      "lang": "zh-TW",
+      "title": "LingoTap｜讀英文網頁的 Chrome 翻譯擴充功能",
+      "h1": "閱讀網頁，自然學英文。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/privacy/",
+      "lang": "zh-TW",
+      "title": "隱私與透明度 | LingoTap",
+      "h1": "隱私與透明度",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/contact/",
+      "lang": "zh-TW",
+      "title": "聯絡方式 | LingoTap",
+      "h1": "聯絡方式",
+      "status": 200,
+      "type": "ContactPage"
+    },
+    {
+      "path": "/zh-tw/changelog/",
+      "lang": "zh-TW",
+      "title": "更新紀錄 | LingoTap",
+      "h1": "更新紀錄",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/about/",
+      "lang": "zh-TW",
+      "title": "關於 Kaka | LingoTap",
+      "h1": "你好，我是 Kaka。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/privacy/",
+      "lang": "zh-CN",
+      "title": "隐私与透明度 | LingoTap",
+      "h1": "隐私与透明度",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/",
+      "lang": "zh-CN",
+      "title": "LingoTap - Chrome 划词翻译与英语学习插件",
+      "h1": "阅读网页，自然学英语。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/guides/",
+      "lang": "zh-CN",
+      "title": "学习指南 | LingoTap",
+      "h1": "英语学习指南",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/zh-cn/guides/use-ai-to-learn-english/",
+      "lang": "zh-CN",
+      "title": "让 AI 帮你核对英语阅读中的推断 | LingoTap",
+      "h1": "让 AI 帮你核对英语阅读中的推断",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/translate-selected-text-in-chrome/",
+      "lang": "zh-CN",
+      "title": "在 Chrome 中翻译选中的文字 | LingoTap",
+      "h1": "在 Chrome 中翻译选中的文字",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/save-english-words-while-reading/",
+      "lang": "zh-CN",
+      "title": "阅读时把生词和出处句一起收藏 | LingoTap",
+      "h1": "阅读时把生词和出处句一起收藏",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/remember-english-words-with-real-sentences/",
+      "lang": "zh-CN",
+      "title": "把真实例句变成能检验记忆的练习 | LingoTap",
+      "h1": "把真实例句变成能检验记忆的练习",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/read-kubernetes-documentation-in-english/",
+      "lang": "zh-CN",
+      "title": "从执行者和状态变化读 Kubernetes 英文文档 | LingoTap",
+      "h1": "从执行者和状态变化读 Kubernetes 英文文档",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/read-english-websites-for-language-learning/",
+      "lang": "zh-CN",
+      "title": "怎样挑适合练阅读的英文网页 | LingoTap",
+      "h1": "怎样挑适合练阅读的英文网页",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/read-english-news-without-translating-every-word/",
+      "lang": "zh-CN",
+      "title": "读英文新闻时先抓主张，再决定查哪些词 | LingoTap",
+      "h1": "读英文新闻时先抓主张，再决定查哪些词",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/practice-english-pronunciation-online/",
+      "lang": "zh-CN",
+      "title": "边读网页边练英语发音：意群、停顿与对比重音 | LingoTap",
+      "h1": "边读网页边练英语发音：意群、停顿与对比重音",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/listen-to-english-pronunciation-in-chrome/",
+      "lang": "zh-CN",
+      "title": "在 Chrome 中听英语发音与句子重音 | LingoTap",
+      "h1": "在 Chrome 中听英语发音与句子重音",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/learn-english-while-browsing/",
+      "lang": "zh-CN",
+      "title": "把日常浏览变成英语阅读练习 | LingoTap",
+      "h1": "把日常浏览变成英语阅读练习",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/learn-english-vocabulary-in-context/",
+      "lang": "zh-CN",
+      "title": "从同一个词的不同例句理解词义 | LingoTap",
+      "h1": "从同一个词的不同例句理解词义",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/learn-english-reading-wikipedia/",
+      "lang": "zh-CN",
+      "title": "怎样用 Wikipedia 的定义句练英语阅读 | LingoTap",
+      "h1": "怎样用 Wikipedia 的定义句练英语阅读",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/learn-english-reading-technical-documentation/",
+      "lang": "zh-CN",
+      "title": "带着条件读英文技术文档 | LingoTap",
+      "h1": "带着条件读英文技术文档",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/learn-english-reading-github/",
+      "lang": "zh-CN",
+      "title": "沿着一次 GitHub 变更读懂工程英语 | LingoTap",
+      "h1": "沿着一次 GitHub 变更读懂工程英语",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/learn-english-phrasal-verbs-in-context/",
+      "lang": "zh-CN",
+      "title": "从介词小品词与宾语位置学英语短语动词 | LingoTap",
+      "h1": "从介词小品词与宾语位置学英语短语动词",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/how-to-use-lingotap/",
+      "lang": "zh-CN",
+      "title": "LingoTap 入门：完成第一次翻译和收藏 | LingoTap",
+      "h1": "LingoTap 入门：完成第一次翻译和收藏",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/how-to-configure-ai-providers/",
+      "lang": "zh-CN",
+      "title": "在 LingoTap 配置 OpenAI、Claude 或本地模型 | LingoTap",
+      "h1": "在 LingoTap 配置 OpenAI、Claude 或本地模型",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/english-vocabulary-for-devops-engineers/",
+      "lang": "zh-CN",
+      "title": "用告警、回滚和恢复场景积累 DevOps 英语词汇 | LingoTap",
+      "h1": "用告警、回滚和恢复场景积累 DevOps 英语词汇",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/english-for-remote-software-engineers/",
+      "lang": "zh-CN",
+      "title": "用异步交接练习远程工程师英语 | LingoTap",
+      "h1": "用异步交接练习远程工程师英语",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/developer-english/",
+      "lang": "zh-CN",
+      "title": "开发者英语学习路径 | LingoTap",
+      "h1": "开发者英语学习路径",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/zh-cn/guides/build-an-english-vocabulary-list/",
+      "lang": "zh-CN",
+      "title": "整理一份能持续复习的英语生词本 | LingoTap",
+      "h1": "整理一份能持续复习的英语生词本",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/contact/",
+      "lang": "zh-CN",
+      "title": "联系方式 | LingoTap",
+      "h1": "联系方式",
+      "status": 200,
+      "type": "ContactPage"
+    },
+    {
+      "path": "/zh-cn/changelog/",
+      "lang": "zh-CN",
+      "title": "更新日志 | LingoTap",
+      "h1": "更新日志",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/about/",
+      "lang": "zh-CN",
+      "title": "关于 Kaka | LingoTap",
+      "h1": "你好，我是 Kaka。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/privacy/",
+      "lang": "en",
+      "title": "Privacy & transparency | LingoTap",
+      "h1": "Privacy & transparency",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ko/",
+      "lang": "ko",
+      "title": "LingoTap | 영어 웹페이지를 읽으며 배우는 Chrome 확장 프로그램",
+      "h1": "웹을 읽으며영어를 배워요.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ko/privacy/",
+      "lang": "ko",
+      "title": "개인정보 처리 | LingoTap",
+      "h1": "개인정보 처리",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ko/contact/",
+      "lang": "ko",
+      "title": "문의 | LingoTap",
+      "h1": "문의",
+      "status": 200,
+      "type": "ContactPage"
+    },
+    {
+      "path": "/ko/changelog/",
+      "lang": "ko",
+      "title": "변경 기록 | LingoTap",
+      "h1": "변경 기록",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ko/about/",
+      "lang": "ko",
+      "title": "Kaka 소개 | LingoTap",
+      "h1": "안녕하세요, Kaka입니다.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ja/",
+      "lang": "ja",
+      "title": "LingoTap｜英文サイトで学ぶ Chrome 翻訳拡張機能",
+      "h1": "ウェブを読みながら英語を学ぼう。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ja/privacy/",
+      "lang": "ja",
+      "title": "プライバシー | LingoTap",
+      "h1": "プライバシー",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ja/contact/",
+      "lang": "ja",
+      "title": "お問い合わせ | LingoTap",
+      "h1": "お問い合わせ",
+      "status": 200,
+      "type": "ContactPage"
+    },
+    {
+      "path": "/ja/changelog/",
+      "lang": "ja",
+      "title": "更新履歴 | LingoTap",
+      "h1": "更新履歴",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ja/about/",
+      "lang": "ja",
+      "title": "Kaka について | LingoTap",
+      "h1": "こんにちは、Kaka です。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/",
+      "lang": "it",
+      "title": "LingoTap | Estensione Chrome per imparare l’inglese leggendo",
+      "h1": "Impara l’inglesementre navighi.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/privacy/",
+      "lang": "it",
+      "title": "Privacy e trasparenza | LingoTap",
+      "h1": "Privacy e trasparenza",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/contact/",
+      "lang": "it",
+      "title": "Contatti | LingoTap",
+      "h1": "Contatti",
+      "status": 200,
+      "type": "ContactPage"
+    },
+    {
+      "path": "/it/changelog/",
+      "lang": "it",
+      "title": "Novità | LingoTap",
+      "h1": "Novità",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/about/",
+      "lang": "it",
+      "title": "Chi è Kaka | LingoTap",
+      "h1": "Ciao, sono Kaka.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/guides/",
+      "lang": "en",
+      "title": "Guides | LingoTap",
+      "h1": "Reading guides",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/guides/use-ai-to-learn-english/",
+      "lang": "en",
+      "title": "Use AI to check your English reading, one inference at a time | LingoTap",
+      "h1": "Use AI to check your English reading, one inference at a time",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/translate-selected-text-in-chrome/",
+      "lang": "en",
+      "title": "Translate selected text in Chrome without leaving the page | LingoTap",
+      "h1": "Translate selected text in Chrome without leaving the page",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/save-english-words-while-reading/",
+      "lang": "en",
+      "title": "Save English words with the sentence you found them in | LingoTap",
+      "h1": "Save English words with the sentence you found them in",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/remember-english-words-with-real-sentences/",
+      "lang": "en",
+      "title": "Remember English words by rebuilding their original sentences | LingoTap",
+      "h1": "Remember English words by rebuilding their original sentences",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/read-kubernetes-documentation-in-english/",
+      "lang": "en",
+      "title": "Read Kubernetes documentation through actors and state changes | LingoTap",
+      "h1": "Read Kubernetes documentation through actors and state changes",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/read-english-websites-for-language-learning/",
+      "lang": "en",
+      "title": "Choose English websites that make good reading practice | LingoTap",
+      "h1": "Choose English websites that make good reading practice",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/read-english-news-without-translating-every-word/",
+      "lang": "en",
+      "title": "Read English news for the claim before looking up words | LingoTap",
+      "h1": "Read English news for the claim before looking up words",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/practice-english-pronunciation-online/",
+      "lang": "en",
+      "title": "Practice English pronunciation online with phrase groups and contrast | LingoTap",
+      "h1": "Practice English pronunciation online with phrase groups and contrast",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/listen-to-english-pronunciation-in-chrome/",
+      "lang": "en",
+      "title": "Listen to English pronunciation in Chrome | LingoTap",
+      "h1": "Listen to English pronunciation in Chrome",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/learn-english-while-browsing/",
+      "lang": "en",
+      "title": "Learn English while browsing, one passage at a time | LingoTap",
+      "h1": "Learn English while browsing, one passage at a time",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/learn-english-vocabulary-in-context/",
+      "lang": "en",
+      "title": "Work out a word’s meaning from its sentence | LingoTap",
+      "h1": "Work out a word’s meaning from its sentence",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/learn-english-reading-wikipedia/",
+      "lang": "en",
+      "title": "Learn English from Wikipedia by unpacking a definition | LingoTap",
+      "h1": "Learn English from Wikipedia by unpacking a definition",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/learn-english-reading-technical-documentation/",
+      "lang": "en",
+      "title": "Read English technical documentation by tracing the conditions | LingoTap",
+      "h1": "Read English technical documentation by tracing the conditions",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/learn-english-reading-github/",
+      "lang": "en",
+      "title": "Learn English from GitHub projects by following one change | LingoTap",
+      "h1": "Learn English from GitHub projects by following one change",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/learn-english-phrasal-verbs-in-context/",
+      "lang": "en",
+      "title": "Learn phrasal verbs by testing the particle and object | LingoTap",
+      "h1": "Learn phrasal verbs by testing the particle and object",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/how-to-use-lingotap/",
+      "lang": "en",
+      "title": "Your first translation and saved word in LingoTap | LingoTap",
+      "h1": "Your first translation and saved word in LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/how-to-configure-ai-providers/",
+      "lang": "en",
+      "title": "Configure OpenAI, Claude or a local model in LingoTap | LingoTap",
+      "h1": "Configure OpenAI, Claude or a local model in LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/english-vocabulary-for-devops-engineers/",
+      "lang": "en",
+      "title": "DevOps vocabulary for describing alerts, rollbacks and recovery | LingoTap",
+      "h1": "DevOps vocabulary for describing alerts, rollbacks and recovery",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/english-for-remote-software-engineers/",
+      "lang": "en",
+      "title": "Practice the English of remote engineering handoffs | LingoTap",
+      "h1": "Practice the English of remote engineering handoffs",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/developer-english/",
+      "lang": "en",
+      "title": "English for developers | LingoTap",
+      "h1": "English for developers",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/guides/build-an-english-vocabulary-list/",
+      "lang": "en",
+      "title": "Build a vocabulary list you can actually review | LingoTap",
+      "h1": "Build a vocabulary list you can actually review",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/fr/",
+      "lang": "fr",
+      "title": "LingoTap | Apprendre l’anglais en lisant sur Chrome",
+      "h1": "Apprenez l’anglaisau fil du Web.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/fr/privacy/",
+      "lang": "fr",
+      "title": "Confidentialité | LingoTap",
+      "h1": "Confidentialité",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/fr/contact/",
+      "lang": "fr",
+      "title": "Contacter Kaka | LingoTap",
+      "h1": "Contacter Kaka",
+      "status": 200,
+      "type": "ContactPage"
+    },
+    {
+      "path": "/fr/changelog/",
+      "lang": "fr",
+      "title": "Nouveautés | LingoTap",
+      "h1": "Nouveautés",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/fr/about/",
+      "lang": "fr",
+      "title": "À propos de Kaka | LingoTap",
+      "h1": "Bonjour, je suis Kaka.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/",
+      "lang": "es",
+      "title": "LingoTap | Extensión de Chrome para aprender inglés leyendo",
+      "h1": "Aprende inglésmientras navegas.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/privacy/",
+      "lang": "es",
+      "title": "Privacidad y transparencia | LingoTap",
+      "h1": "Privacidad y transparencia",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/contact/",
+      "lang": "es",
+      "title": "Contacto | LingoTap",
+      "h1": "Contacto",
+      "status": 200,
+      "type": "ContactPage"
+    },
+    {
+      "path": "/es/changelog/",
+      "lang": "es",
+      "title": "Novedades | LingoTap",
+      "h1": "Novedades",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/about/",
+      "lang": "es",
+      "title": "Sobre Kaka | LingoTap",
+      "h1": "Hola, soy Kaka.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/contact/",
+      "lang": "en",
+      "title": "Contact | LingoTap",
+      "h1": "Contact",
+      "status": 200,
+      "type": "ContactPage"
+    },
+    {
+      "path": "/changelog/",
+      "lang": "en",
+      "title": "Changelog | LingoTap",
+      "h1": "Changelog",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/about/",
+      "lang": "en",
+      "title": "About Kaka | LingoTap",
+      "h1": "Hi, I'm Kaka.",
+      "status": 200,
+      "type": "WebPage"
+    }
+  ]
+}

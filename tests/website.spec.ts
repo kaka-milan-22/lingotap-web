@@ -80,7 +80,7 @@ test("touch installation alternatives and menu", async ({ browser }) => {
   await page.goto("http://127.0.0.1:4389/");
   await expect(page.locator(".ctas .install")).toBeHidden();
   await page.locator(".copy").tap();
-  await expect(page.locator("#notice")).toHaveText("Copied");
+  await expect(page.locator(".copy .copy-success")).toHaveText("Copied!");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     "https://lingotap.kakacn.com/",
   );

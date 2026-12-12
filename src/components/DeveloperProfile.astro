@@ -2,12 +2,13 @@
 import {
   ArrowUpRight,
   Blocks,
+  Mail,
   KeyRound,
   ScanSearch,
   Terminal,
 } from "@lucide/astro";
 import { copy } from "../lib/copy";
-import { profile, repo, x, type Lang } from "../lib/site";
+import { mailto, profile, repo, x, type Lang } from "../lib/site";
 interface Props {
   lang: Lang;
 }
@@ -90,6 +91,10 @@ const projects = [
             {label}
           </a>
         ))}
+        <!--email_off--><a href={mailto}>
+          <Mail size={17} aria-hidden="true" />
+          {t.emailLabel}
+        </a><!--/email_off-->
       </div>
     </div>
   </header>

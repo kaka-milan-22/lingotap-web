@@ -1,0 +1,62 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { path, type Lang } from "../lib/site";
+interface Props {
+  lang: Lang;
+  entries: CollectionEntry<"guides">[];
+}
+const { lang, entries } = Astro.props,
+  zh = lang === "zh-CN";
+const stages = [
+  [
+    zh ? "读懂规则与例外" : "Read a rule and its exceptions",
+    zh
+      ? "先从熟悉工具的配置项开始，再读 controller 的状态变化。写下原文明确承诺的行为，并单列尚未说明的部分。"
+      : "Start with one option from a familiar manual, then read a controller paragraph. Write down what the text guarantees and which outcomes it leaves open.",
+    [
+      "learn-english-reading-technical-documentation",
+      "read-kubernetes-documentation-in-english",
+    ],
+  ],
+  [
+    zh ? "沿着变更读协作记录" : "Follow a change through review",
+    zh
+      ? "对照 README、issue 与 PR，分别记录预期、观察和提案。用一句问题澄清边界条件。"
+      : "Follow one feature from its README to an issue and pull request. Separate an observation from a proposed fix, then draft one question about an edge case.",
+    ["learn-english-reading-github"],
+  ],
+  [
+    zh ? "把观测写成交接" : "Turn an observation into a handoff",
+    zh
+      ? "用一条虚构告警组成时间线。写出指标、动作和未知原因，再给下一时区的同事留一句带负责人和时间的交接。"
+      : "Build a fictional alert timeline. Name the signal, action and remaining uncertainty, then give the next time zone an owner and a deadline.",
+    [
+      "english-vocabulary-for-devops-engineers",
+      "english-for-remote-software-engineers",
+    ],
+  ],
+] as const;
+---
+
+{stages.map(([heading, description, keys], i) => (
+  <section class="index-section">
+    <h2>
+      {i + 1}. {heading}
+    </h2>
+    <div>
+      <p>{description}</p>
+      {keys.map((key) => {
+        const entry = entries.find((e) => e.id.endsWith("/" + key));
+        if (!entry) throw Error("Missing learning path article " + key);
+        return (
+          <article>
+            <h3>
+              <a href={path(lang, "guides/" + key)}>{entry.data.title}</a>
+            </h3>
+            <p>{entry.data.description}</p>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+))}

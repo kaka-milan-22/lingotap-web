@@ -3,7 +3,8 @@ title: "怎样挑适合练阅读的英文网页"
 description: "先找一篇主题熟悉、篇幅适中的英文网页。背景知识能让你把注意力放在英文怎样表达这件事上。"
 updated: "2026-12-12"
 category: "reading"
-related: ["learn-english-while-browsing", "listen-to-english-pronunciation-in-chrome"]
+related: ["learn-english-while-browsing", "read-english-news-without-translating-every-word", "learn-english-reading-wikipedia"]
+published: "2026-12-12"
 ---
 
 先找一篇主题熟悉、篇幅适中的英文网页。背景知识能让你把注意力放在英文怎样表达这件事上。
@@ -19,3 +20,9 @@ related: ["learn-english-while-browsing", "listen-to-english-pronunciation-in-ch
 ## 始终回到原文
 
 每次查询后关掉浮窗，重读该段。最后用一句话回答最初的问题，只留下一个帮助你作答的表达。
+
+## 从两篇候选网页中选一篇
+
+分别读一则熟悉工具的更新说明和一篇一般性报道的前两句。关掉页面，各概括一句。先选能说出事件和一个细节的那篇。如果都能理解，再按写作目标选：练简练变更说明或练描述。读完一段就可以重新判断难度。
+
+选好网页后，试试[逐段阅读和回忆练习](../learn-english-while-browsing/)。

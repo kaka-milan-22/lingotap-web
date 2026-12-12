@@ -23,6 +23,7 @@ const t = copy(Astro.props.lang);
 <div
   class="scene"
   id="demo"
+  data-audio-error={t.audioError}
   data-saved={t.saved}
   data-save={t.save}
   aria-label={t.demo}
@@ -86,6 +87,7 @@ const t = copy(Astro.props.lang);
     <p>
       <em lang="en">adj.</em> {t.definition}
     </p>
+    <span class="audio-feedback" role="status" aria-live="polite"></span>
     <p class="example" hidden>
       {t.example}
     </p>
@@ -98,7 +100,7 @@ const t = copy(Astro.props.lang);
   <audio preload="none" src="/media/winding.mp3"></audio>
 </div>
 <script>
-  import { track, notice } from "../lib/client";
+  import { track } from "../lib/client";
   const scene = document.querySelector<HTMLElement>("#demo")!;
   const word = scene.querySelector<HTMLButtonElement>(".word")!,
     meaning = scene.querySelector<HTMLElement>(".meaning")!,
@@ -171,15 +173,20 @@ const t = copy(Astro.props.lang);
       word.focus();
     }
   });
+  const audioFeedback = scene.querySelector<HTMLElement>(".audio-feedback")!;
+  let audioTimer: number;
   scene.querySelector(".sound")?.addEventListener("click", async () => {
     start();
     track("pronunciation_click");
     const audio = scene.querySelector("audio")!;
     audio.currentTime = 0;
+    clearTimeout(audioTimer);
+    audioFeedback.textContent = "";
     try {
       await audio.play();
     } catch {
-      notice("/ˈwaɪndɪŋ/");
+      audioFeedback.textContent = scene.dataset.audioError!;
+      audioTimer = window.setTimeout(() => { audioFeedback.textContent = ""; }, 6000);
     }
   });
   save.addEventListener("click", () => {

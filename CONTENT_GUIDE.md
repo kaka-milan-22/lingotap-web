@@ -13,10 +13,11 @@ category: "reading"
 related:
   - "learn-english-while-browsing"
   - "how-to-use-lingotap"
+  - "learn-english-vocabulary-in-context"
 ---
 ```
 
-category 可选 reading、translation、vocabulary。related 至少包含两个已发布的同语言 slug。updated 填实质内容最后修改日。正文从直接回答开始，以二级标题分节，至少提供一个能照着操作的完整英文例句，并说明为何该语境会影响意思。页面模板统一生成 H1、Breadcrumb、日期、分享按钮和安装 CTA。
+category 可选 reading、translation、vocabulary、pronunciation、developer、tutorials。related 包含三至五个已发布的同语言 slug。updated 填实质内容最后修改日。正文从直接回答开始，以二级标题分节，至少提供一个能照着操作的完整英文例句，并说明为何该语境会影响意思。页面模板统一生成 H1、Breadcrumb、日期、分享按钮和安装 CTA。
 
 Kaka 亲自撰写的文章可添加 `author: "Kaka"`，会显示作者和 Profile 链接，并加入 Article.author。本人完成审核后可用 `reviewer: "Kaka"` 显示审核署名。首批文章仅显示真实编写日期。
 
@@ -31,3 +32,5 @@ public/logo.png 保留上游扩展原图。修改八语言 Slogan 或品牌排�
 ## 发布前
 
 按 README 运行 check、build、test 及 test:seo，检查移动端截图、目标语言页面、对应 canonical 和相关链接。重要版式改动再运行 audit:lh。增加链接时给外部链接设置 rel="noopener noreferrer"；给示例 API 地址加 Markdown 行内代码标记，以免被误解析为可访问链接。
+
+首次上线当天填写 published。修改 Guide 标题后执行 `pnpm build && pnpm images:guides && pnpm build`，检查 public/media/guides 中对应语言的 1200×630 图片。邮箱统一维护在 src/lib/site.ts。

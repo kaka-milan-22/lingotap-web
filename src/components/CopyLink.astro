@@ -1,0 +1,31 @@
+---
+import { Check, Link } from "@lucide/astro";
+import { copy } from "../lib/copy";
+import type { Lang } from "../lib/site";
+interface Props {
+  lang: Lang;
+  url: string;
+  placement: "hero" | "guide" | "share";
+  label?: string;
+}
+const { lang, url, placement, label } = Astro.props;
+const t = copy(lang);
+---
+
+<button
+  type="button"
+  class:list={["copy-link", { copy: placement === "hero" }]}
+  data-copy={url}
+  data-event={placement === "share" ? undefined : "copy_desktop_link"}
+>
+  <span class="copy-states">
+    <span class="copy-default">
+      {placement !== "share" && <Link size={17} aria-hidden="true" />}
+      {label ?? t.copy}
+    </span>
+    <span class="copy-success">
+      <Check size={17} aria-hidden="true" />
+      {t.copied}
+    </span>
+  </span>
+</button>
