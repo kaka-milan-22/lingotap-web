@@ -3,7 +3,7 @@
 | Metric | Result |
 |---|---|
 | scope | local build |
-| checkedAt | 2026-12-12T06:09:15.510Z |
+| checkedAt | 2026-12-12T06:39:26.402Z |
 | totalPages | 85 |
 | indexablePages | 84 |
 | pagesPerLanguage | {"en":27,"zh-TW":5,"zh-CN":27,"ko":5,"ja":5,"it":5,"fr":5,"es":5} |
@@ -88,11 +88,11 @@ None
 
 /guides/learn-english-reading-technical-documentation/ no confirmed author byline
 
-/guides/learn-english-reading-github/ no confirmed author byline
-
 /guides/learn-english-phrasal-verbs-in-context/ no confirmed author byline
 
 /guides/how-to-use-lingotap/ no confirmed author byline
+
+/guides/learn-english-reading-github/ no confirmed author byline
 
 /guides/how-to-configure-ai-providers/ no confirmed author byline
 

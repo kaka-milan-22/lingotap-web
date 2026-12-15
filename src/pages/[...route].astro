@@ -102,7 +102,7 @@ const description =
         ? t.local
         : slug === "contact"
           ? t.contactIntro
-          : t.release);
+          : t.release108);
 const crumbs = [
   { label: t.home, url: path(lang) },
   ...(entry || hub ? [{ label: t.guides, url: path(lang, "guides") }] : []),
@@ -499,15 +499,22 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
         )}
         {changes && (
           <>
-            <h2>v1.0.7</h2>
-            <p class="dateline">
-              <time datetime="2026-12-12">2026-12-12</time>
-            </p>
-            <p>{t.release}</p>
+            {[
+              { version: "1.0.8", date: "2026-12-13", notes: t.release108 },
+              { version: "1.0.7", date: "2026-12-12", notes: t.release107 },
+            ].map(({ version, date, notes }) => (
+              <section>
+                <h2>v{version}</h2>
+                <p class="dateline"><time datetime={date}>{date}</time></p>
+                <p>{notes}</p>
+                <div class="sharing">
+                  <a rel="noopener noreferrer" href={repo + "/releases/tag/v" + version}>
+                    GitHub Release · v{version}
+                  </a>
+                </div>
+              </section>
+            ))}
             <div class="sharing">
-              <a rel="noopener noreferrer" href={repo + "/releases/tag/v1.0.7"}>
-                GitHub Release
-              </a>
               <a
                 rel="noopener noreferrer"
                 href={repo + "/blob/code/CHANGELOG.md"}

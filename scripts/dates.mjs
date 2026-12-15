@@ -4,7 +4,7 @@ export const dates = {
   home: "2026-12-12",
   contact: "2026-12-12",
   privacy: "2026-12-12",
-  changelog: "2026-12-12",
+  changelog: "2026-12-13",
   about: "2026-12-12",
   guides: "2026-12-12",
 };
