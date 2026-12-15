@@ -2,7 +2,7 @@
 title: "Read English technical documentation by tracing the conditions"
 description: "Turn a documentation paragraph into a small decision table. Identify what must already be true, what the system does and what changes in the exceptional case."
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-15"
 category: "developer"
 related: ["read-kubernetes-documentation-in-english", "learn-english-reading-github", "use-ai-to-learn-english"]
 ---
@@ -12,6 +12,8 @@ Turn a documentation paragraph into a small decision table. Identify what must a
 ## Turn prose into two test cases
 
 Consider this practice sentence: “Unless a timeout is specified, the client waits for a response indefinitely.” Circle *unless*. Now fill two rows on paper. With no timeout, the client keeps waiting. With a timeout, the quoted sentence no longer guarantees that behavior. It does **not** tell you the timeout value or the exact error returned. Those facts belong to a different part of the manual.
+
+Compare `{}` and `{"timeout": 30}` in <a href="https://tools.kakacn.com/json-diff" rel="noopener noreferrer" data-event="related_project_click" data-position="article">IT Tools · JSON Diff</a>. Which example does *waits indefinitely* describe? The second adds a value, but you still need the manual to tell whether 30 means seconds or milliseconds.
 
 ## Read modal verbs as part of the interface
 

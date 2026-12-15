@@ -2,7 +2,7 @@
 title: "带着条件读英文技术文档"
 description: "把文档的一段话拆成一个判断表：先找前提，再找默认行为，最后找例外。读懂这三项，往往比翻译每个术语更有用。"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-15"
 category: "developer"
 related: ["read-kubernetes-documentation-in-english", "learn-english-reading-github", "use-ai-to-learn-english"]
 ---
@@ -12,6 +12,8 @@ related: ["read-kubernetes-documentation-in-english", "learn-english-reading-git
 ## 用两个测试场景读懂 unless
 
 练习句是 “Unless a timeout is specified, the client waits for a response indefinitely.” 先圈出 unless，再填两行：没设超时，客户端持续等待；设了超时，原句描述的默认行为不再有保证。注意第二行并不能推出超时的具体值或错误类型，得去别处找证据。
+
+用 <a href="https://tools.kakacn.com/json-diff" rel="noopener noreferrer" data-event="related_project_click" data-position="article">IT Tools · JSON Diff</a> 对比 `{}` 和 `{"timeout": 30}`。原句中的 waits indefinitely 适用于哪一组？第二组多了一个值，可 30 究竟是秒还是毫秒，还得查文档。
 
 ## 把情态动词当作接口的一部分
 
