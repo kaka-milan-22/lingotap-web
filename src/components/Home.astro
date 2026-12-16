@@ -5,7 +5,7 @@ import { landingSlugs } from "../lib/site";
 import Layout from "./Layout.astro";
 import Install from "./Install.astro";
 import Demo from "./Demo.astro";
-import { type Lang, origin, store, repo, path, guideLang } from "../lib/site";
+import { type Lang, origin, store, install, repo, path, guideLang } from "../lib/site";
 import { copy, faq } from "../lib/copy";
 interface Props {
   lang: Lang;
@@ -19,7 +19,11 @@ const title = t.homeTitle,
   description = t.homeDescription;
 const guideLocale = guideLang(lang);
 const featured =
-  guideLocale === "zh-CN"
+  guideLocale === "th" ? [
+    ["guides/developer-english", "ภาษาอังกฤษสำหรับนักพัฒนา"],
+    ["guides/translate-selected-text-in-chrome", "แปลข้อความที่เลือกใน Chrome"],
+    ["guides/remember-english-words-with-real-sentences", "จำศัพท์ด้วยประโยคจริง"],
+  ] : guideLocale === "zh-CN"
     ? [
         ["guides/developer-english", "开发者英语学习路径"],
         [
@@ -51,10 +55,12 @@ const graph = [
   },
   {
     "@type": "SoftwareApplication",
+    inLanguage: lang,
     name: "LingoTap",
     description: t.homeDescription,
     url: origin + "/",
     image: origin + "/logo.png",
+    softwareVersion: "1.1.0",
     applicationCategory: "EducationalApplication",
     operatingSystem: "Desktop operating systems with Google Chrome",
     downloadUrl: store,
@@ -66,6 +72,7 @@ const graph = [
   },
   {
     "@type": "FAQPage",
+    inLanguage: lang,
     mainEntity: questions.map((q) => ({
       "@type": "Question",
       name: q.question,
@@ -82,13 +89,15 @@ const graph = [
         {t.first} <em>{t.second}</em>
       </h1>
       <p>{t.intro}</p>
+      <small>v1.1.0 · Chrome 138+ · {t.legacy}</small>
       <div class="ctas">
         <Install lang={lang} position="hero" />
         <a href="#demo" class="demo-start watch">
           <CirclePlay size={25} />
           {t.watch}
         </a>
-        <a href="#demo" class="demo-start button try">
+        <a class="button mobile-shop" href={install("hero")} data-event="chrome_store_click" data-position="hero" rel="noopener noreferrer">Chrome Web Store</a>
+        <a href="#demo" class="demo-start try line">
           <CirclePlay size={23} />
           {t.tryDemo}
         </a>

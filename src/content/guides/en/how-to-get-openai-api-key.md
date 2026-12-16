@@ -3,9 +3,11 @@ title: "How to Get an OpenAI API Key and Use It in LingoTap"
 description: "Create a project key, choose permissions and test an OpenAI text model in the LingoTap Chrome extension."
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-claude-api-key", "how-to-configure-ai-providers"]
 ---
+
+Local translation is free. Cloud AI (BYOK) uses your own API key and may incur charges.
 
 An API key identifies requests made on your project’s behalf. You need a Platform account and permission to create keys in the project you intend to bill.
 

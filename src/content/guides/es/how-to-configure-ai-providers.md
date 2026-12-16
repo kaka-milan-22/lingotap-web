@@ -1,13 +1,25 @@
 ---
-title: "Cómo configurar la traducción y la lectura en voz alta"
-description: "Elige un modelo de traducción remoto o local y configura la lectura en voz alta por separado."
+title: "LingoTap · Chrome Local AI / Cloud AI (BYOK) · ¿Qué proveedores admite?"
+description: "La traducción local es gratuita. Cloud AI (BYOK) usa tu propia clave de API y puede generar cargos."
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-openai-api-key", "how-to-get-claude-api-key"]
 ---
 
-Elige un modelo de traducción remoto o local y configura la lectura en voz alta por separado.
+En equipos compatibles, Chrome Local AI viene activado al instalar la extensión. Selecciona una frase en una página HTTPS y pulsa Traducir. Chrome puede descargar modelos y pedirte otro clic la primera vez. La traducción local es gratuita. Cloud AI (BYOK) usa tu propia clave de API y puede generar cargos.
+
+La traducción local requiere Chrome 138 o posterior para ordenador, un dispositivo y un par de idiomas compatibles. Tras la descarga inicial puedes traducir sin conexión mientras los modelos estén disponibles. Instala una voz local del idioma original para escuchar palabras, frases y párrafos gratis.
+
+## Cloud AI (BYOK)
+
+En Ajustes, elige Cloud AI y un proveedor. Abre su enlace, crea una clave y pégala. Usa el modelo sugerido o escribe su ID, autoriza el dominio, prueba la conexión y guarda los cambios.
+
+Cloud AI requiere un ID de modelo. Cuando está disponible, «Cargar modelos» muestra primero los modelos con fecha más reciente y sugiere un modelo de texto. Comprueba el modelo y su precio antes de probar y guardar.
+
+Para Qwen, usa la URL y la clave de la misma región (Singapur o Pekín). En MiniMax, escribe el ID del modelo. OpenRouter puede reenviar solicitudes a otros servicios. Revisa permisos y precios antes de probar.
+
+Crea tu clave en Google AI Studio. Elige Google Gemini, introduce la clave y prueba un modelo de texto. Consulta los requisitos de edad (18 años), uso profesional o empresarial y pago regional. En servicios gratuitos se pueden revisar las entradas y respuestas manualmente y usarlas para mejorar productos. Evita datos sensibles.
 
 ## Configurar LingoTap
 

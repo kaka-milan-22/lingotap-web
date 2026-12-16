@@ -56,12 +56,12 @@ const t = copy(Astro.props.lang);
       width="818"
       height="210"
       fetchpriority="high"
-      alt="Alpine ridgeline and pine trees in the morning sun"
+      alt={Astro.props.lang === "th" ? "แนวเขาและป่าสนในแสงเช้า" : "Alpine ridgeline and pine trees in the morning sun"}
     />
     <article class="passage" lang="en">
       <div class="edition">
         <span>Alpine Journal</span>
-        <span class="live">{t.demo}</span>
+        <span class="live" lang={Astro.props.lang}>{t.demo}</span>
       </div>
       <h2>A quiet morning in the Alps</h2>
       <p>

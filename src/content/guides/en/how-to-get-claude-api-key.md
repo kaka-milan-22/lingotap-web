@@ -3,9 +3,11 @@ title: "How to Get a Claude API Key and Use It in LingoTap"
 description: "Create a workspace-scoped Anthropic key in Claude Console and test a Claude model in LingoTap."
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-openai-api-key", "how-to-configure-ai-providers"]
 ---
+
+Local translation is free. Cloud AI (BYOK) uses your own API key and may incur charges.
 
 A Claude API key authorizes requests to Anthropic on behalf of your account. Claude.ai is for chat. Claude Console manages developer access, workspaces and API billing.
 

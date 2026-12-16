@@ -1,11 +1,13 @@
 ---
 title: "在 Chrome 中听英语发音与句子重音"
 description: "先听整句，再单听词。LingoTap 可以调用本地系统声音，系统朗读无需语音 API Key。"
-updated: "2026-12-12"
+updated: "2026-12-16"
 category: "pronunciation"
 related: ["practice-english-pronunciation-online", "how-to-use-lingotap", "how-to-configure-ai-providers"]
 published: "2026-12-12"
 ---
+
+使用已安装的本地语音朗读原文和单词。云端模式可选 OpenAI 朗读，待朗读文本会发给 OpenAI。
 
 先听整句，再单听词。LingoTap 可以调用本地系统声音，系统朗读无需语音 API Key。
 

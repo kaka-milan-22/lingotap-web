@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import ProviderLink from "../components/ProviderLink.astro";
-import { guideSlugs } from "../lib/providers";
+import { cloudProviders, guideSlugs, providerPolicies } from "../lib/providers";
 import Layout from "../components/Layout.astro";
 import CopyLink from "../components/CopyLink.astro";
 import DeveloperProfile from "../components/DeveloperProfile.astro";
@@ -40,7 +40,7 @@ export async function getStaticPaths() {
       routes.push({ lang, slug });
 
   for (const lang of langs) routes.push({ lang, slug: "guides" });
-  for (const lang of ["en", "zh-CN"] as const)
+  for (const lang of ["en", "zh-CN", "th"] as const)
     routes.push({ lang, slug: guideHub });
   for (const entry of guides) {
     const [locale, key] = entry.id.split("/");
@@ -56,6 +56,7 @@ export async function getStaticPaths() {
 }
 const { lang, slug } = Astro.props,
   t = copy(lang),
+  th = lang === "th",
   zh = lang === "zh-CN",
   all = await getCollection("guides");
 const localeGuides = all.filter((e) =>
@@ -72,9 +73,9 @@ const provider =
       ? "claude"
       : undefined;
 const configGuide = slug === guideSlugs.custom;
-const coreLocale = lang === "en" || zh;
+const coreLocale = lang === "en" || zh || th;
 const hub = slug === guideHub;
-const hubLabel = zh ? "开发者英语学习路径" : "English for developers";
+const hubLabel = th ? "ภาษาอังกฤษสำหรับนักพัฒนา" : zh ? "开发者英语学习路径" : "English for developers";
 const index = slug === "guides",
   about = slug === "about",
   privacy = slug === "privacy",
@@ -95,12 +96,12 @@ const label =
 const description =
   entry?.data.description ||
   (hub
-    ? zh
+    ? th ? "ฝึกภาษาอังกฤษผ่านคู่มือเทคนิค การรีวิวบน GitHub เอกสาร Kubernetes และการส่งต่องานในทีมที่ทำงานคนละเขตเวลา" : zh
       ? "从阅读技术文档、跟进 GitHub 项目，到写好 Kubernetes 事件交接，用五篇实战指南练习工程英语。"
       : "Practice English for software engineering through technical manuals, GitHub reviews, Kubernetes documentation and remote incident handoffs."
     : "") ||
   (index
-    ? zh
+    ? th ? "รวมวิธีฝึกอ่านเว็บภาษาอังกฤษ แปลตามบริบท ฝึกออกเสียง และทบทวนคำศัพท์ พร้อมคู่มือตั้งค่า LingoTap ทีละขั้น" : zh
       ? "从网页阅读、语境翻译到生词复习，按主题查找可实际操作的 LingoTap 学习指南。"
       : !coreLocale
         ? ui.gettingStarted + ". " + ui.indexDescription
@@ -111,7 +112,7 @@ const description =
         ? t.local
         : slug === "contact"
           ? t.contactIntro
-          : t.release108);
+          : t.release110);
 const crumbs = [
   { label: t.home, url: path(lang) },
   ...(entry || hub ? [{ label: t.guides, url: path(lang, "guides") }] : []),
@@ -122,7 +123,7 @@ const alternates = entry
       all.some((e) => e.id === l.toLowerCase() + "/" + entry.id.split("/")[1]),
     )
   : hub
-    ? (["en", "zh-CN"] as Lang[])
+    ? (["en", "zh-CN", "th"] as Lang[])
     : [...langs];
 const canonical = origin + path(lang, slug);
 const graph = about
@@ -181,11 +182,11 @@ const graph = about
       : [];
 const categoryNames = {
   developer: hubLabel,
-  pronunciation: zh ? "发音练习" : "Pronunciation",
-  tutorials: zh ? "LingoTap 使用教程" : "LingoTap tutorials",
-  reading: zh ? "英语阅读" : "English learning",
-  translation: zh ? "语境翻译" : "Contextual translation",
-  vocabulary: zh ? "生词积累" : "Vocabulary building",
+  pronunciation: th ? "ฝึกออกเสียง" : zh ? "发音练习" : "Pronunciation",
+  tutorials: th ? "วิธีใช้ LingoTap" : zh ? "LingoTap 使用教程" : "LingoTap tutorials",
+  reading: th ? "ฝึกอ่านภาษาอังกฤษ" : zh ? "英语阅读" : "English learning",
+  translation: th ? "แปลตามบริบท" : zh ? "语境翻译" : "Contextual translation",
+  vocabulary: th ? "สะสมคำศัพท์" : zh ? "生词积累" : "Vocabulary building",
 };
 const products: LandingSlug[] =
   provider || configGuide
@@ -214,7 +215,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
         <h1>
           {hub
             ? hubLabel
-            : zh
+            : th ? "คู่มือเรียนภาษาอังกฤษ" : zh
               ? "英语学习指南"
               : coreLocale
                 ? "Reading guides"
@@ -281,7 +282,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
               {entry.data.author && (
                 <>
                   <a href={path(lang, "about")}>
-                    {zh ? "作者：Kaka" : "Written by Kaka"}
+                    {th ? "เขียนโดย Kaka" : zh ? "作者：Kaka" : "Written by Kaka"}
                   </a>{" "}
                   ·{" "}
                 </>
@@ -289,7 +290,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
               {entry.data.reviewer && (
                 <>
                   <a href={path(lang, "about")}>
-                    {zh ? "审核：Kaka" : "Reviewed by Kaka"}
+                    {th ? "ตรวจทานโดย Kaka" : zh ? "审核：Kaka" : "Reviewed by Kaka"}
                   </a>{" "}
                   ·{" "}
                 </>
@@ -357,6 +358,17 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
             )}
             {configGuide && (
               <>
+                <h2>Chrome Local AI · v1.1.0</h2>
+                <img loading="lazy" width="800" height="500" class="local-settings" src={"/media/" + lang.replace("-", "_") + "-local-settings.webp"} alt={"Chrome Local AI · " + t.qsetup} />
+                <h2>Cloud AI · API Key / Model ID / Base URL</h2>
+                <ul class="provider-endpoints">
+                  {cloudProviders.map(({name, keys, model, base}) => (
+                    <li>
+                      <a href={keys} rel="noopener noreferrer">{ui.getKey.replace("{p}",name)}</a>
+                      {" · "}<code>{model}</code><br /><code>{base}</code>
+                    </li>
+                  ))}
+                </ul>
                 <div class="provider-actions">
                   {(["openai", "claude"] as const).map((p) => (
                     <ProviderLink {lang} provider={p} placement="configuration">
@@ -377,7 +389,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
                   srcset={`/media/${lang.replace("-", "_")}-provider-settings-400.webp 400w, /media/${lang.replace("-", "_")}-provider-settings-800.webp 800w`}
                   sizes="(max-width:780px) 92vw, 730px"
                   alt={
-                    zh
+                    th ? "ตัวเลือกผู้ให้บริการและโมเดลในการตั้งค่า LingoTap" : zh
                       ? "LingoTap 设置中的服务商和模型选择界面"
                       : "Provider and model selection in LingoTap Settings"
                   }
@@ -386,7 +398,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
                   loading="lazy"
                 />
                 <figcaption>
-                  {zh
+                  {th ? "เลือกผู้ให้บริการก่อนทดสอบโมเดลสร้างข้อความ" : zh
                     ? "扩展设置：先选择服务商，再测试文本模型。"
                     : "Extension Settings. Select the provider before testing a text model."}
                 </figcaption>
@@ -394,7 +406,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
             )}
             {slug === "guides/how-to-use-lingotap" && (
               <a class="related" href={path(lang) + "#demo"}>
-                {zh
+                {th ? "ลองเลือกและบันทึกคำในตัวอย่างบนเครื่อง" : zh
                   ? "先在本地演示中试一次选词和收藏"
                   : "Try selecting and saving a word in the local demo"}
               </a>
@@ -503,6 +515,13 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
             <h2>{t.qhistory}</h2>
             <p>{t.history}</p>
             <p>{t.providers}</p>
+            <p>{t.access}</p>
+            <ul>
+              {providerPolicies.map(({name, terms, privacy}) => (
+                <li>{name} · <a rel="noopener noreferrer" href={terms}>{t.terms}</a> · <a rel="noopener noreferrer" href={privacy}>{t.dataUse}</a></li>
+              ))}
+            </ul>
+            <p>{t.geminiNotice}</p>
             <h2>{t.listen}</h2>
             <p>{t.speech}</p>
             <h2>{t.qbackup}</h2>
@@ -528,6 +547,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
         {changes && (
           <>
             {[
+              { version: "1.1.0", date: "2026-12-16", notes: t.release110 },
               { version: "1.0.8", date: "2026-12-13", notes: t.release108 },
               { version: "1.0.7", date: "2026-12-12", notes: t.release107 },
             ].map(({ version, date, notes }) => (
@@ -537,14 +557,14 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
                   <time datetime={date}>{date}</time>
                 </p>
                 <p>{notes}</p>
-                <div class="sharing">
+                {version !== "1.1.0" && <div class="sharing">
                   <a
                     rel="noopener noreferrer"
                     href={repo + "/releases/tag/v" + version}
                   >
                     GitHub Release · v{version}
                   </a>
-                </div>
+                </div>}
               </section>
             ))}
             <div class="sharing">

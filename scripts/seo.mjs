@@ -30,7 +30,7 @@ const pages = new Map(),
   external = new Set(),
   seen = new Map(),
   sitemap = new Set();
-const tags = ["en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "it"];
+const tags = ["en", "zh-CN", "th", "ja", "ko", "es", "fr", "it"];
 const check = (ok, msg) => {
   if (!ok) report.errors.push(msg);
 };

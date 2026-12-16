@@ -1,7 +1,7 @@
 ---
 title: "在 Chrome 中翻译选中的文字"
 description: "在普通网页选中一句话，点击翻译。对照旁边的原文，确认译文里的指代和语气。"
-updated: "2026-12-12"
+updated: "2026-12-16"
 category: "translation"
 related: ["use-ai-to-learn-english", "how-to-use-lingotap", "how-to-configure-ai-providers"]
 published: "2026-12-12"
@@ -11,7 +11,7 @@ published: "2026-12-12"
 
 ## 设置本次翻译语言
 
-配置服务商后打开 HTTP 或 HTTPS 文章。安装前就打开的页面先刷新。拖动选中完整句子，点翻译旁的箭头可仅为本次更换目标语言。
+打开 HTTPS 文章。安装前就打开的页面先刷新。拖动选中完整句子，点翻译旁的箭头可仅为本次更换目标语言。
 
 ## 处理歧义
 

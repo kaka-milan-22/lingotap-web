@@ -1,13 +1,25 @@
 ---
-title: "Configure OpenAI, Claude or a local model in LingoTap"
-description: "Choose a provider in Settings and test one text-generation model before saving. The extension calls the endpoint you configure directly."
-updated: "2026-12-12"
+title: "LingoTap · Chrome Local AI / Cloud AI (BYOK) · Which AI providers are supported?"
+description: "Local translation is free. Cloud AI (BYOK) uses your own API key and may incur charges."
+updated: "2026-12-16"
 category: "tutorials"
 related: ["how-to-get-openai-api-key", "how-to-get-claude-api-key", "how-to-use-lingotap", "use-ai-to-learn-english", "listen-to-english-pronunciation-in-chrome"]
 published: "2026-12-12"
 ---
 
-Choose a provider in Settings and test one text-generation model before saving. The extension calls the endpoint you configure directly.
+New installs use Chrome Local AI on supported desktop Chrome devices. Select a sentence on an HTTPS page and click Translate. Chrome may download language models and ask you to click again. Local translation is free. Cloud AI (BYOK) uses your own API key and may incur charges.
+
+Local translation requires desktop Chrome 138+ and a supported device and language pair. After the initial download you can translate offline while the models are available. To hear words, sentences or paragraphs for free, install a local voice for the source language.
+
+## Cloud AI (BYOK)
+
+Choose Cloud AI in Settings, select a provider and follow its key link. Enter your key, accept the suggested model or type a model ID, grant access to that host, test and save.
+
+Cloud AI requires a model ID. When available, Load Models lists dated models newest first and suggests a text model. Check the model and its price before testing and saving.
+
+For Qwen use the workspace URL and key from the same region (Singapore or Beijing). Enter the model ID manually for MiniMax. OpenRouter may route requests to other services. Check permissions and pricing before testing.
+
+Use Google AI Studio to create your own key. Select Google Gemini, enter the key and test a text model. Check eligibility (18+, professional or business use) and regional billing rules. Unpaid inputs and outputs may be reviewed by people and used to improve products. Avoid sensitive data.
 
 ## Connect a hosted account
 

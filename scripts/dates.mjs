@@ -8,22 +8,23 @@ export const dates = {
   "vocabulary-builder": "2026-12-16",
   "byok-translator": "2026-12-16",
   contact: "2026-12-12",
-  privacy: "2026-12-12",
-  changelog: "2026-12-13",
+  privacy: "2026-12-16",
+  changelog: "2026-12-16",
   about: "2026-12-12",
-  guides: "2026-12-12",
+  guides: "2026-12-16",
 };
 export function modified(url) {
   const parts = new URL(url).pathname.split("/").filter(Boolean);
-  const prefix = ["zh-cn", "zh-tw", "ja", "ko", "es", "fr", "it"].includes(
+  const prefix = ["zh-cn", "th", "ja", "ko", "es", "fr", "it"].includes(
     parts[0],
   )
     ? parts.shift()
     : "en";
+  if (prefix === "th" && (parts.length < 2 || parts[1] === "developer-english"))
+    return "2026-12-16";
   if (parts[1] === "developer-english") return dates.guides;
   if (parts[0] === "guides" && parts[1]) {
-    const locale =
-      prefix === "zh-cn" ? "zh-CN" : prefix === "zh-tw" ? "zh-TW" : prefix;
+    const locale = prefix === "zh-cn" ? "zh-CN" : prefix;
     const markdown = readFileSync(
       new URL(
         "../src/content/guides/" + locale + "/" + parts[1] + ".md",

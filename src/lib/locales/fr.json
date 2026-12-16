@@ -1,7 +1,7 @@
 {
-  "first": "Traduisez avec l’IA.",
-  "second": "Apprenez en lisant.",
-  "intro": "Avec LingoTap pour Chrome, traduisez un passage en contexte, écoutez la phrase en anglais et enregistrez les mots avec des exemples tirés de vos lectures.",
+  "first": "Traduction IA gratuite.",
+  "second": "Sans clé API.",
+  "intro": "Apprenez l’anglais en lisant dans Chrome. Traduisez sur votre appareil, écoutez les mots et enregistrez-les avec leur phrase d’origine.",
   "features": "Fonctionnalités",
   "how": "Mode d’emploi",
   "faq": "Questions fréquentes",
@@ -35,16 +35,16 @@
   "f1": "Écoutez la phrase et saisissez le sens.",
   "f2": "Retenez les mots qui comptent.",
   "what": "LingoTap est une extension Chrome libre qui permet d’apprendre l’anglais avec les sites que vous lisez.",
-  "free": "L’extension est gratuite. Le fournisseur peut facturer la traduction et la voix de synthèse IA facultative.",
-  "setup": "Sur ordinateur, ouvrez la fiche Chrome Web Store, ajoutez l’extension et épinglez-la. Ouvrez les réglages depuis la barre d’outils.",
-  "keys": "Les services hébergés exigent votre clé API. Un serveur local acceptant les requêtes anonymes peut s’en passer.",
-  "providers": "Choisissez OpenAI, Claude (Anthropic) ou un service compatible OpenAI. Sélectionnez un modèle de texte, testez la traduction et enregistrez.",
-  "context": "Sélectionnez une phrase entière sur une page puis traduisez-la. Le modèle propose une traduction et explique le sens des termes dans cette phrase.",
+  "free": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais.",
+  "setup": "Sur ordinateur compatible, Chrome Local AI est activé à la première installation. Sélectionnez une phrase sur une page HTTPS et cliquez sur Traduire. Chrome peut télécharger les modèles et demander un second clic. La traduction locale exige Chrome 138 ou ultérieur sur ordinateur, un appareil et une paire de langues compatibles. Après le premier téléchargement, vous pouvez traduire hors connexion tant que les modèles restent disponibles. Installez une voix locale dans la langue source pour écouter gratuitement mots, phrases et paragraphes.",
+  "keys": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais.",
+  "providers": "Cloud AI (BYOK) · OpenAI, Claude, Google Gemini, Grok (xAI), OpenRouter, DeepSeek, Qwen (Alibaba Cloud), Kimi (Moonshot AI), MiniMax, Hunyuan (TokenHub), Custom (OpenAI-compatible).",
+  "context": "Le mode local propose des mots et expressions avec une traduction simple. Choisissez BYOK pour les explications en contexte.",
   "local": "Le vocabulaire, les réglages et les clés restent dans le profil Chrome utilisé. L’extension ne chiffre pas elle-même les clés.",
   "backup": "Exportez le vocabulaire en JSON pour conserver les sens et les exemples. L’importation fusionne les entrées par mot et texte source, sans clés ni réglages.",
-  "history": "L’extension ne consigne pas l’historique. Elle envoie la sélection, le modèle, la langue cible et les identifiants nécessaires au fournisseur, sans joindre le titre ni l’URL. L’enregistrement ou la recherche de sens supplémentaires peut transmettre le terme, son sens et la source.",
-  "languages": "La version multilingue du dépôt prend en charge l’anglais, le chinois simplifié et traditionnel, le japonais, le coréen, l’espagnol, le français et l’italien. L’interface et la langue cible se règlent séparément.",
-  "speech": "La voix système lit le texte avec une voix locale. La voix OpenAI facultative transmet le texte à OpenAI et utilise votre compte API.",
+  "history": "L’historique de navigation n’est pas enregistré. La traduction locale et le repérage des mots se font sur l’appareil. En mode BYOK, le fournisseur reçoit la sélection et peut recevoir le texte source et le sens pour le vocabulaire. L’URL et le titre ne sont pas joints. Chrome peut télécharger des modèles linguistiques auprès de Google. Un échec de traduction locale ne déclenche aucun envoi automatique vers le cloud. Le chargement des modèles et le test de connexion contactent le fournisseur choisi. Le test envoie une phrase prédéfinie.",
+  "languages": "L’interface est disponible en français, anglais, chinois simplifié, thaï, japonais, coréen, espagnol et italien. La langue cible se règle séparément.",
+  "speech": "Une voix locale installée lit le texte original ou un mot. En mode cloud, si vous activez la voix OpenAI, le texte à lire est transmis à OpenAI.",
   "release108": "La langue cible par défaut s’applique immédiatement et se met à jour à l’enregistrement des réglages. Le bouton Traduire indique la langue dans laquelle le texte sélectionné sera traduit. Si deux copies de LingoTap s’exécutent dans le même cadre, les commandes de traduction ne s’affichent qu’une fois. Le paquet publié sur GitHub propose huit langues d’interface.",
   "release107": "La branche code a intégré huit langues après le tag v1.0.7. Celui-ci améliore la copie, l’isolation des clés et la vérification des autorisations.",
   "qwhat": "Qu’est-ce que LingoTap ?",
@@ -66,7 +66,7 @@
   "saveStep": "Gardez la phrase pour la retrouver dans le vocabulaire de l’extension.",
   "collect": "Cliquez sur le signe plus pour conserver le sens et la phrase d’origine. Les exemples d’un même mot sont regroupés dans le vocabulaire.",
   "controls": "Gérer vos données",
-  "manage": "Modifiez le service ou la clé dans les réglages et révoquez l’ancienne clé auprès du fournisseur. La désinstallation efface les données locales. Les sauvegardes et les données du fournisseur se gèrent séparément. Une passerelle peut transférer les requêtes et le service applique ses règles de conservation.",
+  "manage": "Modifiez le service ou la clé dans les réglages et révoquez l’ancienne clé auprès du fournisseur. La désinstallation efface les données locales. Les sauvegardes et les données du fournisseur se gèrent séparément. Une passerelle peut transférer les requêtes et le service applique ses règles de conservation. Confirmer « Supprimer le mot » efface le mot et tous ses exemples, même ceux que la recherche masque. Pour en garder une copie, exportez au préalable un fichier JSON.",
   "consentAsk": "Autoriser Google Analytics à mesurer les visites et les clics sur les boutons ?",
   "allow": "Autoriser",
   "decline": "Refuser",
@@ -81,8 +81,8 @@
   "projects": "Projets open source",
   "tools": "Des utilitaires pour le quotidien des développeurs.",
   "anb": "Un coffre de secrets et un KMS auto-hébergé pour agents IA.",
-  "homeTitle": "LingoTap | Traduction IA et apprentissage des langues sur Chrome",
-  "homeDescription": "Avec LingoTap pour Chrome, traduisez un passage en contexte, écoutez la phrase en anglais et enregistrez les mots avec des exemples tirés de vos lectures.",
+  "homeTitle": "LingoTap | Traduction IA gratuite. Sans clé API.",
+  "homeDescription": "Apprenez l’anglais en lisant dans Chrome. Traduisez sur votre appareil, écoutez les mots et enregistrez-les avec leur phrase d’origine.",
   "featured": "Guides de lecture à découvrir",
   "contextAlt": "Traduction du passage et sens des mots dans la phrase",
   "vocabularyAlt": "Vocabulaire enregistré avec des exemples tirés du texte",
@@ -104,8 +104,8 @@
     "gettingStarted": "Configurer votre fournisseur d’IA",
     "openaiCard": "Créez une clé API et configurez OpenAI.",
     "claudeCard": "Connectez votre clé API Anthropic.",
-    "custom": "Fournisseur personnalisé",
-    "customCard": "Utilisez un service compatible avec OpenAI.",
+    "custom": "Cloud AI / BYOK",
+    "customCard": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais.",
     "getKey": "Obtenir une clé API {p}",
     "view": "Voir le guide pas à pas",
     "contents": "Sommaire",
@@ -120,7 +120,7 @@
     "faq": [
       {
         "question": "Faut-il une clé API pour utiliser LingoTap ?",
-        "answer": "LingoTap utilise votre propre clé (BYOK). Pour traduire avec OpenAI ou Claude, il faut une clé du fournisseur choisi. Un service local qui accepte les requêtes anonymes permet de laisser ce champ vide. La voix système fonctionne sans clé."
+        "answer": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais. Sur ordinateur compatible, Chrome Local AI est activé à la première installation. Sélectionnez une phrase sur une page HTTPS et cliquez sur Traduire. Chrome peut télécharger les modèles et demander un second clic."
       },
       {
         "question": "Comment obtenir une clé API OpenAI ?",
@@ -132,7 +132,7 @@
       },
       {
         "question": "LingoTap est-il gratuit ?",
-        "answer": "LingoTap est une extension Chrome gratuite et open source. Votre fournisseur d’IA peut facturer l’utilisation de son API. LingoTap ne vend pas de clés et ne garantit aucun crédit gratuit."
+        "answer": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais."
       },
       {
         "question": "ChatGPT Plus ou Pro inclut-il l’utilisation de l’API OpenAI ?",
@@ -144,22 +144,22 @@
       },
       {
         "question": "Où ma clé API est-elle conservée ?",
-        "answer": "La clé reste dans chrome.storage.local du profil Chrome actif, sans Chrome Sync ni chiffrement supplémentaire par l’extension. Le catalogue, les tests et les traductions présentent la clé au fournisseur. La traduction envoie le texte sélectionné, et une fiche de vocabulaire peut aussi transmettre le mot, son sens et le texte source. La voix OpenAI envoie le passage à lire avec une clé OpenAI. Remplacez ou effacez la clé dans les paramètres, enregistrez et révoquez l’ancienne chez le fournisseur."
+        "answer": "Cloud AI (BYOK) · La clé reste dans chrome.storage.local du profil Chrome actif, sans Chrome Sync ni chiffrement supplémentaire par l’extension. Le catalogue, les tests et les traductions présentent la clé au fournisseur. La traduction envoie le texte sélectionné, et une fiche de vocabulaire peut aussi transmettre le mot, son sens et le texte source. La voix OpenAI envoie le passage à lire avec une clé OpenAI. Remplacez ou effacez la clé dans les paramètres, enregistrez et révoquez l’ancienne chez le fournisseur."
       },
       {
         "question": "Peut-on traduire sans payer une API d’IA ?",
-        "answer": "Lancez Ollama sur votre ordinateur et téléchargez un modèle de dialogue local adapté à la mémoire et à l’espace disque disponibles. Laissez le serveur actif et indiquez http://localhost:11434/v1 et l’identifiant exact du modèle installé dans le profil personnalisé. La compatibilité et la vitesse dépendent du modèle et du matériel."
+        "answer": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais. Lancez Ollama sur votre ordinateur et téléchargez un modèle de dialogue local adapté à la mémoire et à l’espace disque disponibles. Laissez le serveur actif et indiquez http://localhost:11434/v1 et l’identifiant exact du modèle installé dans le profil personnalisé. La compatibilité et la vitesse dépendent du modèle et du matériel."
       },
       {
         "question": "Puis-je utiliser un autre fournisseur d’IA ?",
-        "answer": "Choisissez Personnalisé (compatible OpenAI). Renseignez l’URL de base HTTPS, l’identifiant du modèle de texte et la clé si le service en exige une. Autorisez l’accès à cet hôte. HTTP est réservé aux adresses de bouclage."
+        "answer": "Cloud AI (BYOK) · OpenAI, Claude, Google Gemini, Grok (xAI), OpenRouter, DeepSeek, Qwen (Alibaba Cloud), Kimi (Moonshot AI), MiniMax, Hunyuan (TokenHub), Custom (OpenAI-compatible). Choisissez Personnalisé (compatible OpenAI). Renseignez l’URL de base HTTPS, l’identifiant du modèle de texte et la clé si le service en exige une. Autorisez l’accès à cet hôte. HTTP est réservé aux adresses de bouclage."
       },
       {
         "question": "Pourquoi ma clé API ne fonctionne-t-elle pas ?",
         "answer": "Vérifiez la saisie et la validité de la clé, le solde, la limite de fréquence et vos droits sur le modèle. Pour un service personnalisé, contrôlez aussi l’URL de base. Vérifiez la connexion réseau et l’autorisation d’accès à l’hôte dans Chrome."
       }
     ],
-    "indexDescription": "Choisissez un modèle de traduction distant ou local et réglez la lecture à voix haute séparément.",
+    "indexDescription": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais.",
     "securityText": "Ne partagez jamais votre clé. Saisissez-la uniquement dans les paramètres de l’extension LingoTap. Si elle figure dans une capture publique, révoquez-la et remplacez-la.",
     "troubleshooting": [
       [
@@ -196,14 +196,14 @@
         "Sans regarder le texte, expliquez le retard en anglais. Vérifiez dans le paragraphe suivant."
       ],
       "question": "Faut-il traduire chaque phrase ?",
-      "answer": "Commencez par celle qui vous fait perdre le fil. Essayez de lire les deux suivantes sans aide."
+      "answer": "Commencez par celle qui vous fait perdre le fil. Essayez de lire les deux suivantes sans aide. La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais."
     },
     "ai-translator": {
       "heading": "Traducteur IA pour Chrome",
-      "description": "Levez les ambiguïtés en lisant un article avec un traducteur IA. Comparez la traduction d’une phrase aux indices présents dans le texte d’origine.",
+      "description": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais. Le mode local propose des mots et expressions avec une traduction simple. Choisissez BYOK pour les explications en contexte.",
       "lesson": "« Bank » peut désigner une banque, mais la rivière et les bottes évoquent une berge. La traduction restitue-t-elle cette scène ?",
       "steps": [
-        "Choisissez un modèle de texte et la langue cible dans les paramètres.",
+        "Sur ordinateur compatible, Chrome Local AI est activé à la première installation. Sélectionnez une phrase sur une page HTTPS et cliquez sur Traduire. Chrome peut télécharger les modèles et demander un second clic.",
         "Traduisez la phrase en gardant les indices autour de « bank ».",
         "Vérifiez si le sens proposé correspond à la scène. Si un pronom est ambigu, incluez la phrase précédente."
       ],
@@ -220,7 +220,7 @@
         "Cliquez sur Traduire et comparez la date affichée avec celle du texte."
       ],
       "question": "Pourquoi le bouton de traduction ne s’affiche-t-il pas ?",
-      "answer": "Essayez du texte sélectionnable sur un site ordinaire. Rechargez les onglets ouverts avant l’installation. Les lettres d’une image ne peuvent pas être sélectionnées ainsi."
+      "answer": "Essayez du texte sélectionnable sur un site ordinaire. Rechargez les onglets ouverts avant l’installation. Les lettres d’une image ne peuvent pas être sélectionnées ainsi. Le mode local propose des mots et expressions avec une traduction simple. Choisissez BYOK pour les explications en contexte."
     },
     "vocabulary-builder": {
       "heading": "Créer un carnet de vocabulaire anglais dans Chrome",
@@ -232,17 +232,25 @@
         "Ouvrez Vocabulaire plus tard. Retrouvez le sens à partir de l’exemple avant de vérifier."
       ],
       "question": "Que se passe-t-il si j’enregistre deux fois le même mot ?",
-      "answer": "Les exemples sont regroupés par mot. Choisissez un autre emploi pour mieux mémoriser la différence."
+      "answer": "Les exemples sont regroupés par mot. Choisissez un autre emploi pour mieux mémoriser la différence. Exportez le vocabulaire en JSON pour conserver les sens et les exemples. L’importation fusionne les entrées par mot et texte source, sans clés ni réglages."
     },
     "byok-translator": {
       "heading": "Traducteur Chrome avec votre propre clé API (BYOK)",
-      "description": "Reliez LingoTap à OpenAI, Claude ou un serveur local compatible. Testez le modèle de texte sur un exemple avant de traduire un article dans Chrome.",
+      "description": "Dans les paramètres, choisissez Cloud AI et un fournisseur. Suivez le lien pour créer votre clé et saisissez-la. Gardez le modèle proposé ou indiquez son ID, autorisez le domaine, testez puis enregistrez.",
       "lesson": "Commencez par une phrase publique. Ici, « locally » indique où tourne le serveur. Votre sélection est envoyée au service configuré.",
       "steps": [
-        "Dans les paramètres, choisissez le fournisseur ou saisissez l’URL de base du service compatible.",
+        "Cloud AI (BYOK) · Dans les paramètres, choisissez le fournisseur ou saisissez l’URL de base du service compatible.",
         "Si nécessaire, ajoutez la clé. Autorisez l’accès au serveur et chargez un modèle de texte ou saisissez son identifiant.",
         "Testez la traduction. En cas de succès, enregistrez les réglages, rechargez l’article et traduisez l’exemple."
-      ]
+      ],
+      "answer": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais."
     }
-  }
+  },
+  "release110": "La version 1.1.0 ajoute la traduction et les mots clés sur l’appareil, des commandes vocales, huit fournisseurs BYOK et une interface en thaï. La mise à jour conserve votre fournisseur et votre vocabulaire.",
+  "geminiNotice": "Créez votre clé dans Google AI Studio. Choisissez Google Gemini, saisissez la clé et testez un modèle de texte. Vérifiez les conditions d’âge (18 ans), d’usage professionnel et de facturation dans votre région. Les entrées et réponses des services gratuits peuvent être examinées par des personnes et servir à améliorer les produits. Évitez les données sensibles.",
+  "legacy": "Les versions précédentes peuvent nécessiter une clé API.",
+  "compat": "La traduction locale exige Chrome 138 ou ultérieur sur ordinateur, un appareil et une paire de langues compatibles. Après le premier téléchargement, vous pouvez traduire hors connexion tant que les modèles restent disponibles. Installez une voix locale dans la langue source pour écouter gratuitement mots, phrases et paragraphes.",
+  "access": "Chrome détecte la langue sur votre appareil. Cloud AI demande une autorisation pour accéder au serveur choisi et utilise votre clé API, l’identifiant du modèle, la langue cible et les instructions. La conservation, l’entraînement et la vérification humaine dépendent du fournisseur et du forfait.",
+  "terms": "Conditions",
+  "dataUse": "Confidentialité et utilisation des données"
 }

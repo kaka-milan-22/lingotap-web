@@ -3,9 +3,11 @@ title: "OpenAI API 키를 발급받아 LingoTap에서 사용하는 방법"
 description: "OpenAI 프로젝트에서 키와 권한을 설정하고 Chrome 확장 프로그램 LingoTap에서 텍스트 모델을 테스트하세요."
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-claude-api-key", "how-to-configure-ai-providers"]
 ---
+
+기기 내 번역은 무료입니다. Cloud AI(BYOK)는 본인의 API 키를 사용하며 요금이 부과될 수 있습니다.
 
 API 키는 요청이 어느 OpenAI 프로젝트에 속하는지 식별합니다. Platform 계정과 해당 프로젝트에서 키를 만들 권한이 필요합니다.
 

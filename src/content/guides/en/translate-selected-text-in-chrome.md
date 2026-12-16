@@ -1,7 +1,7 @@
 ---
 title: "Translate selected text in Chrome without leaving the page"
 description: "Highlight a sentence on a regular webpage and choose Translate. Keep the original nearby so you can check what the translation refers to."
-updated: "2026-12-12"
+updated: "2026-12-16"
 category: "translation"
 related: ["use-ai-to-learn-english", "how-to-use-lingotap", "how-to-configure-ai-providers"]
 published: "2026-12-12"
@@ -11,7 +11,7 @@ Highlight a sentence on a regular webpage and choose Translate. Keep the origina
 
 ## Set a destination
 
-After configuring a provider, open an HTTP or HTTPS article and refresh it if it was open during installation. Drag across one complete sentence. Use the arrow beside Translate to choose a different target for this request.
+Open an HTTPS article and refresh it if it was open during installation. Drag across one complete sentence. Use the arrow beside Translate to choose a different target for this request.
 
 ## Resolve an ambiguous phrase
 

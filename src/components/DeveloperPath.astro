@@ -6,11 +6,12 @@ interface Props {
   entries: CollectionEntry<"guides">[];
 }
 const { lang, entries } = Astro.props,
+  th = lang === "th",
   zh = lang === "zh-CN";
 const stages = [
   [
-    zh ? "读懂规则与例外" : "Read a rule and its exceptions",
-    zh
+    th ? "อ่านกฎและข้อยกเว้น" : zh ? "读懂规则与例外" : "Read a rule and its exceptions",
+    th ? "เริ่มจากตัวเลือกในคู่มือที่คุ้นเคย แล้วอ่านการเปลี่ยนสถานะของ controller แยกสิ่งที่เอกสารรับรองออกจากสิ่งที่ไม่ได้ระบุ" : zh
       ? "先从熟悉工具的配置项开始，再读 controller 的状态变化。写下原文明确承诺的行为，并单列尚未说明的部分。"
       : "Start with one option from a familiar manual, then read a controller paragraph. Write down what the text guarantees and which outcomes it leaves open.",
     [
@@ -19,15 +20,15 @@ const stages = [
     ],
   ],
   [
-    zh ? "沿着变更读协作记录" : "Follow a change through review",
-    zh
+    th ? "ติดตามการเปลี่ยนแปลงผ่านการรีวิว" : zh ? "沿着变更读协作记录" : "Follow a change through review",
+    th ? "เทียบ README กับ issue และ PR แยกสิ่งที่คาดไว้ สิ่งที่พบ และข้อเสนอ แล้วตั้งคำถามเกี่ยวกับกรณีพิเศษ" : zh
       ? "对照 README、issue 与 PR，分别记录预期、观察和提案。用一句问题澄清边界条件。"
       : "Follow one feature from its README to an issue and pull request. Separate an observation from a proposed fix, then draft one question about an edge case.",
     ["learn-english-reading-github"],
   ],
   [
-    zh ? "把观测写成交接" : "Turn an observation into a handoff",
-    zh
+    th ? "เขียนข้อความส่งต่องานจากสิ่งที่สังเกตได้" : zh ? "把观测写成交接" : "Turn an observation into a handoff",
+    th ? "เรียงเหตุการณ์จากการแจ้งเตือนสมมติ ระบุตัวชี้วัด สิ่งที่ทำ และสาเหตุที่ยังไม่ทราบ ฝากงานให้เพื่อนอีกเขตเวลาพร้อมชื่อผู้รับผิดชอบและกำหนดเวลา" : zh
       ? "用一条虚构告警组成时间线。写出指标、动作和未知原因，再给下一时区的同事留一句带负责人和时间的交接。"
       : "Build a fictional alert timeline. Name the signal, action and remaining uncertainty, then give the next time zone an owner and a deadline.",
     [

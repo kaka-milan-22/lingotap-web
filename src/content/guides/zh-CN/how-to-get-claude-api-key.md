@@ -3,9 +3,11 @@ title: "如何申请 Claude API Key 并在 LingoTap 中使用"
 description: "在 Claude Console 申请 Anthropic API 密钥，选择工作区并在 LingoTap 中测试翻译。"
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-openai-api-key", "how-to-configure-ai-providers"]
 ---
+
+本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。
 
 Claude API 密钥用于授权发给 Anthropic 的请求。Claude.ai 用于聊天，Claude Console 用于管理开发者账号、工作区和 API 账单。
 

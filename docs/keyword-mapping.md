@@ -63,40 +63,40 @@
 |[/](/)|LingoTap – Learn English While Browsing · Chrome Extension|open source translation Chrome extension; AI powered English learning extension|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
 |[/about/](/about/)|About Kaka|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
 |[/privacy/](/privacy/)|Privacy & transparency|Does LingoTap collect browsing history?|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
-|[/changelog/](/changelog/)|Changelog|LingoTap v1.0.7|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
+|[/changelog/](/changelog/)|Changelog|LingoTap v1.1.0|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
 |[/contact/](/contact/)|Contact|Bug report / Feature request|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|
 |[/es/](/es/)|LingoTap · Extensión de Chrome para aprender inglés leyendo|Selecciona una frase en Chrome, escucha el original y guarda la palabra con el ejemplo que te ayudó a entenderla.|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
 |[/es/about/](/es/about/)|Sobre Kaka|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
 |[/es/privacy/](/es/privacy/)|Privacidad y transparencia|¿Registra el historial de navegación?|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
-|[/es/changelog/](/es/changelog/)|Novedades|LingoTap v1.0.7|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
+|[/es/changelog/](/es/changelog/)|Novedades|LingoTap v1.1.0|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
 |[/es/contact/](/es/contact/)|Contacto|Informar de un fallo / Proponer una función|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|
 |[/fr/](/fr/)|LingoTap · Apprendre l’anglais en lisant sur Chrome|Dans Chrome, sélectionnez une phrase, écoutez l’original et gardez le mot avec l’exemple qui en éclaire le sens.|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
 |[/fr/about/](/fr/about/)|À propos de Kaka|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
 |[/fr/privacy/](/fr/privacy/)|Confidentialité|L’extension enregistre-t-elle mon historique ?|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
-|[/fr/changelog/](/fr/changelog/)|Nouveautés|LingoTap v1.0.7|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
+|[/fr/changelog/](/fr/changelog/)|Nouveautés|LingoTap v1.1.0|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
 |[/fr/contact/](/fr/contact/)|Contact|Signaler un bug / Proposer une fonctionnalité|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|
 |[/it/](/it/)|LingoTap · Estensione Chrome per imparare l’inglese leggendo|Seleziona una frase in Chrome, ascolta l’originale e salva la parola insieme all’esempio che ne chiarisce il senso.|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
 |[/it/about/](/it/about/)|Chi è Kaka|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
 |[/it/privacy/](/it/privacy/)|Privacy e trasparenza|L’estensione registra la cronologia?|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
-|[/it/changelog/](/it/changelog/)|Novità|LingoTap v1.0.7|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
+|[/it/changelog/](/it/changelog/)|Novità|LingoTap v1.1.0|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
 |[/it/contact/](/it/contact/)|Contatti|Segnala un problema / Proponi una funzione|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|
 |[/ja/](/ja/)|LingoTap｜英文サイトで学ぶ Chrome 翻訳拡張機能|Chrome で英文を選び、原文の発音を聞いて、覚えたい単語を例文ごと保存しましょう。|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
 |[/ja/about/](/ja/about/)|Kaka について|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
 |[/ja/privacy/](/ja/privacy/)|プライバシー|閲覧履歴は記録されますか？|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
-|[/ja/changelog/](/ja/changelog/)|更新履歴|LingoTap v1.0.7|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
+|[/ja/changelog/](/ja/changelog/)|更新履歴|LingoTap v1.1.0|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
 |[/ja/contact/](/ja/contact/)|お問い合わせ|不具合の報告 / 機能のリクエスト|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|
 |[/ko/](/ko/)|LingoTap · 영어 웹페이지를 읽으며 배우는 Chrome 확장 프로그램|Chrome에서 영어 문장을 선택해 원문을 듣고, 기억하고 싶은 단어를 예문과 함께 저장하세요.|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
 |[/ko/about/](/ko/about/)|Kaka 소개|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
 |[/ko/privacy/](/ko/privacy/)|개인정보 처리|방문 기록을 수집하나요?|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
-|[/ko/changelog/](/ko/changelog/)|변경 기록|LingoTap v1.0.7|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
+|[/ko/changelog/](/ko/changelog/)|변경 기록|LingoTap v1.1.0|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
 |[/ko/contact/](/ko/contact/)|문의|버그 신고 / 기능 제안|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|
 |[/zh-cn/](/zh-cn/)|LingoTap - Chrome 划词翻译与英语学习插件|Chrome 英语学习插件、开源翻译插件|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
 |[/zh-cn/about/](/zh-cn/about/)|关于 Kaka|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
 |[/zh-cn/privacy/](/zh-cn/privacy/)|隐私与透明度|扩展会记录浏览历史吗？|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
-|[/zh-cn/changelog/](/zh-cn/changelog/)|更新日志|LingoTap v1.0.7|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
+|[/zh-cn/changelog/](/zh-cn/changelog/)|更新日志|LingoTap v1.1.0|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
 |[/zh-cn/contact/](/zh-cn/contact/)|联系方式|报告 Bug / 功能建议|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|
-|[/zh-tw/](/zh-tw/)|LingoTap｜讀英文網頁的 Chrome 翻譯擴充功能|在 Chrome 閱讀英文網頁時，選取句子聽原文，把想記住的單字連同例句收藏。|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
-|[/zh-tw/about/](/zh-tw/about/)|關於 Kaka|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
-|[/zh-tw/privacy/](/zh-tw/privacy/)|隱私與透明度|會記錄瀏覽紀錄嗎？|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
-|[/zh-tw/changelog/](/zh-tw/changelog/)|更新紀錄|LingoTap v1.0.7|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
-|[/zh-tw/contact/](/zh-tw/contact/)|聯絡方式|回報錯誤 / 功能建議|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|
+|[/th/](/th/)|LingoTap &#124; แปลอังกฤษเป็นไทยด้วย AI และฝึกภาษาอังกฤษบน Chrome|แปลข้อความบนเว็บด้วย AI ใน Chrome เลือกประโยคภาษาอังกฤษเพื่อดูคำแปลไทย ฟังเสียงอ่าน และบันทึกศัพท์พร้อมตัวอย่างจากบทความที่คุณสนใจ|判断产品是否适合|桌面或移动端访客|Product|About、Guides|体验 Demo 或进入商店|
+|[/th/about/](/th/about/)|เกี่ยวกับ Kaka|Kaka · LingoTap|了解产品开发者|评估产品的访客|Profile|Contact、GitHub|查看作者项目|
+|[/th/privacy/](/th/privacy/)|ความเป็นส่วนตัวและความโปร่งใส|LingoTap เก็บประวัติการเข้าชมไหม|了解数据处理与隐私联系渠道|安装前及现有用户|Policy|Contact、About|确认数据处理方式|
+|[/th/changelog/](/th/changelog/)|ประวัติการอัปเดต|LingoTap v1.1.0|核对版本变化|现有用户|Release notes|GitHub Release、首页|查阅对应发行记录|
+|[/th/contact/](/th/contact/)|ติดต่อ|แจ้งข้อผิดพลาด / เสนอฟีเจอร์|选择公开 Issue 或私下反馈|需支持的用户|ContactPage|Privacy、About|进入正确的反馈渠道|

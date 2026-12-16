@@ -1,6 +1,6 @@
 # LingoTap 官网
 
-面向桌面 Chrome 用户的静态产品站。官网使用 Astro 7、TypeScript strict、Tailwind CSS 4、Lucide 和本地 WOFF2。下载按钮直接进入 Chrome Web Store，手机和平板优先体验本地 Demo。生产域名为 [lingotap.kakacn.com](https://lingotap.kakacn.com)。
+面向桌面 Chrome 用户的静态产品站。官网使用 Astro 7、TypeScript strict、Tailwind CSS 4、Lucide 和本地 WOFF2。下载按钮直接进入 Chrome Web Store，手机和平板也可体验本地 Demo 或复制桌面链接。生产域名为 [lingotap.kakacn.com](https://lingotap.kakacn.com)。
 
 ## 开发
 
@@ -21,7 +21,7 @@ pnpm dev
 | --- | --- |
 | `src/pages/` | 首页、内容页、404、robots.txt |
 | `src/components/` | SEO Head、通用布局、导航、安装 CTA、阅读 Demo |
-| `src/content/guides/{en,zh-CN}/` | 40 篇独立 Markdown 文章 |
+| `src/content/guides/` | 81 篇指南，含英语、简中、泰语和其他五种语言的配置教程 |
 | `src/lib/locales/` | 八种语言的产品、隐私和开发者文案 |
 | `src/styles/` | 两套 Design Tokens、响应式版式、字体和交互样式 |
 | `public/media/` | Alpine 插画、功能截图、发音、开发者头像和分享图 |
@@ -45,7 +45,7 @@ Playwright 覆盖 10 个指定 viewport、Light/Dark 切换、FAQ、导航、触
 
 ## 产品与素材来源
 
-产品说明以 2026-12-12 核对的 `code` 分支为准。该分支的八语言更新晚于原始 v1.0.7 tag。官网更新时应分别核实源码和商店版本。[源码快照](https://github.com/kaka-milan-22/LingoTap/tree/2dfb7d737f7f486fd89420e21c447380192d7856) · [Privacy Policy](https://github.com/kaka-milan-22/LingoTap/blob/code/PRIVACY.md) · [Release](https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.7)
+产品文档和真实截图对应 v1.1.0 本地生产包。安装时请核对 Chrome Web Store 显示的版本，早期版本可能需要 API Key。[源码快照](https://github.com/kaka-milan-22/LingoTap/tree/4ccb9a1a37a530a98ed3dd0dfed07469e9ccaf77) · [Privacy Policy](https://github.com/kaka-milan-22/LingoTap/blob/code/PRIVACY.md) · [版本记录](https://github.com/kaka-milan-22/LingoTap/releases)
 
 Logo 来自扩展原图，功能截图来自仓库的各语言商店素材，Alpine 插画取自本项目提供的设计稿。Hero 使用预设词义与本地录音，收藏状态作用于当前页面。发音由 Vealhurl 录制，按 CC BY-SA 4.0 分发，本地版本转码为 MP3。原始作品和许可见 [发音署名](public/licenses/pronunciation.txt)。
 

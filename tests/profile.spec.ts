@@ -12,7 +12,7 @@ const sizes = [
   [1920, 1080],
   [3840, 2160],
 ];
-for (const lang of ["en", "zh-cn", "zh-tw", "ja", "ko", "es", "fr", "it"]) {
+for (const lang of ["en", "zh-cn", "th", "ja", "ko", "es", "fr", "it"]) {
   test("profile layouts and themes · " + lang, async ({ page }) => {
     await page.goto((lang === "en" ? "" : "/" + lang) + "/about/");
     for (const [width, height] of sizes) {

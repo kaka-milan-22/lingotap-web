@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { langs, path } from "../src/lib/site";
-import { guideSlugs, keyUrls, providers } from "../src/lib/providers";
+import { cloudProviders, guideSlugs, keyUrls, providers } from "../src/lib/providers";
 
 const screens = [
   [375, 812],
@@ -91,6 +91,15 @@ for (const lang of langs) {
       await page.locator('.header-lang a[lang="' + next + '"]').click();
       await expect(page).toHaveURL(new RegExp(path(next, slug) + "$"));
     }
+    await page.setViewportSize({width:375,height:812});
+    await page.goto(path(lang, guideSlugs.custom));
+    await expect(page.locator("main")).toContainText("Chrome Local AI");
+    expect(cloudProviders).toHaveLength(8);
+    for (const {keys,model} of cloudProviders) {
+      await expect(page.locator('main a[href="'+keys+'"]')).toHaveAttribute("rel",/noreferrer/);
+      await expect(page.locator("main")).toContainText(model);
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     expect(external).toEqual([]);
   });
 }

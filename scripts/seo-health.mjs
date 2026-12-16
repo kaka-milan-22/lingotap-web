@@ -8,7 +8,7 @@ import { SaxesParser } from "saxes";
 import { imageSize } from "image-size";
 
 const origin = "https://lingotap.kakacn.com";
-const languages = ["en", "zh-CN", "zh-TW", "ja", "ko", "es", "fr", "it"];
+const languages = ["en", "zh-CN", "th", "ja", "ko", "es", "fr", "it"];
 const result = {
   checkedAt: new Date().toISOString(),
   baseUrl: origin,

@@ -1,7 +1,7 @@
 {
-  "first": "用 AI 划词翻译，",
-  "second": "边读网页边学英语。",
-  "intro": "在 Chrome 阅读英文文章时，用 LingoTap 选中词句查看译文和语境释义，听原文发音，把生词和真实例句一起存进生词本。",
+  "first": "免费 AI 划词翻译",
+  "second": "无需 API Key",
+  "intro": "在 Chrome 里边读网页边学英语。在设备上翻译选中文字，听本地语音朗读，把关键词和原句一起收藏。",
   "features": "功能",
   "how": "使用方式",
   "faq": "常见问题",
@@ -35,16 +35,16 @@
   "f1": "听原句，读懂言外之意。",
   "f2": "让值得记住的词留下来。",
   "what": "LingoTap 是一款开源 Chrome 扩展，帮你用正在阅读的网页学英语。",
-  "free": "扩展免费，翻译和可选的 AI 语音可能产生服务商费用。",
-  "setup": "在桌面 Chrome 打开商店页面，添加并固定扩展，从工具栏打开设置。",
-  "keys": "在线服务需要自己的 API Key；允许匿名请求的本地兼容服务可留空。",
-  "providers": "可选 OpenAI、Claude（Anthropic）或 OpenAI 兼容服务。加载文本模型，测试翻译后保存。",
-  "context": "在普通网页选中完整句子，点击「翻译」。模型会返回译文，并结合该句解释重点词语。",
+  "free": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。",
+  "setup": "在支持的桌面版 Chrome 上，新安装默认使用 Chrome Local AI。打开 HTTPS 网页，选中句子并点击翻译。首次使用时 Chrome 可能需要下载语言模型，按提示再次点击即可。 本地翻译需要桌面版 Chrome 138 或更高版本，且设备和语言组合受支持。首次下载完成后，模型可用时能离线翻译。安装匹配原文语言的本地语音包，即可免费朗读单词、句子和段落。",
+  "keys": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。",
+  "providers": "Cloud AI (BYOK) · OpenAI, Claude, Google Gemini, Grok (xAI), OpenRouter, DeepSeek, Qwen (Alibaba Cloud), Kimi (Moonshot AI), MiniMax, Hunyuan (TokenHub), Custom (OpenAI-compatible).",
+  "context": "本地模式提供关键词、短语和基础译义。需要语境分析时可选择 BYOK。",
   "local": "生词、设置和 API Key 保存在当前 Chrome profile 的扩展本地存储中。扩展没有为密钥额外加密。",
   "backup": "在生词本导出 JSON 可保留单词、释义和例句。导入时按单词与原文合并，不含密钥或设置。",
-  "history": "扩展不记录浏览历史。翻译时，所选文本、模型、目标语言指令及所需凭据直接发给服务商，不附带页面标题或 URL。补充释义或收藏时也可能发送词语、释义和原文。",
-  "languages": "多语言源码版支持英语、简繁中文、日语、韩语、西班牙语、法语和意大利语，界面和翻译目标可分别设置。",
-  "speech": "系统语音使用匹配的本地声音。启用 OpenAI 语音后，朗读的文本会发送至 OpenAI，并使用你的 API 账户。",
+  "history": "LingoTap 不记录浏览历史。本地翻译和关键词提取在设备上完成。使用 BYOK 时，服务商会收到选中文字，查询词义时还可能收到原文和释义。扩展不附加网页 URL 或标题。 Chrome 可能从 Google 下载语言模型。本地翻译失败时不会自动调用云端。加载模型和测试连接会请求所选服务商，测试使用固定样例。",
+  "languages": "界面支持简体中文、英语、泰语、日语、韩语、西班牙语、意大利语和法语。翻译目标可独立设置。",
+  "speech": "使用已安装的本地语音朗读原文和单词。云端模式可选 OpenAI 朗读，待朗读文本会发给 OpenAI。",
   "release108": "默认目标语言立即生效，保存设置后也会同步更新。翻译按钮会显示目标语言，选中的文本将译为该语言。同一 frame 内运行两份 LingoTap 时，只显示一组翻译控件。GitHub 发布包已包含八种界面语言。",
   "release107": "code 分支在 v1.0.7 tag 之后加入八语言支持。该 tag 改进了浮窗复制、凭据隔离和服务商权限检查。",
   "qwhat": "LingoTap 是什么？",
@@ -66,7 +66,7 @@
   "saveStep": "连同原句收藏，在扩展的生词本中复习例句。",
   "collect": "点击词语旁的加号，存下释义和原句。在生词本中，同词的不同例句会归在一起。",
   "controls": "管理个人数据",
-  "manage": "可在设置中更换服务商或密钥，并在原服务商处撤销旧密钥。移除扩展会清除本地数据，已导出的备份和服务商记录需分别管理。网关可能转发请求，数据保留期限由服务商决定。",
+  "manage": "可在设置中更换服务商或密钥，并在原服务商处撤销旧密钥。移除扩展会清除本地数据，已导出的备份和服务商记录需分别管理。网关可能转发请求，数据保留期限由服务商决定。 点击“删除生词”并确认后，该词及全部例句都会删除，包括搜索时隐藏的例句。如需保留副本，请先导出 JSON。",
   "consentAsk": "允许 Google Analytics 统计页面访问和按钮点击吗？",
   "allow": "允许统计",
   "decline": "拒绝",
@@ -81,8 +81,8 @@
   "projects": "开源项目",
   "tools": "供开发者日常使用的实用工具集。",
   "anb": "面向 AI agents 的 secrets vault 和自托管 KMS。",
-  "homeTitle": "LingoTap｜Chrome AI 划词翻译与英语学习扩展",
-  "homeDescription": "在 Chrome 阅读英文文章时，用 LingoTap 选中词句查看译文和语境释义，听原文发音，把生词和真实例句一起存进生词本。",
+  "homeTitle": "LingoTap | 免费 AI 划词翻译 无需 API Key",
+  "homeDescription": "在 Chrome 里边读网页边学英语。在设备上翻译选中文字，听本地语音朗读，把关键词和原句一起收藏。",
   "featured": "精选学习指南",
   "contextAlt": "划词翻译浮窗中的原句、译文和语境释义",
   "vocabularyAlt": "生词本中的已收藏词条和来源例句",
@@ -104,8 +104,8 @@
     "gettingStarted": "开始配置你的 AI 服务商",
     "openaiCard": "申请 API 密钥并配置 OpenAI。",
     "claudeCard": "连接你的 Anthropic API 密钥。",
-    "custom": "自定义服务商",
-    "customCard": "使用兼容 OpenAI 的服务。",
+    "custom": "Cloud AI / BYOK",
+    "customCard": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。",
     "getKey": "获取 {p} API 密钥",
     "view": "查看分步教程",
     "contents": "目录",
@@ -120,7 +120,7 @@
     "faq": [
       {
         "question": "使用 LingoTap 需要 API 密钥吗？",
-        "answer": "LingoTap 采用 BYOK（自带密钥）。使用 OpenAI 或 Claude 翻译需要对应服务商的密钥。允许匿名请求的自定义本地服务可以留空。本地系统语音无需朗读密钥。"
+        "answer": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。 在支持的桌面版 Chrome 上，新安装默认使用 Chrome Local AI。打开 HTTPS 网页，选中句子并点击翻译。首次使用时 Chrome 可能需要下载语言模型，按提示再次点击即可。"
       },
       {
         "question": "OpenAI API Key 怎么申请？",
@@ -132,7 +132,7 @@
       },
       {
         "question": "LingoTap 免费吗？",
-        "answer": "LingoTap 是免费开源的 Chrome 扩展。AI 服务商可能按 API 用量收费。LingoTap 不出售密钥，也不保证第三方提供免费额度。"
+        "answer": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。"
       },
       {
         "question": "ChatGPT Plus 或 Pro 包含 API 用量吗？",
@@ -144,22 +144,22 @@
       },
       {
         "question": "我的 API 密钥存在哪里？",
-        "answer": "密钥保存在当前 Chrome 配置文件的 chrome.storage.local 中，不参与 Chrome Sync，扩展未额外加密。加载模型、测试和翻译时会向所选服务商发送凭据。翻译发送选中文字，生成词条时还可能发送单词、释义和原文。可选的 OpenAI 朗读会发送朗读文本及 OpenAI 密钥。可在设置中替换或清空密钥并保存，再到服务商处撤销旧密钥。"
+        "answer": "Cloud AI (BYOK) · 密钥保存在当前 Chrome 配置文件的 chrome.storage.local 中，不参与 Chrome Sync，扩展未额外加密。加载模型、测试和翻译时会向所选服务商发送凭据。翻译发送选中文字，生成词条时还可能发送单词、释义和原文。可选的 OpenAI 朗读会发送朗读文本及 OpenAI 密钥。可在设置中替换或清空密钥并保存，再到服务商处撤销旧密钥。"
       },
       {
         "question": "可以不付 AI API 费用吗？",
-        "answer": "可以在电脑上运行 Ollama，下载适合本机内存和磁盘容量的本地对话模型。保持服务运行，在自定义服务中填写 http://localhost:11434/v1 和已安装模型的准确 ID。兼容性和速度取决于模型与硬件。"
+        "answer": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。 可以在电脑上运行 Ollama，下载适合本机内存和磁盘容量的本地对话模型。保持服务运行，在自定义服务中填写 http://localhost:11434/v1 和已安装模型的准确 ID。兼容性和速度取决于模型与硬件。"
       },
       {
         "question": "可以使用其他 AI 服务商吗？",
-        "answer": "选择 自定义（兼容 OpenAI），填写服务商的 HTTPS Base URL、文本模型 ID 和服务要求的 API 密钥，再允许访问该主机。只有本机回环地址支持 HTTP。"
+        "answer": "Cloud AI (BYOK) · OpenAI, Claude, Google Gemini, Grok (xAI), OpenRouter, DeepSeek, Qwen (Alibaba Cloud), Kimi (Moonshot AI), MiniMax, Hunyuan (TokenHub), Custom (OpenAI-compatible). 选择 自定义（兼容 OpenAI），填写服务商的 HTTPS Base URL、文本模型 ID 和服务要求的 API 密钥，再允许访问该主机。只有本机回环地址支持 HTTP。"
       },
       {
         "question": "为什么 API 密钥无法使用？",
         "answer": "先检查密钥是否完整、有效，再查看余额、请求频率限制和模型访问权限。自定义服务还需核对 Base URL。确认 Chrome 已允许访问 API 主机，网络也能连接。"
       }
     ],
-    "indexDescription": "选择云端或本地翻译模型，单独设置朗读服务。",
+    "indexDescription": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。",
     "securityText": "不要与任何人分享密钥。只在 LingoTap 扩展设置中输入。如果截图或公开消息泄露密钥，请立即在服务商处撤销并更换。",
     "troubleshooting": [
       [
@@ -196,14 +196,14 @@
         "移开视线，用英语复述推迟的原因，再读下一段核对。"
       ],
       "question": "每句都要翻译吗？",
-      "answer": "先翻译影响你理解事件的那一句，接着试着自己读完后面两句。"
+      "answer": "先翻译影响你理解事件的那一句，接着试着自己读完后面两句。 本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。"
     },
     "ai-translator": {
       "heading": "Chrome AI 语境翻译",
-      "description": "读英文文章时，用 AI 翻译整句，结合上下文辨别一词多义。对照原文中的线索，判断模型给出的释义是否合理。",
+      "description": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。 本地模式提供关键词、短语和基础译义。需要语境分析时可选择 BYOK。",
       "lesson": "bank 可以指银行。这里的河流和靴子让人想到河岸，看看译文是否保留了这幅场景。",
       "steps": [
-        "在设置中选好文本模型和目标语言。",
+        "在支持的桌面版 Chrome 上，新安装默认使用 Chrome Local AI。打开 HTTPS 网页，选中句子并点击翻译。首次使用时 Chrome 可能需要下载语言模型，按提示再次点击即可。",
         "把 bank 前后的线索一起选中，翻译整句。",
         "对照场景检查词义。遇到指代不清的地方，连同上一句再译一次。"
       ],
@@ -220,7 +220,7 @@
         "点击「翻译」，对照浮窗和原文中的日期。"
       ],
       "question": "为什么没有翻译按钮？",
-      "answer": "请在普通网页上选取可复制的文字。安装前打开的标签页需要刷新，图片里的文字无法像段落一样拖选。"
+      "answer": "请在普通网页上选取可复制的文字。安装前打开的标签页需要刷新，图片里的文字无法像段落一样拖选。 本地模式提供关键词、短语和基础译义。需要语境分析时可选择 BYOK。"
     },
     "vocabulary-builder": {
       "heading": "用 Chrome 生词本积累英语词汇",
@@ -232,17 +232,25 @@
         "稍后打开生词本，先根据例句回想词义，再核对释义。"
       ],
       "question": "再次收藏同一个词会怎样？",
-      "answer": "同一单词的例句会归到一起。选一个用法不同的句子，更容易记住区别。"
+      "answer": "同一单词的例句会归到一起。选一个用法不同的句子，更容易记住区别。 在生词本导出 JSON 可保留单词、释义和例句。导入时按单词与原文合并，不含密钥或设置。"
     },
     "byok-translator": {
       "heading": "自带 API Key 的 Chrome 翻译扩展（BYOK）",
-      "description": "将 LingoTap 连接到 OpenAI、Claude 或兼容的本地服务。先用样例测试文本模型，再在 Chrome 中翻译文章。",
+      "description": "在设置中选择 Cloud AI 和服务商，打开对应链接申请 API Key。填入 Key，保留推荐模型或输入 Model ID，授权该域名，测试通过后保存。",
       "lesson": "第一次测试可以用公开的句子。例句中的 locally 描述服务器的运行位置，选中文字实际发往哪里取决于你配置的 endpoint。",
       "steps": [
-        "打开设置，选择服务商或填写兼容服务的 Base URL。",
+        "Cloud AI (BYOK) · 打开设置，选择服务商或填写兼容服务的 Base URL。",
         "按需输入 API Key，授予主机访问权限，加载文本模型或填写模型 ID。",
         "运行测试翻译，成功后保存，刷新文章页再翻译例句。"
-      ]
+      ],
+      "answer": "本地翻译免费。Cloud AI（BYOK）使用你自己的 API Key，服务商可能按用量收费。"
     }
-  }
+  },
+  "release110": "1.1.0 新增设备端翻译、本地关键词提取、朗读控制、八个 BYOK 服务商和泰语界面。升级保留原有服务商和生词本。",
+  "geminiNotice": "在 Google AI Studio 创建自己的 Key，选择 Google Gemini，填入 Key 并测试文本模型。请核对使用资格（年满 18 岁，用于专业或商业用途）及地区付费要求。未付费服务的输入和输出可能用于人工审核和产品改进，请勿发送敏感信息。",
+  "legacy": "旧版可能需要 API Key。",
+  "compat": "本地翻译需要桌面版 Chrome 138 或更高版本，且设备和语言组合受支持。首次下载完成后，模型可用时能离线翻译。安装匹配原文语言的本地语音包，即可免费朗读单词、句子和段落。",
+  "access": "Chrome 在设备上识别原文语言。Cloud AI 需获得所选主机的可选访问权限，请求使用你的 API Key、Model ID、目标语言和指令。数据保留、训练用途及人工审核规则因服务商和套餐而异。",
+  "terms": "服务条款",
+  "dataUse": "隐私与数据使用"
 }

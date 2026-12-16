@@ -53,7 +53,7 @@ const lessons: Record<LandingSlug, [string, string, string, LandingSlug]> = {
 const [before, focus, after, next] = lessons[slug];
 const byok = slug === "byok-translator",
   vocab = slug === "vocabulary-builder";
-const media = byok && lang !== "zh-CN" ? "en" : lang.replace("-", "_");
+const media = lang.replace("-", "_");
 const base =
   "/media/" +
   media +
@@ -137,9 +137,6 @@ const crumbs = [
           }
         />
       </a>
-      {byok && media === "en" && lang !== "en" && (
-        <figcaption lang="en">LingoTap Settings · English</figcaption>
-      )}
     </figure>
   </section>
   <section class="band split practice">

@@ -34,7 +34,7 @@
 
 ## 9. 国家与页面语言
 
-Countries 表示搜索发生的国家。通过 Page 正则如 `/zh-cn/`、`/ja/` 分组本地化 URL；英文组排除匹配 `/(zh-cn|zh-tw|ja|ko|es|fr|it)/` 的路径。可交叉过滤 Country、Device 和 Query。页面语言与用户个人语言偏好是不同维度。
+Countries 表示搜索发生的国家。通过 Page 正则如 `/zh-cn/`、`/ja/` 分组本地化 URL；英文组排除匹配 `/(zh-cn|th|zh-tw|ja|ko|es|fr|it)/` 的路径。旧路径 /zh-tw/ 在迁移后仍需单独观察，泰语页面按 /th/ 过滤。可交叉过滤 Country、Device 和 Query。页面语言与用户个人语言偏好是不同维度。
 
 ## 10. 与 GA4 联合分析
 

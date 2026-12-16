@@ -3,9 +3,11 @@ title: "Claude の API キーを取得して LingoTap で使う方法"
 description: "Claude Console でワークスペースを指定して Anthropic の API キーを作成し、LingoTap で翻訳を確認します。"
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-openai-api-key", "how-to-configure-ai-providers"]
 ---
+
+端末での翻訳は無料です。Cloud AI（BYOK）ではご自身の API キーを使い、料金が発生する場合があります。
 
 Claude の API キーは Anthropic へのリクエストを認証します。Claude.ai はチャット用です。開発者の権限、ワークスペース、API の請求は Claude Console で管理します。
 

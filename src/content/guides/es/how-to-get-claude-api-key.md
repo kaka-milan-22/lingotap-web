@@ -3,9 +3,11 @@ title: "Cómo obtener una clave API de Claude y usarla en LingoTap"
 description: "Crea una clave de Anthropic para tu espacio de trabajo en Claude Console y prueba la traducción en LingoTap."
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-openai-api-key", "how-to-configure-ai-providers"]
 ---
+
+La traducción local es gratuita. Cloud AI (BYOK) usa tu propia clave de API y puede generar cargos.
 
 La clave API de Claude autentica tus solicitudes a Anthropic. Claude.ai sirve para chatear. Claude Console gestiona el acceso de desarrollo, los espacios de trabajo y la facturación de la API.
 

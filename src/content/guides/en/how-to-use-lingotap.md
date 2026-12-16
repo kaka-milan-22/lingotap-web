@@ -1,17 +1,18 @@
 ---
 title: "Your first translation and saved word in LingoTap"
-description: "Install LingoTap in desktop Chrome, connect a text model, then translate one sentence and save a term with its example."
-updated: "2026-12-12"
+description: "New installs use Chrome Local AI on supported desktop Chrome devices. Select a sentence on an HTTPS page and click Translate. Chrome may download language models and ask you to click again."
+updated: "2026-12-16"
 category: "tutorials"
 related: ["how-to-configure-ai-providers", "translate-selected-text-in-chrome", "save-english-words-while-reading"]
 published: "2026-12-12"
 ---
 
-Install LingoTap in desktop Chrome, connect a text model, then translate one sentence and save a term with its example.
+Learn English as you read in Chrome. Translate on your device, listen with a local voice and save keywords with their sentences.
 
 ## Prepare Chrome
 
-Add LingoTap from the Chrome Web Store. Pin it from the extensions menu and open Settings. Choose a provider, supply its credentials, select a text model and run Test Translation. Save your settings.
+New installs use Chrome Local AI on supported desktop Chrome devices. Select a sentence on an HTTPS page and click Translate. Chrome may download language models and ask you to click again. Local mode suggests words and phrases with basic translations. Choose BYOK for explanations in context.
+Local translation requires desktop Chrome 138+ and a supported device and language pair. After the initial download you can translate offline while the models are available. To hear words, sentences or paragraphs for free, install a local voice for the source language.
 
 ## Try a first passage
 
@@ -20,9 +21,10 @@ Refresh a regular webpage. Try a sentence such as “The path narrows near the s
 ## Check what was saved
 
 Find a useful term in the result and press its plus. Open Vocabulary and locate the source sentence under that term. When you are comfortable with the workflow, try a real article you want to finish.
+Delete word removes the word and all its examples after confirmation, including examples hidden by a search. Export a JSON backup first if you want to keep a copy.
 
 ## Troubleshoot the first round trip
 
-If the word list remains empty, distinguish the three checkpoints. Test Translation in Settings checks the configured endpoint. A successful translation on a webpage confirms the selection workflow. Finally the plus and its check mark confirm an explicit save. Merely hearing a sentence or reading its translation will not add it to Vocabulary. Verify all three before testing another page.
+In local mode, check that the language model has finished downloading and try a longer sentence. Click the plus beside a word and wait for the check mark. Mark a word as mastered to hide it from local suggestions. Select it alone to look it up again.
 
-If the fixed sample fails, [check the provider and model](../how-to-configure-ai-providers/).
+In Cloud AI, if Test Translation fails, [check the provider and model](../how-to-configure-ai-providers/).

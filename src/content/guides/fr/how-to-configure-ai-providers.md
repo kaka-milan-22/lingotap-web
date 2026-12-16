@@ -1,13 +1,25 @@
 ---
-title: "Configurer la traduction et la lecture à voix haute"
-description: "Choisissez un modèle de traduction distant ou local et réglez la lecture à voix haute séparément."
+title: "LingoTap · Chrome Local AI / Cloud AI (BYOK) · Quels fournisseurs sont compatibles ?"
+description: "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais."
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-openai-api-key", "how-to-get-claude-api-key"]
 ---
 
-Choisissez un modèle de traduction distant ou local et réglez la lecture à voix haute séparément.
+Sur ordinateur compatible, Chrome Local AI est activé à la première installation. Sélectionnez une phrase sur une page HTTPS et cliquez sur Traduire. Chrome peut télécharger les modèles et demander un second clic. La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais.
+
+La traduction locale exige Chrome 138 ou ultérieur sur ordinateur, un appareil et une paire de langues compatibles. Après le premier téléchargement, vous pouvez traduire hors connexion tant que les modèles restent disponibles. Installez une voix locale dans la langue source pour écouter gratuitement mots, phrases et paragraphes.
+
+## Cloud AI (BYOK)
+
+Dans les paramètres, choisissez Cloud AI et un fournisseur. Suivez le lien pour créer votre clé et saisissez-la. Gardez le modèle proposé ou indiquez son ID, autorisez le domaine, testez puis enregistrez.
+
+Cloud AI exige un identifiant de modèle. Si disponible, « Charger les modèles » classe les modèles datés du plus récent au plus ancien et propose un modèle de texte. Vérifiez le modèle et son prix avant de tester et d’enregistrer.
+
+Pour Qwen, utilisez l’URL et la clé de la même région (Singapour ou Pékin). Pour MiniMax, saisissez l’ID du modèle. OpenRouter peut transmettre les requêtes à d’autres services. Vérifiez les droits et tarifs avant le test.
+
+Créez votre clé dans Google AI Studio. Choisissez Google Gemini, saisissez la clé et testez un modèle de texte. Vérifiez les conditions d’âge (18 ans), d’usage professionnel et de facturation dans votre région. Les entrées et réponses des services gratuits peuvent être examinées par des personnes et servir à améliorer les produits. Évitez les données sensibles.
 
 ## Configurer LingoTap
 

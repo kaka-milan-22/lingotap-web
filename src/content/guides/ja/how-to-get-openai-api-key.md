@@ -3,9 +3,11 @@ title: "OpenAI の API キーを取得して LingoTap で使う方法"
 description: "OpenAI のプロジェクトでキーを発行し、権限を設定して Chrome 拡張機能の LingoTap でテキストモデルを試します。"
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-claude-api-key", "how-to-configure-ai-providers"]
 ---
+
+端末での翻訳は無料です。Cloud AI（BYOK）ではご自身の API キーを使い、料金が発生する場合があります。
 
 API キーは OpenAI のどのプロジェクトからのリクエストかを識別します。Platform のアカウントと、対象プロジェクトでキーを作成する権限が必要です。
 

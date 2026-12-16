@@ -18,7 +18,7 @@ export const install = (position: string, articleSlug?: string) =>
 export const langs = [
   "en",
   "zh-CN",
-  "zh-TW",
+  "th",
   "ja",
   "ko",
   "es",
@@ -29,7 +29,7 @@ export type Lang = (typeof langs)[number];
 export const names: Record<Lang, string> = {
   en: "English",
   "zh-CN": "简体中文",
-  "zh-TW": "繁體中文",
+  th: "ไทย",
   ja: "日本語",
   ko: "한국어",
   es: "Español",
@@ -39,8 +39,9 @@ export const names: Record<Lang, string> = {
 export const path = (lang: Lang, slug = "") =>
   (lang === "en" ? "/" : "/" + lang.toLowerCase() + "/") +
   (slug ? slug + "/" : "");
-export const guideLang = (lang: Lang) => (lang === "zh-CN" ? "zh-CN" : "en");
-export const contentDate = "2026-12-12";
+export const guideLang = (lang: Lang) =>
+  lang === "zh-CN" || lang === "th" ? lang : "en";
+export const contentDate = "2026-12-16";
 
 export const guideHub = "guides/developer-english";
 export const isGuideArticle = (slug: string) =>

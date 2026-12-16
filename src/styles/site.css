@@ -1161,3 +1161,24 @@ a:is(:hover, :focus-visible) > .brand-glyph { color: var(--primary); }
 .topics a:hover {
   text-decoration-color: currentColor;
 }
+
+html:lang(th) body {
+  font-family: Inter, system-ui, "Thonburi", "Noto Sans Thai", sans-serif;
+  overflow-wrap: anywhere;
+}
+html:lang(th) :is(h1, h2, h3, .pitch h1 em, summary) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
+.local-settings { max-width: 100%; height: auto; }
+.provider-endpoints { overflow-wrap: anywhere; }
+.pitch > small { display: block; line-height: 1.5; margin-bottom: 12px; }
+.ctas .mobile-shop { display: none; }
+[data-mobile="true"] .ctas .mobile-shop { display: inline-flex; }
+@media (max-width: 979px) {
+  .ctas .mobile-shop { display: inline-flex; min-height: 44px; }
+  .ctas .try { min-width: 0; }
+  .ctas { gap: 2px; }
+  .pitch > p { margin-bottom: 8px; }
+}

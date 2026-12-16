@@ -3,9 +3,11 @@ title: "Cómo obtener una clave API de OpenAI y usarla en LingoTap"
 description: "Crea una clave de proyecto en OpenAI, elige sus permisos y prueba un modelo de texto en la extensión de Chrome LingoTap."
 category: "tutorials"
 published: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-16"
 related: ["how-to-get-claude-api-key", "how-to-configure-ai-providers"]
 ---
+
+La traducción local es gratuita. Cloud AI (BYOK) usa tu propia clave de API y puede generar cargos.
 
 La clave API identifica las solicitudes de tu proyecto en OpenAI. Necesitas una cuenta de Platform con permiso para crear claves en el proyecto que asumirá el coste.
 

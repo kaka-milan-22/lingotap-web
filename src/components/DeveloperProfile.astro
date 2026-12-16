@@ -14,6 +14,13 @@ interface Props {
   lang: Lang;
 }
 const t = copy(Astro.props.lang);
+const thaiDescriptions: Record<string,string> = {
+  LingoTap: "แปลข้อความใน Chrome และเก็บศัพท์พร้อมประโยคต้นฉบับ",
+  "IT Tools": "เครื่องมือบนเว็บสำหรับจัดการข้อความ การเข้ารหัส และข้อมูลเครือข่าย",
+  AnB: "คลังข้อมูลลับที่โฮสต์เองสำหรับ AI Agent แยกคีย์หลักไว้ใน daemon",
+  RepoAudit: "ตรวจหาโค้ดอันตราย ข้อมูลยืนยันตัวตนรั่วไหล และความเสี่ยงในห่วงโซ่อุปทานซอฟต์แวร์",
+  kops: "ให้ Claude Code ตรวจรายการทรัพยากรและวินิจฉัย Kubernetes แบบอ่านอย่างเดียวผ่าน kubectl",
+};
 const projects = [
   {
     name: "LingoTap",
@@ -69,8 +76,8 @@ const projects = [
     />
     <div>
       <h1>{t.hello}</h1>
-      <p class="role" lang="en">
-        Senior DevOps Engineer &amp; Independent Developer
+      <p class="role" lang={Astro.props.lang === "th" ? "th" : "en"}>
+        {Astro.props.lang === "th" ? "Senior DevOps Engineer และนักพัฒนาอิสระ" : "Senior DevOps Engineer & Independent Developer"}
       </p>
       <div class="intro">
         <p>{t.bio}</p>
@@ -118,7 +125,7 @@ const projects = [
               <h3 id={"project-" + name.replaceAll(" ", "-")}>{name}</h3>
               <ArrowUpRight class="outbound" size={18} />
             </div>
-            <p lang="en">{description}</p>
+            <p lang={Astro.props.lang === "th" ? "th" : "en"}>{Astro.props.lang === "th" ? thaiDescriptions[name] : description}</p>
             <ul class="tags" lang="en">
               {tags.map((tag) => (
                 <li>{tag}</li>

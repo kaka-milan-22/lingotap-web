@@ -1,11 +1,13 @@
 ---
 title: "Listen to English pronunciation in Chrome"
 description: "Play the whole sentence first, then listen to a word on its own. LingoTap can use a local system voice without a speech API key."
-updated: "2026-12-12"
+updated: "2026-12-16"
 category: "pronunciation"
 related: ["practice-english-pronunciation-online", "how-to-use-lingotap", "how-to-configure-ai-providers"]
 published: "2026-12-12"
 ---
+
+Listen to the original or a word with an installed local voice. In cloud mode, optional OpenAI speech sends the text to OpenAI.
 
 Play the whole sentence first, then listen to a word on its own. LingoTap can use a local system voice without a speech API key.
 

@@ -77,3 +77,9 @@ base-url 指向被访问的 HTTP 服务，Canonical、hreflang 与 sitemap loc �
 GA4 的 Landing slug 与 CTA location 为 Event scope 自定义维度，参数为 `landing_slug` 和 `cta_location`。页面按 Page path 分组，站点语言优先从路径前缀核对，避免把设备语言当作站点语言。复盘排除测试来源 lingotap_qa / test、测试标记 seo_postrelease_20261216 和发布日数据。
 
 商店跳转率取发生过 chrome_store_click 的去重会话除以同口径总会话，不能直接用事件次数代替会话数。安装与周用户数据采用 Developer Dashboard 单独统计，缺失日期填 N/A。后台收录、访问及转化指标不要提交到公开仓库。
+
+## v1.1.0 观察窗口
+
+2026-12-16（UTC+8）是 v1.1.0 官网内容切换日。商店发布时间以 Developer Dashboard 的实际发布时间为准，单独标记分批更新与官网切换之间的间隔。记录首次可下载日期和时刻后，以商店发布时间为 T0，在第 1、7、14、30 天按相同星期与前一周期对比。不要用 Git 提交时间代替商店上线时间。
+
+对比商店 Impressions、Store Listing Views、Dashboard Installs、Weekly Users 和商店 GA4 install 事件。Installs 不等于独立新用户，Weekly Users 不代表实际使用过翻译功能的人数。单独查看官网 organic Sessions、GSC 非 API Key 查询（划词翻译、英语阅读、生词、发音）曝光及 chrome_store_click。按 page_path、language、cta_location 及核心落地页的 landing_slug 分组。测试用隔离的模拟标签，排除调试流量。不同平台的计数不可直接拼接成用户转化率。运营明细只保留在私有报表。

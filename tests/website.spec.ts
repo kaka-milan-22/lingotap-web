@@ -128,7 +128,7 @@ test("WCAG automated checks in both themes", async ({ page }) => {
 });
 
 test("localized desktop navigation at breakpoints", async ({ page }) => {
-  for (const lang of ["en", "fr", "it", "es", "zh-cn", "zh-tw", "ko", "ja"]) {
+  for (const lang of ["en", "fr", "it", "es", "zh-cn", "th", "ko", "ja"]) {
     await page.goto(lang === "en" ? "/" : "/" + lang + "/");
     for (const width of [980, 1024, 1120, 3840]) {
       await page.setViewportSize({ width, height: 900 });
