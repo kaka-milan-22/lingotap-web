@@ -1,7 +1,12 @@
 // Editorial dates for non-article routes; update when their visible content changes.
 import { readFileSync } from "node:fs";
 export const dates = {
-  home: "2026-12-12",
+  home: "2026-12-16",
+  "learn-english": "2026-12-16",
+  "ai-translator": "2026-12-16",
+  "translate-selected-text": "2026-12-16",
+  "vocabulary-builder": "2026-12-16",
+  "byok-translator": "2026-12-16",
   contact: "2026-12-12",
   privacy: "2026-12-12",
   changelog: "2026-12-13",

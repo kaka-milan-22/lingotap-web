@@ -45,9 +45,21 @@ export const contentDate = "2026-12-12";
 export const guideHub = "guides/developer-english";
 export const isGuideArticle = (slug: string) =>
   slug.startsWith("guides/") && slug !== guideHub;
+export const landingSlugs = [
+  "learn-english",
+  "ai-translator",
+  "translate-selected-text",
+  "vocabulary-builder",
+  "byok-translator",
+] as const;
+export type LandingSlug = (typeof landingSlugs)[number];
+export const isLanding = (slug: string): slug is LandingSlug =>
+  landingSlugs.some((s) => s === slug);
 export const shareImage = (lang: Lang, slug: string) =>
-  isGuideArticle(slug)
-    ? "/media/guides/" + lang + "/" + slug.slice(7) + ".jpg"
-    : slug
-      ? "/media/pages/" + lang + "/" + slug.replaceAll("/", "-") + ".jpg"
-      : "/media/share-" + lang + ".png";
+  isLanding(slug)
+    ? "/media/share-" + lang + ".png"
+    : isGuideArticle(slug)
+      ? "/media/guides/" + lang + "/" + slug.slice(7) + ".jpg"
+      : slug
+        ? "/media/pages/" + lang + "/" + slug.replaceAll("/", "-") + ".jpg"
+        : "/media/share-" + lang + ".png";

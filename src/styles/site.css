@@ -1144,3 +1144,20 @@ main:has(.profile) > .crumbs {
 
 .brand-glyph { color: var(--brand-icon); }
 a:is(:hover, :focus-visible) > .brand-glyph { color: var(--primary); }
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin: 20px 0;
+}
+.topics a {
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--border-hover);
+}
+.topics a:hover {
+  text-decoration-color: currentColor;
+}

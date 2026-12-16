@@ -5,6 +5,8 @@ import { guideSlugs } from "../lib/providers";
 import Layout from "../components/Layout.astro";
 import CopyLink from "../components/CopyLink.astro";
 import DeveloperProfile from "../components/DeveloperProfile.astro";
+import Landing from "../components/Landing.astro";
+import { landingSlugs, isLanding, type LandingSlug } from "../lib/site";
 import Home from "../components/Home.astro";
 import DeveloperPath from "../components/DeveloperPath.astro";
 import Install from "../components/Install.astro";
@@ -27,7 +29,14 @@ export async function getStaticPaths() {
   const guides = await getCollection("guides");
   const routes: { lang: Lang; slug: string }[] = [];
   for (const lang of langs)
-    for (const slug of ["", "privacy", "changelog", "about", "contact"])
+    for (const slug of [
+      "",
+      ...landingSlugs,
+      "privacy",
+      "changelog",
+      "about",
+      "contact",
+    ])
       routes.push({ lang, slug });
 
   for (const lang of langs) routes.push({ lang, slug: "guides" });
@@ -178,11 +187,23 @@ const categoryNames = {
   translation: zh ? "语境翻译" : "Contextual translation",
   vocabulary: zh ? "生词积累" : "Vocabulary building",
 };
+const products: LandingSlug[] =
+  provider || configGuide
+    ? ["byok-translator", "translate-selected-text"]
+    : entry?.data.category === "vocabulary"
+      ? ["vocabulary-builder"]
+      : slug.includes("selected-text")
+        ? ["translate-selected-text"]
+        : entry?.data.category === "translation" || slug.includes("use-ai")
+          ? ["ai-translator"]
+          : ["learn-english"];
 const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
 ---
 
 {!slug ? (
   <Home lang={lang} />
+) : isLanding(slug) ? (
+  <Landing {lang} {slug} />
 ) : (
   <Layout
     {...{ lang, slug, description, alternates, crumbs, graph }}
@@ -378,6 +399,13 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
                   : "Try selecting and saving a word in the local demo"}
               </a>
             )}
+            <nav class="topics" aria-label={t.product}>
+              {products.map((key) => (
+                <a class="line" href={path(lang, key)}>
+                  {t.landings[key].heading}
+                </a>
+              ))}
+            </nav>
             <Install
               lang={lang}
               position="article_bottom"
@@ -505,10 +533,15 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
             ].map(({ version, date, notes }) => (
               <section>
                 <h2>v{version}</h2>
-                <p class="dateline"><time datetime={date}>{date}</time></p>
+                <p class="dateline">
+                  <time datetime={date}>{date}</time>
+                </p>
                 <p>{notes}</p>
                 <div class="sharing">
-                  <a rel="noopener noreferrer" href={repo + "/releases/tag/v" + version}>
+                  <a
+                    rel="noopener noreferrer"
+                    href={repo + "/releases/tag/v" + version}
+                  >
                     GitHub Release · v{version}
                   </a>
                 </div>

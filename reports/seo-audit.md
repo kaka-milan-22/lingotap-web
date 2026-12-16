@@ -3,17 +3,17 @@
 | Metric | Result |
 |---|---|
 | scope | local build |
-| checkedAt | 2026-12-12T06:39:26.402Z |
-| totalPages | 85 |
-| indexablePages | 84 |
-| pagesPerLanguage | {"en":27,"zh-TW":5,"zh-CN":27,"ko":5,"ja":5,"it":5,"fr":5,"es":5} |
-| guides | 40 |
+| checkedAt | 2026-12-16T03:04:41.853Z |
+| totalPages | 153 |
+| indexablePages | 152 |
+| pagesPerLanguage | {"en":34,"zh-TW":14,"zh-CN":34,"ko":14,"ja":14,"it":14,"fr":14,"es":14} |
+| guides | 62 |
 | maxClickDepth | 3 |
 | brokenLinks | 0 |
 | orphans | 0 |
 | duplicateMetadata | 0 |
 | structuredDataErrors | 0 |
-| warnings | 40 |
+| warnings | 62 |
 | errors | 0 |
 
 ## Errors
@@ -21,6 +21,12 @@
 None
 
 ## Warnings
+
+/zh-tw/guides/how-to-configure-ai-providers/ no confirmed author byline
+
+/zh-tw/guides/how-to-get-openai-api-key/ no confirmed author byline
+
+/zh-tw/guides/how-to-get-claude-api-key/ no confirmed author byline
 
 /zh-cn/guides/use-ai-to-learn-english/ no confirmed author byline
 
@@ -54,6 +60,10 @@ None
 
 /zh-cn/guides/how-to-use-lingotap/ no confirmed author byline
 
+/zh-cn/guides/how-to-get-openai-api-key/ no confirmed author byline
+
+/zh-cn/guides/how-to-get-claude-api-key/ no confirmed author byline
+
 /zh-cn/guides/how-to-configure-ai-providers/ no confirmed author byline
 
 /zh-cn/guides/english-vocabulary-for-devops-engineers/ no confirmed author byline
@@ -61,6 +71,24 @@ None
 /zh-cn/guides/english-for-remote-software-engineers/ no confirmed author byline
 
 /zh-cn/guides/build-an-english-vocabulary-list/ no confirmed author byline
+
+/ko/guides/how-to-get-openai-api-key/ no confirmed author byline
+
+/ko/guides/how-to-get-claude-api-key/ no confirmed author byline
+
+/ko/guides/how-to-configure-ai-providers/ no confirmed author byline
+
+/ja/guides/how-to-get-openai-api-key/ no confirmed author byline
+
+/ja/guides/how-to-get-claude-api-key/ no confirmed author byline
+
+/ja/guides/how-to-configure-ai-providers/ no confirmed author byline
+
+/it/guides/how-to-get-openai-api-key/ no confirmed author byline
+
+/it/guides/how-to-get-claude-api-key/ no confirmed author byline
+
+/it/guides/how-to-configure-ai-providers/ no confirmed author byline
 
 /guides/use-ai-to-learn-english/ no confirmed author byline
 
@@ -88,11 +116,15 @@ None
 
 /guides/learn-english-reading-technical-documentation/ no confirmed author byline
 
+/guides/learn-english-reading-github/ no confirmed author byline
+
 /guides/learn-english-phrasal-verbs-in-context/ no confirmed author byline
 
 /guides/how-to-use-lingotap/ no confirmed author byline
 
-/guides/learn-english-reading-github/ no confirmed author byline
+/guides/how-to-get-openai-api-key/ no confirmed author byline
+
+/guides/how-to-get-claude-api-key/ no confirmed author byline
 
 /guides/how-to-configure-ai-providers/ no confirmed author byline
 
@@ -101,3 +133,15 @@ None
 /guides/english-for-remote-software-engineers/ no confirmed author byline
 
 /guides/build-an-english-vocabulary-list/ no confirmed author byline
+
+/fr/guides/how-to-get-openai-api-key/ no confirmed author byline
+
+/fr/guides/how-to-get-claude-api-key/ no confirmed author byline
+
+/fr/guides/how-to-configure-ai-providers/ no confirmed author byline
+
+/es/guides/how-to-get-openai-api-key/ no confirmed author byline
+
+/es/guides/how-to-get-claude-api-key/ no confirmed author byline
+
+/es/guides/how-to-configure-ai-providers/ no confirmed author byline

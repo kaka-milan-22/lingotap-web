@@ -1,25 +1,28 @@
 {
   "environment": "local build",
-  "checkedAt": "2026-12-12T06:39:26.402Z",
-  "totalPages": 85,
-  "indexablePages": 84,
+  "checkedAt": "2026-12-16T03:04:41.853Z",
+  "totalPages": 153,
+  "indexablePages": 152,
   "pagesPerLanguage": {
-    "en": 27,
-    "zh-TW": 5,
-    "zh-CN": 27,
-    "ko": 5,
-    "ja": 5,
-    "it": 5,
-    "fr": 5,
-    "es": 5
+    "en": 34,
+    "zh-TW": 14,
+    "zh-CN": 34,
+    "ko": 14,
+    "ja": 14,
+    "it": 14,
+    "fr": 14,
+    "es": 14
   },
-  "totalGuides": 40,
+  "totalGuides": 62,
   "maximumClickDepth": 3,
   "brokenLinks": [],
   "orphanPages": [],
   "duplicateMetadata": [],
   "structuredDataErrors": [],
   "warnings": [
+    "/zh-tw/guides/how-to-configure-ai-providers/ no confirmed author byline",
+    "/zh-tw/guides/how-to-get-openai-api-key/ no confirmed author byline",
+    "/zh-tw/guides/how-to-get-claude-api-key/ no confirmed author byline",
     "/zh-cn/guides/use-ai-to-learn-english/ no confirmed author byline",
     "/zh-cn/guides/translate-selected-text-in-chrome/ no confirmed author byline",
     "/zh-cn/guides/save-english-words-while-reading/ no confirmed author byline",
@@ -36,10 +39,21 @@
     "/zh-cn/guides/learn-english-reading-github/ no confirmed author byline",
     "/zh-cn/guides/learn-english-phrasal-verbs-in-context/ no confirmed author byline",
     "/zh-cn/guides/how-to-use-lingotap/ no confirmed author byline",
+    "/zh-cn/guides/how-to-get-openai-api-key/ no confirmed author byline",
+    "/zh-cn/guides/how-to-get-claude-api-key/ no confirmed author byline",
     "/zh-cn/guides/how-to-configure-ai-providers/ no confirmed author byline",
     "/zh-cn/guides/english-vocabulary-for-devops-engineers/ no confirmed author byline",
     "/zh-cn/guides/english-for-remote-software-engineers/ no confirmed author byline",
     "/zh-cn/guides/build-an-english-vocabulary-list/ no confirmed author byline",
+    "/ko/guides/how-to-get-openai-api-key/ no confirmed author byline",
+    "/ko/guides/how-to-get-claude-api-key/ no confirmed author byline",
+    "/ko/guides/how-to-configure-ai-providers/ no confirmed author byline",
+    "/ja/guides/how-to-get-openai-api-key/ no confirmed author byline",
+    "/ja/guides/how-to-get-claude-api-key/ no confirmed author byline",
+    "/ja/guides/how-to-configure-ai-providers/ no confirmed author byline",
+    "/it/guides/how-to-get-openai-api-key/ no confirmed author byline",
+    "/it/guides/how-to-get-claude-api-key/ no confirmed author byline",
+    "/it/guides/how-to-configure-ai-providers/ no confirmed author byline",
     "/guides/use-ai-to-learn-english/ no confirmed author byline",
     "/guides/translate-selected-text-in-chrome/ no confirmed author byline",
     "/guides/save-english-words-while-reading/ no confirmed author byline",
@@ -53,20 +67,28 @@
     "/guides/learn-english-vocabulary-in-context/ no confirmed author byline",
     "/guides/learn-english-reading-wikipedia/ no confirmed author byline",
     "/guides/learn-english-reading-technical-documentation/ no confirmed author byline",
+    "/guides/learn-english-reading-github/ no confirmed author byline",
     "/guides/learn-english-phrasal-verbs-in-context/ no confirmed author byline",
     "/guides/how-to-use-lingotap/ no confirmed author byline",
-    "/guides/learn-english-reading-github/ no confirmed author byline",
+    "/guides/how-to-get-openai-api-key/ no confirmed author byline",
+    "/guides/how-to-get-claude-api-key/ no confirmed author byline",
     "/guides/how-to-configure-ai-providers/ no confirmed author byline",
     "/guides/english-vocabulary-for-devops-engineers/ no confirmed author byline",
     "/guides/english-for-remote-software-engineers/ no confirmed author byline",
-    "/guides/build-an-english-vocabulary-list/ no confirmed author byline"
+    "/guides/build-an-english-vocabulary-list/ no confirmed author byline",
+    "/fr/guides/how-to-get-openai-api-key/ no confirmed author byline",
+    "/fr/guides/how-to-get-claude-api-key/ no confirmed author byline",
+    "/fr/guides/how-to-configure-ai-providers/ no confirmed author byline",
+    "/es/guides/how-to-get-openai-api-key/ no confirmed author byline",
+    "/es/guides/how-to-get-claude-api-key/ no confirmed author byline",
+    "/es/guides/how-to-configure-ai-providers/ no confirmed author byline"
   ],
   "errors": [],
   "externalChecks": [
     {
-      "url": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg",
+      "url": "https://github.com/kaka-milan-22/LingoTap",
       "status": 200,
-      "final": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg"
+      "final": "https://github.com/kaka-milan-22/LingoTap"
     },
     {
       "url": "https://github.com/kaka-milan-22/LingoTap/issues",
@@ -74,19 +96,9 @@
       "final": "https://github.com/kaka-milan-22/LingoTap/issues"
     },
     {
-      "url": "https://github.com/kaka-milan-22/LingoTap",
-      "status": 200,
-      "final": "https://github.com/kaka-milan-22/LingoTap"
-    },
-    {
       "url": "https://x.com/kakadevops",
       "status": 200,
       "final": "https://x.com/kakadevops"
-    },
-    {
-      "url": "https://tools.kakacn.com/",
-      "status": 200,
-      "final": "https://tools.kakacn.com/"
     },
     {
       "url": "https://github.com/kaka-milan-22",
@@ -94,9 +106,14 @@
       "final": "https://github.com/kaka-milan-22"
     },
     {
-      "url": "https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.7",
+      "url": "https://chromewebstore.google.com/detail/lingotap/cfdncgeodbegdpcedkcgnofdkpnkmjdg",
       "status": 200,
-      "final": "https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.7"
+      "final": "https://chromewebstore.google.com/detail/lingotap-%E2%80%93-ai-translator/cfdncgeodbegdpcedkcgnofdkpnkmjdg"
+    },
+    {
+      "url": "https://tools.kakacn.com/",
+      "status": 200,
+      "final": "https://tools.kakacn.com/"
     },
     {
       "url": "https://github.com/kaka-milan-22/LingoTap/blob/code/PRIVACY.md",
@@ -104,9 +121,64 @@
       "final": "https://github.com/kaka-milan-22/LingoTap/blob/code/PRIVACY.md"
     },
     {
-      "url": "https://github.com/kaka-milan-22/LingoTap/blob/code/CHANGELOG.md",
+      "url": "https://platform.openai.com/api-keys",
       "status": 200,
-      "final": "https://github.com/kaka-milan-22/LingoTap/blob/code/CHANGELOG.md"
+      "final": "https://platform.openai.com/api-keys"
+    },
+    {
+      "url": "https://platform.openai.com/",
+      "status": 200,
+      "final": "https://platform.openai.com/"
+    },
+    {
+      "url": "https://platform.openai.com/settings/organization/billing/overview",
+      "status": 200,
+      "final": "https://platform.openai.com/settings/organization/billing/overview"
+    },
+    {
+      "url": "https://x.com/intent/post",
+      "status": 200,
+      "final": "https://x.com/i/jf/onboarding/web?redirect_after_login=%2Fintent%2Fpost&mode=login"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "status": 200,
+      "final": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "url": "https://platform.claude.com/keys/api-keys",
+      "status": 200,
+      "final": "https://platform.claude.com/keys/api-keys"
+    },
+    {
+      "url": "https://platform.openai.com/usage",
+      "status": 200,
+      "final": "https://platform.openai.com/usage"
+    },
+    {
+      "url": "https://platform.claude.com/",
+      "status": 200,
+      "final": "https://platform.claude.com/"
+    },
+    {
+      "url": "https://platform.claude.com/settings/billing",
+      "status": 200,
+      "final": "https://platform.claude.com/spending/billing"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/get-api-key",
+      "status": 200,
+      "final": "https://platform.claude.com/docs/en/get-api-key"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.8",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.8"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans",
+      "status": 200,
+      "final": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
     },
     {
       "url": "https://github.com/kaka-milan-22/LingoTap/issues/new?title=Feature+request",
@@ -114,14 +186,24 @@
       "final": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fkaka-milan-22%2FLingoTap%2Fissues%2Fnew%3Ftitle%3DFeature%2Brequest"
     },
     {
+      "url": "https://claude.com/pricing",
+      "status": 200,
+      "final": "https://claude.com/pricing"
+    },
+    {
+      "url": "https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.7",
+      "status": 200,
+      "final": "https://github.com/kaka-milan-22/LingoTap/releases/tag/v1.0.7"
+    },
+    {
       "url": "https://github.com/kaka-milan-22/AnB",
       "status": 200,
       "final": "https://github.com/kaka-milan-22/AnB"
     },
     {
-      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "url": "https://github.com/kaka-milan-22/LingoTap/blob/code/CHANGELOG.md",
       "status": 200,
-      "final": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+      "final": "https://github.com/kaka-milan-22/LingoTap/blob/code/CHANGELOG.md"
     },
     {
       "url": "https://github.com/kaka-milan-22/repoaudit",
@@ -134,14 +216,19 @@
       "final": "https://github.com/kaka-milan-22/kops"
     },
     {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "status": 200,
+      "final": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    },
+    {
       "url": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section",
       "status": 200,
       "final": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Lead_section"
     },
     {
-      "url": "https://dictionary.cambridge.org/dictionary/english/put-off",
+      "url": "https://tools.kakacn.com/yaml-to-json-converter",
       "status": 200,
-      "final": "https://dictionary.cambridge.org/dictionary/english/put-off"
+      "final": "https://tools.kakacn.com/yaml-to-json-converter"
     },
     {
       "url": "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project",
@@ -154,14 +241,19 @@
       "final": "https://www.rfc-editor.org/rfc/rfc8174.html"
     },
     {
+      "url": "https://tools.kakacn.com/json-diff",
+      "status": 200,
+      "final": "https://tools.kakacn.com/json-diff"
+    },
+    {
+      "url": "https://dictionary.cambridge.org/dictionary/english/put-off",
+      "status": 200,
+      "final": "https://dictionary.cambridge.org/dictionary/english/put-off"
+    },
+    {
       "url": "https://sre.google/sre-book/postmortem-culture/",
       "status": 200,
       "final": "https://sre.google/sre-book/postmortem-culture/"
-    },
-    {
-      "url": "https://x.com/intent/post",
-      "status": 200,
-      "final": "https://x.com/i/jf/onboarding/web?redirect_after_login=%2Fintent%2Fpost&mode=login"
     }
   ],
   "redirectChecks": [],
@@ -169,16 +261,32 @@
     {
       "path": "/",
       "lang": "en",
-      "title": "LingoTap – Learn English While Browsing | Chrome Extension",
-      "h1": "Learn Englishas you browse.",
+      "title": "LingoTap | AI Translation & Language Learning for Chrome",
+      "h1": "Translate with AI. Learn English as you read.",
       "status": 200,
       "type": "WebPage"
     },
     {
       "path": "/zh-tw/",
       "lang": "zh-TW",
-      "title": "LingoTap｜讀英文網頁的 Chrome 翻譯擴充功能",
-      "h1": "閱讀網頁，自然學英文。",
+      "title": "LingoTap｜Chrome AI 翻譯與英語學習擴充功能",
+      "h1": "用 AI 翻譯文句， 邊上網邊學英文。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/vocabulary-builder/",
+      "lang": "zh-TW",
+      "title": "用 Chrome 單字本累積英文詞彙 | LingoTap",
+      "h1": "用 Chrome 單字本累積英文詞彙",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/translate-selected-text/",
+      "lang": "zh-TW",
+      "title": "在 Chrome 翻譯選取的文字 | LingoTap",
+      "h1": "在 Chrome 翻譯選取的文字",
       "status": 200,
       "type": "WebPage"
     },
@@ -189,6 +297,46 @@
       "h1": "隱私與透明度",
       "status": 200,
       "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/learn-english/",
+      "lang": "zh-TW",
+      "title": "邊瀏覽網頁邊學英文 | LingoTap",
+      "h1": "邊瀏覽網頁邊學英文",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/guides/",
+      "lang": "zh-TW",
+      "title": "開始設定 AI 服務 | LingoTap",
+      "h1": "學習指南",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/zh-tw/guides/how-to-configure-ai-providers/",
+      "lang": "zh-TW",
+      "title": "設定翻譯與朗讀服務 | LingoTap",
+      "h1": "設定翻譯與朗讀服務",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-tw/guides/how-to-get-openai-api-key/",
+      "lang": "zh-TW",
+      "title": "如何申請 OpenAI API 金鑰並在 LingoTap 中使用 | LingoTap",
+      "h1": "如何申請 OpenAI API 金鑰並在 LingoTap 中使用",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-tw/guides/how-to-get-claude-api-key/",
+      "lang": "zh-TW",
+      "title": "如何申請 Claude API 金鑰並在 LingoTap 中使用 | LingoTap",
+      "h1": "如何申請 Claude API 金鑰並在 LingoTap 中使用",
+      "status": 200,
+      "type": "Article"
     },
     {
       "path": "/zh-tw/contact/",
@@ -207,6 +355,22 @@
       "type": "WebPage"
     },
     {
+      "path": "/zh-tw/byok-translator/",
+      "lang": "zh-TW",
+      "title": "自備 API 金鑰的 Chrome 翻譯工具（BYOK） | LingoTap",
+      "h1": "自備 API 金鑰的 Chrome 翻譯工具（BYOK）",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-tw/ai-translator/",
+      "lang": "zh-TW",
+      "title": "Chrome AI 語境翻譯 | LingoTap",
+      "h1": "Chrome AI 語境翻譯",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
       "path": "/zh-tw/about/",
       "lang": "zh-TW",
       "title": "關於 Kaka | LingoTap",
@@ -217,8 +381,40 @@
     {
       "path": "/zh-cn/",
       "lang": "zh-CN",
-      "title": "LingoTap - Chrome 划词翻译与英语学习插件",
-      "h1": "阅读网页，自然学英语。",
+      "title": "LingoTap｜Chrome AI 划词翻译与英语学习扩展",
+      "h1": "用 AI 划词翻译， 边读网页边学英语。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/vocabulary-builder/",
+      "lang": "zh-CN",
+      "title": "用 Chrome 生词本积累英语词汇 | LingoTap",
+      "h1": "用 Chrome 生词本积累英语词汇",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/translate-selected-text/",
+      "lang": "zh-CN",
+      "title": "在 Chrome 中划词翻译 | LingoTap",
+      "h1": "在 Chrome 中划词翻译",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/privacy/",
+      "lang": "zh-CN",
+      "title": "隐私与透明度 | LingoTap",
+      "h1": "隐私与透明度",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/learn-english/",
+      "lang": "zh-CN",
+      "title": "边浏览网页边学英语 | LingoTap",
+      "h1": "边浏览网页边学英语",
       "status": 200,
       "type": "WebPage"
     },
@@ -229,14 +425,6 @@
       "h1": "英语学习指南",
       "status": 200,
       "type": "CollectionPage"
-    },
-    {
-      "path": "/zh-cn/privacy/",
-      "lang": "zh-CN",
-      "title": "隐私与透明度 | LingoTap",
-      "h1": "隐私与透明度",
-      "status": 200,
-      "type": "WebPage"
     },
     {
       "path": "/zh-cn/guides/use-ai-to-learn-english/",
@@ -367,6 +555,22 @@
       "type": "Article"
     },
     {
+      "path": "/zh-cn/guides/how-to-get-openai-api-key/",
+      "lang": "zh-CN",
+      "title": "如何申请 OpenAI API Key 并在 LingoTap 中使用 | LingoTap",
+      "h1": "如何申请 OpenAI API Key 并在 LingoTap 中使用",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/zh-cn/guides/how-to-get-claude-api-key/",
+      "lang": "zh-CN",
+      "title": "如何申请 Claude API Key 并在 LingoTap 中使用 | LingoTap",
+      "h1": "如何申请 Claude API Key 并在 LingoTap 中使用",
+      "status": 200,
+      "type": "Article"
+    },
+    {
       "path": "/zh-cn/guides/how-to-configure-ai-providers/",
       "lang": "zh-CN",
       "title": "在 LingoTap 配置 OpenAI、Claude 或本地模型 | LingoTap",
@@ -423,10 +627,42 @@
       "type": "WebPage"
     },
     {
+      "path": "/zh-cn/byok-translator/",
+      "lang": "zh-CN",
+      "title": "自带 API Key 的 Chrome 翻译扩展（BYOK） | LingoTap",
+      "h1": "自带 API Key 的 Chrome 翻译扩展（BYOK）",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/zh-cn/ai-translator/",
+      "lang": "zh-CN",
+      "title": "Chrome AI 语境翻译 | LingoTap",
+      "h1": "Chrome AI 语境翻译",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
       "path": "/zh-cn/about/",
       "lang": "zh-CN",
       "title": "关于 Kaka | LingoTap",
       "h1": "你好，我是 Kaka。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/vocabulary-builder/",
+      "lang": "en",
+      "title": "English vocabulary builder for Chrome | LingoTap",
+      "h1": "English vocabulary builder for Chrome",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/translate-selected-text/",
+      "lang": "en",
+      "title": "Translate selected text in Chrome | LingoTap",
+      "h1": "Translate selected text in Chrome",
       "status": 200,
       "type": "WebPage"
     },
@@ -439,10 +675,34 @@
       "type": "WebPage"
     },
     {
+      "path": "/learn-english/",
+      "lang": "en",
+      "title": "Learn English while browsing | LingoTap",
+      "h1": "Learn English while browsing",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
       "path": "/ko/",
       "lang": "ko",
-      "title": "LingoTap | 영어 웹페이지를 읽으며 배우는 Chrome 확장 프로그램",
-      "h1": "웹을 읽으며영어를 배워요.",
+      "title": "LingoTap | AI 번역과 영어 학습을 위한 Chrome 확장 프로그램",
+      "h1": "AI로 번역하고 웹에서 영어를 배워요.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ko/vocabulary-builder/",
+      "lang": "ko",
+      "title": "Chrome에서 만드는 영어 단어장 | LingoTap",
+      "h1": "Chrome에서 만드는 영어 단어장",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ko/translate-selected-text/",
+      "lang": "ko",
+      "title": "Chrome에서 선택한 텍스트 번역하기 | LingoTap",
+      "h1": "Chrome에서 선택한 텍스트 번역하기",
       "status": 200,
       "type": "WebPage"
     },
@@ -453,6 +713,46 @@
       "h1": "개인정보 처리",
       "status": 200,
       "type": "WebPage"
+    },
+    {
+      "path": "/ko/learn-english/",
+      "lang": "ko",
+      "title": "웹 서핑을 하며 영어 공부하기 | LingoTap",
+      "h1": "웹 서핑을 하며 영어 공부하기",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ko/guides/",
+      "lang": "ko",
+      "title": "번역에 사용할 AI 서비스 설정 | LingoTap",
+      "h1": "가이드",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/ko/guides/how-to-get-openai-api-key/",
+      "lang": "ko",
+      "title": "OpenAI API 키를 발급받아 LingoTap에서 사용하는 방법 | LingoTap",
+      "h1": "OpenAI API 키를 발급받아 LingoTap에서 사용하는 방법",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/ko/guides/how-to-get-claude-api-key/",
+      "lang": "ko",
+      "title": "Claude API 키를 발급받아 LingoTap에서 사용하는 방법 | LingoTap",
+      "h1": "Claude API 키를 발급받아 LingoTap에서 사용하는 방법",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/ko/guides/how-to-configure-ai-providers/",
+      "lang": "ko",
+      "title": "번역 및 음성 서비스 설정하기 | LingoTap",
+      "h1": "번역 및 음성 서비스 설정하기",
+      "status": 200,
+      "type": "Article"
     },
     {
       "path": "/ko/contact/",
@@ -471,6 +771,22 @@
       "type": "WebPage"
     },
     {
+      "path": "/ko/byok-translator/",
+      "lang": "ko",
+      "title": "내 API 키로 쓰는 Chrome 번역기(BYOK) | LingoTap",
+      "h1": "내 API 키로 쓰는 Chrome 번역기(BYOK)",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ko/ai-translator/",
+      "lang": "ko",
+      "title": "문맥을 읽는 Chrome AI 번역기 | LingoTap",
+      "h1": "문맥을 읽는 Chrome AI 번역기",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
       "path": "/ko/about/",
       "lang": "ko",
       "title": "Kaka 소개 | LingoTap",
@@ -481,8 +797,24 @@
     {
       "path": "/ja/",
       "lang": "ja",
-      "title": "LingoTap｜英文サイトで学ぶ Chrome 翻訳拡張機能",
-      "h1": "ウェブを読みながら英語を学ぼう。",
+      "title": "LingoTap｜AI 翻訳で英語を学べる Chrome 拡張機能",
+      "h1": "AI で翻訳しながら ウェブで英語を学ぼう。",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ja/vocabulary-builder/",
+      "lang": "ja",
+      "title": "Chrome で作る英単語帳 | LingoTap",
+      "h1": "Chrome で作る英単語帳",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ja/translate-selected-text/",
+      "lang": "ja",
+      "title": "Chrome で選択したテキストを翻訳 | LingoTap",
+      "h1": "Chrome で選択したテキストを翻訳",
       "status": 200,
       "type": "WebPage"
     },
@@ -493,6 +825,46 @@
       "h1": "プライバシー",
       "status": 200,
       "type": "WebPage"
+    },
+    {
+      "path": "/ja/learn-english/",
+      "lang": "ja",
+      "title": "ウェブを読みながら英語を学ぶ | LingoTap",
+      "h1": "ウェブを読みながら英語を学ぶ",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ja/guides/",
+      "lang": "ja",
+      "title": "翻訳に使う AI サービスを設定する | LingoTap",
+      "h1": "ガイド",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/ja/guides/how-to-get-openai-api-key/",
+      "lang": "ja",
+      "title": "OpenAI の API キーを取得して LingoTap で使う方法 | LingoTap",
+      "h1": "OpenAI の API キーを取得して LingoTap で使う方法",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/ja/guides/how-to-get-claude-api-key/",
+      "lang": "ja",
+      "title": "Claude の API キーを取得して LingoTap で使う方法 | LingoTap",
+      "h1": "Claude の API キーを取得して LingoTap で使う方法",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/ja/guides/how-to-configure-ai-providers/",
+      "lang": "ja",
+      "title": "翻訳と読み上げのプロバイダーを設定する | LingoTap",
+      "h1": "翻訳と読み上げのプロバイダーを設定する",
+      "status": 200,
+      "type": "Article"
     },
     {
       "path": "/ja/contact/",
@@ -511,6 +883,22 @@
       "type": "WebPage"
     },
     {
+      "path": "/ja/byok-translator/",
+      "lang": "ja",
+      "title": "自分の API キーで使う Chrome 翻訳（BYOK） | LingoTap",
+      "h1": "自分の API キーで使う Chrome 翻訳（BYOK）",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ja/ai-translator/",
+      "lang": "ja",
+      "title": "Chrome で文脈を読み取る AI 翻訳 | LingoTap",
+      "h1": "Chrome で文脈を読み取る AI 翻訳",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
       "path": "/ja/about/",
       "lang": "ja",
       "title": "Kaka について | LingoTap",
@@ -521,8 +909,24 @@
     {
       "path": "/it/",
       "lang": "it",
-      "title": "LingoTap | Estensione Chrome per imparare l’inglese leggendo",
-      "h1": "Impara l’inglesementre navighi.",
+      "title": "LingoTap | Traduzione con IA e studio delle lingue su Chrome",
+      "h1": "Traduci con l’IA. Impara leggendo.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/vocabulary-builder/",
+      "lang": "it",
+      "title": "Crea il tuo vocabolario inglese in Chrome | LingoTap",
+      "h1": "Crea il tuo vocabolario inglese in Chrome",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/translate-selected-text/",
+      "lang": "it",
+      "title": "Traduci il testo selezionato in Chrome | LingoTap",
+      "h1": "Traduci il testo selezionato in Chrome",
       "status": 200,
       "type": "WebPage"
     },
@@ -533,6 +937,46 @@
       "h1": "Privacy e trasparenza",
       "status": 200,
       "type": "WebPage"
+    },
+    {
+      "path": "/it/learn-english/",
+      "lang": "it",
+      "title": "Impara l’inglese mentre navighi | LingoTap",
+      "h1": "Impara l’inglese mentre navighi",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/guides/",
+      "lang": "it",
+      "title": "Configura il tuo servizio di IA | LingoTap",
+      "h1": "Guide",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/it/guides/how-to-get-openai-api-key/",
+      "lang": "it",
+      "title": "Come ottenere una chiave API OpenAI e usarla in LingoTap | LingoTap",
+      "h1": "Come ottenere una chiave API OpenAI e usarla in LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/it/guides/how-to-get-claude-api-key/",
+      "lang": "it",
+      "title": "Come ottenere una chiave API Claude e usarla in LingoTap | LingoTap",
+      "h1": "Come ottenere una chiave API Claude e usarla in LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/it/guides/how-to-configure-ai-providers/",
+      "lang": "it",
+      "title": "Come configurare la traduzione e la lettura ad alta voce | LingoTap",
+      "h1": "Come configurare la traduzione e la lettura ad alta voce",
+      "status": 200,
+      "type": "Article"
     },
     {
       "path": "/it/contact/",
@@ -547,6 +991,22 @@
       "lang": "it",
       "title": "Novità | LingoTap",
       "h1": "Novità",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/byok-translator/",
+      "lang": "it",
+      "title": "Traduttore Chrome con la tua chiave API (BYOK) | LingoTap",
+      "h1": "Traduttore Chrome con la tua chiave API (BYOK)",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/it/ai-translator/",
+      "lang": "it",
+      "title": "Traduttore IA per Chrome | LingoTap",
+      "h1": "Traduttore IA per Chrome",
       "status": 200,
       "type": "WebPage"
     },
@@ -671,6 +1131,14 @@
       "type": "Article"
     },
     {
+      "path": "/guides/learn-english-reading-github/",
+      "lang": "en",
+      "title": "Learn English from GitHub projects by following one change | LingoTap",
+      "h1": "Learn English from GitHub projects by following one change",
+      "status": 200,
+      "type": "Article"
+    },
+    {
       "path": "/guides/learn-english-phrasal-verbs-in-context/",
       "lang": "en",
       "title": "Learn phrasal verbs by testing the particle and object | LingoTap",
@@ -687,10 +1155,18 @@
       "type": "Article"
     },
     {
-      "path": "/guides/learn-english-reading-github/",
+      "path": "/guides/how-to-get-openai-api-key/",
       "lang": "en",
-      "title": "Learn English from GitHub projects by following one change | LingoTap",
-      "h1": "Learn English from GitHub projects by following one change",
+      "title": "How to Get an OpenAI API Key and Use It in LingoTap | LingoTap",
+      "h1": "How to Get an OpenAI API Key and Use It in LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/guides/how-to-get-claude-api-key/",
+      "lang": "en",
+      "title": "How to Get a Claude API Key and Use It in LingoTap | LingoTap",
+      "h1": "How to Get a Claude API Key and Use It in LingoTap",
       "status": 200,
       "type": "Article"
     },
@@ -737,8 +1213,24 @@
     {
       "path": "/fr/",
       "lang": "fr",
-      "title": "LingoTap | Apprendre l’anglais en lisant sur Chrome",
-      "h1": "Apprenez l’anglaisau fil du Web.",
+      "title": "LingoTap | Traduction IA et apprentissage des langues sur Chrome",
+      "h1": "Traduisez avec l’IA. Apprenez en lisant.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/fr/vocabulary-builder/",
+      "lang": "fr",
+      "title": "Créer un carnet de vocabulaire anglais dans Chrome | LingoTap",
+      "h1": "Créer un carnet de vocabulaire anglais dans Chrome",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/fr/translate-selected-text/",
+      "lang": "fr",
+      "title": "Traduire le texte sélectionné dans Chrome | LingoTap",
+      "h1": "Traduire le texte sélectionné dans Chrome",
       "status": 200,
       "type": "WebPage"
     },
@@ -749,6 +1241,46 @@
       "h1": "Confidentialité",
       "status": 200,
       "type": "WebPage"
+    },
+    {
+      "path": "/fr/learn-english/",
+      "lang": "fr",
+      "title": "Apprendre l’anglais en naviguant sur le Web | LingoTap",
+      "h1": "Apprendre l’anglais en naviguant sur le Web",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/fr/guides/",
+      "lang": "fr",
+      "title": "Configurer votre fournisseur d’IA | LingoTap",
+      "h1": "Guides",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/fr/guides/how-to-get-openai-api-key/",
+      "lang": "fr",
+      "title": "Comment obtenir une clé API OpenAI et l’utiliser dans LingoTap | LingoTap",
+      "h1": "Comment obtenir une clé API OpenAI et l’utiliser dans LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/fr/guides/how-to-get-claude-api-key/",
+      "lang": "fr",
+      "title": "Comment obtenir une clé API Claude et l’utiliser dans LingoTap | LingoTap",
+      "h1": "Comment obtenir une clé API Claude et l’utiliser dans LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/fr/guides/how-to-configure-ai-providers/",
+      "lang": "fr",
+      "title": "Configurer la traduction et la lecture à voix haute | LingoTap",
+      "h1": "Configurer la traduction et la lecture à voix haute",
+      "status": 200,
+      "type": "Article"
     },
     {
       "path": "/fr/contact/",
@@ -767,6 +1299,22 @@
       "type": "WebPage"
     },
     {
+      "path": "/fr/byok-translator/",
+      "lang": "fr",
+      "title": "Traducteur Chrome avec votre propre clé API (BYOK) | LingoTap",
+      "h1": "Traducteur Chrome avec votre propre clé API (BYOK)",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/fr/ai-translator/",
+      "lang": "fr",
+      "title": "Traducteur IA pour Chrome | LingoTap",
+      "h1": "Traducteur IA pour Chrome",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
       "path": "/fr/about/",
       "lang": "fr",
       "title": "À propos de Kaka | LingoTap",
@@ -777,8 +1325,24 @@
     {
       "path": "/es/",
       "lang": "es",
-      "title": "LingoTap | Extensión de Chrome para aprender inglés leyendo",
-      "h1": "Aprende inglésmientras navegas.",
+      "title": "LingoTap | Traducción con IA y aprendizaje de idiomas en Chrome",
+      "h1": "Traduce con IA. Aprende inglés al leer.",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/vocabulary-builder/",
+      "lang": "es",
+      "title": "Crea tu vocabulario de inglés en Chrome | LingoTap",
+      "h1": "Crea tu vocabulario de inglés en Chrome",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/translate-selected-text/",
+      "lang": "es",
+      "title": "Traduce texto seleccionado en Chrome | LingoTap",
+      "h1": "Traduce texto seleccionado en Chrome",
       "status": 200,
       "type": "WebPage"
     },
@@ -789,6 +1353,46 @@
       "h1": "Privacidad y transparencia",
       "status": 200,
       "type": "WebPage"
+    },
+    {
+      "path": "/es/learn-english/",
+      "lang": "es",
+      "title": "Aprende inglés mientras navegas | LingoTap",
+      "h1": "Aprende inglés mientras navegas",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/guides/",
+      "lang": "es",
+      "title": "Configura tu proveedor de IA | LingoTap",
+      "h1": "Guías",
+      "status": 200,
+      "type": "CollectionPage"
+    },
+    {
+      "path": "/es/guides/how-to-get-openai-api-key/",
+      "lang": "es",
+      "title": "Cómo obtener una clave API de OpenAI y usarla en LingoTap | LingoTap",
+      "h1": "Cómo obtener una clave API de OpenAI y usarla en LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/es/guides/how-to-get-claude-api-key/",
+      "lang": "es",
+      "title": "Cómo obtener una clave API de Claude y usarla en LingoTap | LingoTap",
+      "h1": "Cómo obtener una clave API de Claude y usarla en LingoTap",
+      "status": 200,
+      "type": "Article"
+    },
+    {
+      "path": "/es/guides/how-to-configure-ai-providers/",
+      "lang": "es",
+      "title": "Cómo configurar la traducción y la lectura en voz alta | LingoTap",
+      "h1": "Cómo configurar la traducción y la lectura en voz alta",
+      "status": 200,
+      "type": "Article"
     },
     {
       "path": "/es/contact/",
@@ -803,6 +1407,22 @@
       "lang": "es",
       "title": "Novedades | LingoTap",
       "h1": "Novedades",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/byok-translator/",
+      "lang": "es",
+      "title": "Traductor para Chrome con tu propia clave (BYOK) | LingoTap",
+      "h1": "Traductor para Chrome con tu propia clave (BYOK)",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/es/ai-translator/",
+      "lang": "es",
+      "title": "Traductor con IA para Chrome | LingoTap",
+      "h1": "Traductor con IA para Chrome",
       "status": 200,
       "type": "WebPage"
     },
@@ -827,6 +1447,22 @@
       "lang": "en",
       "title": "Changelog | LingoTap",
       "h1": "Changelog",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/byok-translator/",
+      "lang": "en",
+      "title": "BYOK translator for Chrome | LingoTap",
+      "h1": "BYOK translator for Chrome",
+      "status": 200,
+      "type": "WebPage"
+    },
+    {
+      "path": "/ai-translator/",
+      "lang": "en",
+      "title": "AI translator for Chrome | LingoTap",
+      "h1": "AI translator for Chrome",
       "status": 200,
       "type": "WebPage"
     },

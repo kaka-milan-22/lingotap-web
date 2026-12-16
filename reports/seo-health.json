@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T06:53:46.878Z",
+  "checkedAt": "2026-12-16T03:05:51.969Z",
   "baseUrl": "https://lingotap.kakacn.com",
   "status": "healthy",
   "sitemaps": [
@@ -11,11 +11,11 @@
     {
       "path": "/sitemap-0.xml",
       "kind": "urlset",
-      "entries": 84
+      "entries": 152
     }
   ],
-  "pages": 84,
-  "images": 84,
+  "pages": 152,
+  "images": 112,
   "verification": true,
   "gaConfigured": true,
   "errors": [],

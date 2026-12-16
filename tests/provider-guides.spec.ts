@@ -24,7 +24,9 @@ for (const lang of langs) {
       external.push(route.request().url());
       return route.abort();
     });
-    expect((await page.goto(path(lang)))?.status()).toBe(200);
+    expect((await page.goto(path(lang, "byok-translator")))?.status()).toBe(
+      200,
+    );
     if (await page.locator("#decline").isVisible())
       await page.locator("#decline").click();
     const faq = page.locator("[data-api-faq]");

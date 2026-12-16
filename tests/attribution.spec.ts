@@ -145,7 +145,7 @@ test("provider analytics sends fixed fields once per interaction", async ({
 }) => {
   await installMockTag(
     page,
-    /http:\/\/127\.0\.0\.1:4389\/(?:guides\/how-to-get-.*|$)/,
+    /http:\/\/127\.0\.0\.1:4389\/(?:guides\/how-to-get-.*|byok-translator\/|$)/,
   );
   await page.route("https://www.googletagmanager.com/**", (route) =>
     route.fulfill({ contentType: "text/javascript", body: "" }),
@@ -181,7 +181,7 @@ test("provider analytics sends fixed fields once per interaction", async ({
       });
     }
   }
-  await page.goto("/");
+  await page.goto("/byok-translator/");
   const item = page.locator('details[data-provider="openai"]');
   await item.locator("summary").click();
   await item.locator("summary").click();
@@ -193,3 +193,58 @@ test("provider analytics sends fixed fields once per interaction", async ({
   for (const name of ["provider_setup_click", "api_faq_expand"])
     expect(list.filter((e) => e[1] === name)).toHaveLength(1);
 });
+
+import { landingSlugs, langs, path } from "../src/lib/site";
+for (const lang of langs) {
+  test(
+    lang + " landing pages link to the store and attribute each click once",
+    async ({ page }) => {
+      await installMockTag(page, /127\.0\.0\.1:4389\/.*\/$/);
+      for (const slug of landingSlugs) {
+        await page.goto(path(lang, slug));
+        if (await page.locator("#allow").isVisible())
+          await page.locator("#allow").click();
+        await expect(page.locator(".lead img")).toHaveJSProperty(
+          "complete",
+          true,
+        );
+        expect(
+          await page
+            .locator(".lead img")
+            .evaluate((el) => (el as HTMLImageElement).naturalWidth),
+        ).toBeGreaterThan(0);
+        await expect(page.locator(".practice li")).toHaveCount(3);
+        for (const width of [375, 1440]) {
+          await page.setViewportSize({ width, height: 850 });
+          const link = page.locator(
+            "main [data-event=chrome_store_click]:visible",
+          );
+          await expect(link).toHaveCount(1);
+          await expect(link).toHaveAttribute(
+            "href",
+            new RegExp("utm_content=" + slug + "$"),
+          );
+          await link.evaluate((el) =>
+            el.addEventListener("click", (e) => e.preventDefault(), {
+              once: true,
+            }),
+          );
+          await link.click();
+        }
+        const clicks = await page.evaluate(() =>
+          Reflect.get(window, "dataLayer")
+            .filter((e: string[]) => e[1] === "chrome_store_click")
+            .map((e: unknown[]) => e[2]),
+        );
+        expect(clicks).toEqual(
+          Array(2).fill({
+            page_path: path(lang, slug),
+            language: lang,
+            landing_slug: slug,
+            cta_location: slug,
+          }),
+        );
+      }
+    },
+  );
+}

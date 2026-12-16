@@ -26,7 +26,7 @@ test("read from a topic path, change language, follow an attributed CTA", async 
     /utm_campaign=guides&utm_content=read-kubernetes-documentation-in-english$/,
   );
   await page.locator(".theme").click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(cta).toBeHidden();
   await expect(page.locator(".guide-mobile a")).toBeVisible();

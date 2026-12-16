@@ -1,8 +1,7 @@
 ---
 import { CirclePlay, ArrowUpRight } from "@lucide/astro";
 import CopyLink from "./CopyLink.astro";
-import ProviderLink from "./ProviderLink.astro";
-import { providers, brands, guideSlugs } from "../lib/providers";
+import { landingSlugs } from "../lib/site";
 import Layout from "./Layout.astro";
 import Install from "./Install.astro";
 import Demo from "./Demo.astro";
@@ -13,7 +12,7 @@ interface Props {
 }
 const { lang } = Astro.props,
   t = copy(lang),
-  questions = [...faq(lang), ...t.apiGuides.faq],
+  questions = faq(lang),
   home = path(lang),
   media = lang.replace("-", "_");
 const title = t.homeTitle,
@@ -53,7 +52,7 @@ const graph = [
   {
     "@type": "SoftwareApplication",
     name: "LingoTap",
-    description: t.what,
+    description: t.homeDescription,
     url: origin + "/",
     image: origin + "/logo.png",
     applicationCategory: "EducationalApplication",
@@ -80,8 +79,7 @@ const graph = [
   <section class="hero">
     <div class="pitch">
       <h1>
-        {t.first}
-        <em>{t.second}</em>
+        {t.first} <em>{t.second}</em>
       </h1>
       <p>{t.intro}</p>
       <div class="ctas">
@@ -117,8 +115,19 @@ const graph = [
   </section>
   <section id="features" class="band editorial">
     <h2>{t.features}</h2>
+    <nav class="topics" aria-label={t.features}>
+      {landingSlugs.map((slug) => (
+        <a
+          class="line"
+          id={slug === "byok-translator" ? "providers" : undefined}
+          href={path(lang, slug)}
+        >
+          {t.landings[slug].heading}
+        </a>
+      ))}
+    </nav>
     {[
-      [t.f1, t.providers, t.languages, "02-context"],
+      [t.f1, t.languages, t.speech, "02-context"],
       [t.f2, t.local, t.backup, "04-vocabulary"],
     ].map(([h, a, b, file], i) => (
       <article class:list={["spread", { reverse: i === 1 }]}>
@@ -127,7 +136,7 @@ const graph = [
           <p>{i ? t.collect : t.context}</p>
           <p>{a}</p>
           <p>{b}</p>
-          {!i && <p>{t.speech}</p>}
+
           {i === 1 && (
             <>
               <Install lang={lang} position="features" />
@@ -168,63 +177,24 @@ const graph = [
       </a>
     </div>
   </section>
-  <section class="band provider-start" id="providers">
-    <h2>{t.apiGuides.gettingStarted}</h2>
-    <div class="provider-cards">
-      {providers.map((provider) => (
-        <ProviderLink {lang} {provider} placement="getting_started">
-          <strong>
-            {provider === "custom" ? t.apiGuides.custom : brands[provider]}
-          </strong>
-          <span>
-            {
-              t.apiGuides[
-                provider === "custom"
-                  ? "customCard"
-                  : provider === "openai"
-                    ? "openaiCard"
-                    : "claudeCard"
-              ]
-            }
-          </span>
-        </ProviderLink>
-      ))}
-    </div>
-  </section>
   <section class="band split" id="faq">
     <h2>{t.faq}</h2>
     <div class="faqs">
-      {questions.map((q) => {
-        const n = t.apiGuides.faq.indexOf(q);
-        const provider = n === 1 ? "openai" : n === 2 ? "claude" : undefined;
-        return (
-          <details data-api-faq={n >= 0 || undefined} data-provider={provider}>
-            <summary>
-              {q.question}
-              <span>+</span>
-            </summary>
-            <p>{q.answer}</p>
-            {provider && (
-              <div class="provider-actions">
-                <ProviderLink {lang} {provider} official placement="faq" />
-                <ProviderLink {lang} {provider} placement="faq" />
-              </div>
-            )}
-          </details>
-        );
-      })}
+      {questions.map((q) => (
+        <details>
+          <summary>
+            {q.question}
+            <span>+</span>
+          </summary>
+          <p>{q.answer}</p>
+        </details>
+      ))}
     </div>
   </section>
   <section class="band split">
-    <h2>{t.featured}</h2>
+    <h2>{guideLocale === lang ? t.featured : t.resources}</h2>
     <div>
-      {(guideLocale === lang
-        ? featured
-        : providers.map((p) => [
-            guideSlugs[p],
-            p === "custom" ? t.apiGuides.custom : brands[p],
-          ])
-      ).map(([slug, label]) => (
+      {(guideLocale === lang ? featured : []).map(([slug, label]) => (
         <a
           class="related line"
           href={path(lang, slug)}

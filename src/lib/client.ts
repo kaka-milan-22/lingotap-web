@@ -79,6 +79,9 @@ export function track(event: string, position?: string, provider?: string) {
   if (read("analytics") === "yes")
     analytics.gtag?.("event", event, {
       page_path: pagePath,
+      ...(document.body.dataset.landing
+        ? { landing_slug: document.body.dataset.landing }
+        : {}),
       language: document.documentElement.lang,
       ...(provider ? { provider } : {}),
       ...(document.body.dataset.article && !provider

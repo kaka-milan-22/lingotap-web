@@ -28,8 +28,8 @@ for (const lang of langs) {
     const copiedLabel = await page.locator("body").getAttribute("data-copied");
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
-      for (const dark of [false, true]) {
-        if (dark) await page.locator(".theme").tap();
+      for (const dark of [true, false]) {
+        if (!dark) await page.locator(".theme").tap();
         const shape = await page.evaluate(() => {
           const rect = (selector: string) =>
             document.querySelector(selector)!.getBoundingClientRect();
@@ -57,7 +57,7 @@ for (const lang of langs) {
         expect(shape.bar).toBeLessThanOrEqual(64);
         expect(shape.cta).toBeLessThanOrEqual(48);
         expect(shape.demoTop).toBeLessThan(height * 0.72);
-        if (dark) await page.locator(".theme").tap();
+        if (!dark) await page.locator(".theme").tap();
       }
     }
     await page.setViewportSize({ width: 393, height: 852 });
@@ -117,8 +117,8 @@ test("phone visual samples", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  for (const theme of ["light", "dark"]) {
-    if (theme === "dark") await page.locator(".theme").tap();
+  for (const theme of ["dark", "light"]) {
+    if (theme === "light") await page.locator(".theme").tap();
     await page.screenshot({
       path: `reports/mobile-feedback/${browserName}-${theme}.png`,
       animations: "disabled",

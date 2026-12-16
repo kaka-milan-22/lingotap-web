@@ -384,6 +384,10 @@ try {
     for (const e of $("a[href]").toArray()) {
       const u = new URL($(e).attr("href"), self);
       if (u.origin !== origin) continue;
+      if (u.pathname.startsWith("/media/") && u.pathname.endsWith(".webp")) {
+        assets.add(u.pathname);
+        continue;
+      }
       const dest = pages.get(u.pathname);
       if (
         !dest ||

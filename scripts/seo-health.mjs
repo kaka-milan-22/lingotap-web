@@ -30,6 +30,7 @@ let json = process.argv.includes("--json"),
 const pages = new Map(),
   links = [],
   images = new Set(),
+  screenshots = new Set(),
   seen = new Set();
 async function pool(items, action) {
   const pending = Array.from(items).values();
@@ -211,6 +212,13 @@ async function inspect(url) {
           ![...dest.searchParams.keys()].some((k) => k.startsWith("utm_")),
           path + " internal UTM",
         );
+        if (
+          dest.pathname.startsWith("/media/") &&
+          dest.pathname.endsWith(".webp")
+        ) {
+          screenshots.add(dest.pathname);
+          continue;
+        }
         links.push({
           from: path,
           to: dest.origin + dest.pathname,
@@ -316,6 +324,14 @@ async function run() {
       from + " broken internal link " + to + (id ? "#" + id : ""),
     );
   }
+  await pool(screenshots, async (path) => {
+    const { response, body } = await get(path);
+    check(
+      response.headers.get("content-type")?.startsWith("image/webp") &&
+        imageSize(body).width > 0,
+      path + " screenshot",
+    );
+  });
   await pool(images, async (url) => {
     const path = new URL(url).pathname,
       { response, body } = await get(path);

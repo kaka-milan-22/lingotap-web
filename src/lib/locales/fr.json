@@ -1,7 +1,7 @@
 {
-  "first": "Apprenez l’anglais",
-  "second": "au fil du Web.",
-  "intro": "Dans Chrome, sélectionnez une phrase, écoutez l’original et gardez le mot avec l’exemple qui en éclaire le sens.",
+  "first": "Traduisez avec l’IA.",
+  "second": "Apprenez en lisant.",
+  "intro": "Avec LingoTap pour Chrome, traduisez un passage en contexte, écoutez la phrase en anglais et enregistrez les mots avec des exemples tirés de vos lectures.",
   "features": "Fonctionnalités",
   "how": "Mode d’emploi",
   "faq": "Questions fréquentes",
@@ -81,8 +81,8 @@
   "projects": "Projets open source",
   "tools": "Des utilitaires pour le quotidien des développeurs.",
   "anb": "Un coffre de secrets et un KMS auto-hébergé pour agents IA.",
-  "homeTitle": "LingoTap | Apprendre l’anglais en lisant sur Chrome",
-  "homeDescription": "Lisez des sites en anglais avec cette extension Chrome open source. Traduisez une phrase en contexte, écoutez-la et gardez les mots avec leurs exemples.",
+  "homeTitle": "LingoTap | Traduction IA et apprentissage des langues sur Chrome",
+  "homeDescription": "Avec LingoTap pour Chrome, traduisez un passage en contexte, écoutez la phrase en anglais et enregistrez les mots avec des exemples tirés de vos lectures.",
   "featured": "Guides de lecture à découvrir",
   "contextAlt": "Traduction du passage et sens des mots dans la phrase",
   "vocabularyAlt": "Vocabulaire enregistré avec des exemples tirés du texte",
@@ -184,5 +184,65 @@
   "builtBy": "Développé par",
   "breadcrumb": "Fil d’Ariane",
   "published": "Publié le",
-  "copyUrl": "Copier le lien"
+  "copyUrl": "Copier le lien",
+  "landings": {
+    "learn-english": {
+      "heading": "Apprendre l’anglais en naviguant sur le Web",
+      "description": "Travaillez la lecture et l’écoute avec un article en anglais. Écoutez un passage dans Chrome puis vérifiez votre compréhension en lisant la suite.",
+      "lesson": "Dans ce compte rendu, « put off » indique que le vote a été reporté. Lisez la suite pour trouver la nouvelle date.",
+      "steps": [
+        "Lisez le titre et imaginez ce qui a pu se passer.",
+        "Sélectionnez la phrase clé, traduisez-la et écoutez l’original.",
+        "Sans regarder le texte, expliquez le retard en anglais. Vérifiez dans le paragraphe suivant."
+      ],
+      "question": "Faut-il traduire chaque phrase ?",
+      "answer": "Commencez par celle qui vous fait perdre le fil. Essayez de lire les deux suivantes sans aide."
+    },
+    "ai-translator": {
+      "heading": "Traducteur IA pour Chrome",
+      "description": "Levez les ambiguïtés en lisant un article avec un traducteur IA. Comparez la traduction d’une phrase aux indices présents dans le texte d’origine.",
+      "lesson": "« Bank » peut désigner une banque, mais la rivière et les bottes évoquent une berge. La traduction restitue-t-elle cette scène ?",
+      "steps": [
+        "Choisissez un modèle de texte et la langue cible dans les paramètres.",
+        "Traduisez la phrase en gardant les indices autour de « bank ».",
+        "Vérifiez si le sens proposé correspond à la scène. Si un pronom est ambigu, incluez la phrase précédente."
+      ],
+      "question": "Peut-on se fier à la première interprétation ?",
+      "answer": "Le modèle peut manquer un indice. Élargissez la sélection et vérifiez les termes importants dans le texte d’origine."
+    },
+    "translate-selected-text": {
+      "heading": "Traduire le texte sélectionné dans Chrome",
+      "description": "Sélectionnez un passage sur une page web pour le traduire sur place. Changez la langue pour une seule traduction ou utilisez le menu du clic droit.",
+      "lesson": "Dans un avis de livraison, « by » seul ne donne pas la date limite. Incluez « by Friday » pour savoir quand le colis doit arriver.",
+      "steps": [
+        "Faites glisser le pointeur sur la phrase qui annonce la livraison.",
+        "Vérifiez la langue affichée près de Traduire. La flèche permet de la changer pour cette fois.",
+        "Cliquez sur Traduire et comparez la date affichée avec celle du texte."
+      ],
+      "question": "Pourquoi le bouton de traduction ne s’affiche-t-il pas ?",
+      "answer": "Essayez du texte sélectionnable sur un site ordinaire. Rechargez les onglets ouverts avant l’installation. Les lettres d’une image ne peuvent pas être sélectionnées ainsi."
+    },
+    "vocabulary-builder": {
+      "heading": "Créer un carnet de vocabulaire anglais dans Chrome",
+      "description": "Créez votre carnet de vocabulaire au fil des articles. Gardez le sens et la phrase d’origine pour comparer les emplois d’un mot lors de vos révisions.",
+      "lesson": "On emploie « run » pour un train qui circule et pour un magasin qui organise une promotion. Cherchez un autre verbe pour chaque emploi.",
+      "steps": [
+        "Traduisez une phrase contenant un mot à retenir.",
+        "Cliquez sur le signe plus à côté du mot pour conserver la phrase.",
+        "Ouvrez Vocabulaire plus tard. Retrouvez le sens à partir de l’exemple avant de vérifier."
+      ],
+      "question": "Que se passe-t-il si j’enregistre deux fois le même mot ?",
+      "answer": "Les exemples sont regroupés par mot. Choisissez un autre emploi pour mieux mémoriser la différence."
+    },
+    "byok-translator": {
+      "heading": "Traducteur Chrome avec votre propre clé API (BYOK)",
+      "description": "Reliez LingoTap à OpenAI, Claude ou un serveur local compatible. Testez le modèle de texte sur un exemple avant de traduire un article dans Chrome.",
+      "lesson": "Commencez par une phrase publique. Ici, « locally » indique où tourne le serveur. Votre sélection est envoyée au service configuré.",
+      "steps": [
+        "Dans les paramètres, choisissez le fournisseur ou saisissez l’URL de base du service compatible.",
+        "Si nécessaire, ajoutez la clé. Autorisez l’accès au serveur et chargez un modèle de texte ou saisissez son identifiant.",
+        "Testez la traduction. En cas de succès, enregistrez les réglages, rechargez l’article et traduisez l’exemple."
+      ]
+    }
+  }
 }

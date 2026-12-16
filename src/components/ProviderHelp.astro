@@ -1,0 +1,60 @@
+---
+import ProviderLink from "./ProviderLink.astro";
+import { providers, brands } from "../lib/providers";
+import type { Lang } from "../lib/site";
+import { copy } from "../lib/copy";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props,
+  t = copy(lang),
+  questions = t.apiGuides.faq;
+---
+
+<section class="band provider-start" id="providers">
+  <h2>{t.apiGuides.gettingStarted}</h2>
+  <div class="provider-cards">
+    {providers.map((provider) => (
+      <ProviderLink {lang} {provider} placement="getting_started">
+        <strong>
+          {provider === "custom" ? t.apiGuides.custom : brands[provider]}
+        </strong>
+        <span>
+          {
+            t.apiGuides[
+              provider === "custom"
+                ? "customCard"
+                : provider === "openai"
+                  ? "openaiCard"
+                  : "claudeCard"
+            ]
+          }
+        </span>
+      </ProviderLink>
+    ))}
+  </div>
+</section>
+<section class="band split" id="faq">
+  <h2>{t.faq}</h2>
+  <div class="faqs">
+    {questions.map((q) => {
+      const n = t.apiGuides.faq.indexOf(q);
+      const provider = n === 1 ? "openai" : n === 2 ? "claude" : undefined;
+      return (
+        <details data-api-faq={n >= 0 || undefined} data-provider={provider}>
+          <summary>
+            {q.question}
+            <span>+</span>
+          </summary>
+          <p>{q.answer}</p>
+          {provider && (
+            <div class="provider-actions">
+              <ProviderLink {lang} {provider} official placement="faq" />
+              <ProviderLink {lang} {provider} placement="faq" />
+            </div>
+          )}
+        </details>
+      );
+    })}
+  </div>
+</section>

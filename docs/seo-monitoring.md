@@ -62,3 +62,18 @@ base-url 指向被访问的 HTTP 服务，Canonical、hreflang 与 sitemap loc �
 | Technical SEO Health | 公开 HTTP 检查 JSON | checkedAt，UTC |
 
 报告区分缺失、零、上次成功值和新数据。鉴权失败显示具体数据源不可用，不用公开 Sitemap 数量代替收录量。
+
+## Product-led SEO 发布后复盘
+
+发布日为 2026-12-16，排除当天。基线为 2026-11-16 至 2026-12-15，观察期为 2026-12-17 至 2027-01-15。日期按各平台的报表日核算，记录最后可用日。原始后台数据与基线明细保留在本地，不推送至公开仓库。
+
+| 复盘日期（UTC+8） | 核查内容 |
+| --- | --- |
+| 2026-12-23 | 复核 Sitemap 发现量、Page indexing 更新时间和五个英文产品页的 URL Inspection。其余本地化页面自然抓取。 |
+| 2026-12-30 | 比较 API Key、非 Key 和产品查询的曝光量、可见查询占比及命中 URL，单列未披露的曝光。 |
+| 2027-01-06 | 分语言和页面组比较自然曝光、点击、CTR 和平均排名。 |
+| 2027-01-15 | 比较完整 30 天增长、Organic Search 跳转率和商店安装及用户变化，待滞后数据补齐再定稿。 |
+
+GA4 的 Landing slug 与 CTA location 为 Event scope 自定义维度，参数为 `landing_slug` 和 `cta_location`。页面按 Page path 分组，站点语言优先从路径前缀核对，避免把设备语言当作站点语言。复盘排除测试来源 lingotap_qa / test、测试标记 seo_postrelease_20261216 和发布日数据。
+
+商店跳转率取发生过 chrome_store_click 的去重会话除以同口径总会话，不能直接用事件次数代替会话数。安装与周用户数据采用 Developer Dashboard 单独统计，缺失日期填 N/A。后台收录、访问及转化指标不要提交到公开仓库。

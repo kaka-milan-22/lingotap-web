@@ -17,8 +17,8 @@ for (const [width, height] of sizes)
     await page.setViewportSize({ width, height });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
-    for (const theme of ["light", "dark"]) {
-      if (theme === "dark") await page.locator(".theme").click();
+    for (const theme of ["dark", "light"]) {
+      if (theme === "light") await page.locator(".theme").click();
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -32,7 +32,7 @@ for (const [width, height] of sizes)
       });
     }
     await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 test("reading demo, sound, save, navigation and FAQ under CSP", async ({
   page,
@@ -95,7 +95,7 @@ test("static content without JavaScript, store attribution, custom 404", async (
 }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("http://127.0.0.1:4389/");
-  await expect(page.locator(".faqs details")).toHaveCount(17);
+  await expect(page.locator(".faqs details")).toHaveCount(7);
   for (const c of await page.locator("[data-event=chrome_store_click]").all()) {
     const u = new URL((await c.getAttribute("href"))!);
     expect(u.searchParams.get("utm_content")).toBe(

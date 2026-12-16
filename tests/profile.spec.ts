@@ -17,7 +17,7 @@ for (const lang of ["en", "zh-cn", "zh-tw", "ja", "ko", "es", "fr", "it"]) {
     await page.goto((lang === "en" ? "" : "/" + lang) + "/about/");
     for (const [width, height] of sizes) {
       await page.setViewportSize({ width, height });
-      for (const dark of [false, true]) {
+      for (const dark of [true, false]) {
         await expect(page.locator("body")).toHaveCSS(
           "background-color",
           dark ? "rgb(22, 24, 28)" : "rgb(250, 251, 252)",

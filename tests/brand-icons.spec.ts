@@ -16,7 +16,7 @@ test("brand artwork follows native and forced dark rendering", async ({
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height });
-    for (const dark of [false, true]) {
+    for (const dark of [true, false]) {
       await page.mouse.move(0, 0);
       const color = dark ? "rgb(228, 228, 231)" : "rgb(24, 24, 27)";
       for (const svg of await page.locator(".brand-glyph").all())
@@ -38,6 +38,6 @@ test("brand artwork follows native and forced dark rendering", async ({
   await page.screenshot({ path: info.outputPath("chromium-auto-dark.png") });
   await expect(icon).toBeVisible();
   await page.locator(".theme").click();
-  await expect(icon).toHaveCSS("fill", "rgb(228, 228, 231)");
+  await expect(icon).toHaveCSS("fill", "rgb(24, 24, 27)");
   await cdp.detach();
 });

@@ -1,0 +1,270 @@
+---
+import Layout from "./Layout.astro";
+import ProviderHelp from "./ProviderHelp.astro";
+import Install from "./Install.astro";
+import CopyLink from "./CopyLink.astro";
+import { copy } from "../lib/copy";
+import {
+  install,
+  origin,
+  path,
+  type Lang,
+  type LandingSlug,
+} from "../lib/site";
+interface Props {
+  lang: Lang;
+  slug: LandingSlug;
+}
+const { lang, slug } = Astro.props;
+const t = copy(lang),
+  page = t.landings[slug];
+const lessons: Record<LandingSlug, [string, string, string, LandingSlug]> = {
+  "learn-english": [
+    "The committee ",
+    "put off",
+    " the vote until Friday because two members were absent.",
+    "translate-selected-text",
+  ],
+  "ai-translator": [
+    "She left her boots on the ",
+    "bank",
+    " of the river.",
+    "vocabulary-builder",
+  ],
+  "translate-selected-text": [
+    "Your parcel should arrive ",
+    "by Friday",
+    ".",
+    "ai-translator",
+  ],
+  "vocabulary-builder": [
+    "The trains ",
+    "run",
+    " every hour. The shops run a sale every spring.",
+    "learn-english",
+  ],
+  "byok-translator": [
+    "The server is running ",
+    "locally",
+    ".",
+    "ai-translator",
+  ],
+};
+const [before, focus, after, next] = lessons[slug];
+const byok = slug === "byok-translator",
+  vocab = slug === "vocabulary-builder";
+const media = byok && lang !== "zh-CN" ? "en" : lang.replace("-", "_");
+const base =
+  "/media/" +
+  media +
+  "-" +
+  (byok ? "provider-settings" : vocab ? "04-vocabulary" : "02-context");
+const image = base + (byok ? "-800" : "") + ".webp";
+const url = path(lang, slug);
+const questions =
+  "question" in page
+    ? [
+        { question: page.question, answer: page.answer },
+        vocab
+          ? { question: t.qbackup, answer: t.backup }
+          : slug === "ai-translator"
+            ? { question: t.qhistory, answer: t.history }
+            : slug === "learn-english"
+              ? { question: t.qfree, answer: t.free }
+              : { question: t.qlanguages, answer: t.languages },
+      ]
+    : t.apiGuides.faq;
+const graph = [
+  {
+    "@type": "FAQPage",
+    inLanguage: lang,
+    mainEntity: questions.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  },
+];
+const crumbs = [
+  { label: t.home, url: path(lang) },
+  { label: page.heading, url },
+];
+---
+
+<Layout
+  {lang}
+  {slug}
+  title={page.heading + " | LingoTap"}
+  description={page.description}
+  {crumbs}
+  {graph}
+>
+  <section class="spread lead">
+    <div>
+      <h1>{page.heading}</h1>
+      <p>{page.description}</p>
+      <Install {lang} position={slug} />
+      <div class="mobile-store">
+        <a class="line" href={path(lang) + "#demo"}>
+          {t.tryDemo}
+        </a>
+        <CopyLink {lang} placement="hero" url={origin + url} />
+        <a
+          class="line"
+          href={install(slug)}
+          data-event="chrome_store_click"
+          data-position={slug}
+          rel="noopener noreferrer"
+        >
+          Chrome Web Store
+        </a>
+      </div>
+    </div>
+    <figure>
+      <a href={image}>
+        <img
+          src={image}
+          srcset={base + "-400.webp 400w, " + image + " 800w"}
+          sizes="(min-width:680px) 49vw, 94vw"
+          width="800"
+          height="500"
+          alt={
+            byok
+              ? t.apiGuides.gettingStarted
+              : vocab
+                ? t.vocabularyAlt
+                : t.contextAlt
+          }
+        />
+      </a>
+      {byok && media === "en" && lang !== "en" && (
+        <figcaption lang="en">LingoTap Settings · English</figcaption>
+      )}
+    </figure>
+  </section>
+  <section class="band split practice">
+    <div>
+      <blockquote lang="en">
+        {before}
+        <mark>{focus}</mark>
+        {after}
+      </blockquote>
+      <p>{page.lesson}</p>
+      <p>
+        {byok
+          ? t.keys
+          : vocab
+            ? t.collect
+            : slug === "learn-english"
+              ? t.speech
+              : slug === "ai-translator"
+                ? t.context
+                : t.setup}
+      </p>
+    </div>
+    <div>
+      <h2>{t.how}</h2>
+      <ol>
+        {page.steps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+      {!byok && (
+        <a class="line" href={path(lang, "byok-translator")}>
+          {t.landings["byok-translator"].heading}
+        </a>
+      )}
+    </div>
+  </section>
+  {byok ? (
+    <ProviderHelp {lang} />
+  ) : (
+    <section class="band split">
+      <h2>{t.faq}</h2>
+      <div class="faqs">
+        {questions.map((q) => (
+          <details>
+            <summary>
+              {q.question}
+              <span>+</span>
+            </summary>
+            <p>{q.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+  <section class="band split">
+    <h2>{t.features}</h2>
+    <div>
+      <a class="line" href={path(lang, next)}>
+        {t.landings[next].heading}
+      </a>
+      <p>{t.landings[next].description}</p>
+      <a class="line" href={path(lang, "guides")}>
+        {t.guides}
+      </a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .lead {
+    margin-block: clamp(30px, 5vw, 76px);
+  }
+  h1 {
+    font-size: clamp(35px, 4.4vw, 64px);
+    line-height: 1.09;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    font-weight: 700;
+  }
+  .lead p {
+    font-size: clamp(17px, 1.5vw, 21px);
+    margin-block: 22px;
+  }
+  figcaption {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  blockquote {
+    font:
+      italic 500 clamp(26px, 2.7vw, 40px)/1.3 Playfair,
+      Georgia,
+      serif;
+  }
+  mark {
+    background: var(--highlight);
+    color: var(--highlight-text);
+    padding-inline: 0.08em;
+  }
+  .practice h2 {
+    font-size: clamp(28px, 3vw, 42px);
+  }
+  ol {
+    list-style: decimal;
+    padding-left: 1.5em;
+    margin-block: 18px;
+  }
+  li {
+    padding: 8px 0 8px 6px;
+  }
+  li::marker {
+    color: var(--primary);
+    font-weight: 650;
+  }
+  .mobile-store {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .mobile-store a {
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (min-width: 980px) {
+    :global(html:not([data-mobile])) .mobile-store {
+      display: none;
+    }
+  }
+</style>
