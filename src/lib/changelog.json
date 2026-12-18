@@ -1,0 +1,22 @@
+[
+  {
+    "version": "1.1.2",
+    "date": "2026-12-18",
+    "notes": "Move your most-used languages to the top of the list in Settings. Drag the top bar to move the translation popup, or double-click it to reset the position. Playback controls are easier to see in both the light and dark themes."
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-12-16",
+    "notes": "New in 1.1.0 — On-device translation, local keywords, speech controls, eight more BYOK providers and a Thai interface. Upgrades keep your provider and vocabulary."
+  },
+  {
+    "version": "1.0.8",
+    "date": "2026-12-13",
+    "notes": "The default target language takes effect immediately and stays in sync when you save settings. The Translate button shows the language your selection will be translated into. When two copies of LingoTap run in the same frame, only one set of translation controls appears. The GitHub release package includes eight interface languages."
+  },
+  {
+    "version": "1.0.7",
+    "date": "2026-12-12",
+    "notes": "The code branch adds eight-language support after the v1.0.7 tag. The tagged release improves popup copying, credential isolation and provider permission checks."
+  }
+]

@@ -11,6 +11,7 @@ import Home from "../components/Home.astro";
 import DeveloperPath from "../components/DeveloperPath.astro";
 import Install from "../components/Install.astro";
 import { copy } from "../lib/copy";
+import releases from "../lib/changelog.json";
 import {
   guideHub,
   shareImage,
@@ -112,7 +113,7 @@ const description =
         ? t.local
         : slug === "contact"
           ? t.contactIntro
-          : t.release110);
+          : `${t.changes} · LingoTap v${releases[0].version}. ${releases[0].notes}`);
 const crumbs = [
   { label: t.home, url: path(lang) },
   ...(entry || hub ? [{ label: t.guides, url: path(lang, "guides") }] : []),
@@ -260,8 +261,8 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
     ) : about ? (
       <DeveloperProfile lang={lang} />
     ) : (
-      <article class="prose">
-        <h1>{label}</h1>
+      <article class="prose" lang={changes ? "en" : undefined}>
+        <h1>{changes ? copy("en").changes : label}</h1>
         {entry && Content && (
           <>
             <p
@@ -546,25 +547,21 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
         )}
         {changes && (
           <>
-            {[
-              { version: "1.1.0", date: "2026-12-16", notes: t.release110 },
-              { version: "1.0.8", date: "2026-12-13", notes: t.release108 },
-              { version: "1.0.7", date: "2026-12-12", notes: t.release107 },
-            ].map(({ version, date, notes }) => (
+            {releases.map(({ version, date, notes }) => (
               <section>
                 <h2>v{version}</h2>
                 <p class="dateline">
                   <time datetime={date}>{date}</time>
                 </p>
                 <p>{notes}</p>
-                {version !== "1.1.0" && <div class="sharing">
+                <div class="sharing">
                   <a
                     rel="noopener noreferrer"
                     href={repo + "/releases/tag/v" + version}
                   >
                     GitHub Release · v{version}
                   </a>
-                </div>}
+                </div>
               </section>
             ))}
             <div class="sharing">
@@ -572,7 +569,7 @@ const urlFor = (id: string) => path(lang, "guides/" + id.split("/")[1]);
                 rel="noopener noreferrer"
                 href={repo + "/blob/code/CHANGELOG.md"}
               >
-                {t.changes} · code
+                Full changelog on GitHub
               </a>
             </div>
           </>

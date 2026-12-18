@@ -45,8 +45,6 @@
   "history": "LingoTap does not log browsing history. Local translation and keyword discovery run on your device. In BYOK mode, your provider receives the selection. Vocabulary requests can include the source and meaning. LingoTap omits the page URL and title. Chrome may download language models from Google. Local translation failures never trigger a cloud request. Loading models and testing a connection contact the selected provider. The test sends a fixed sample.",
   "languages": "Choose English, Simplified Chinese, Thai, Japanese, Korean, Spanish, Italian or French for the interface. Translation targets are independent.",
   "speech": "Listen to the original or a word with an installed local voice. In cloud mode, optional OpenAI speech sends the text to OpenAI.",
-  "release108": "The default target language takes effect immediately and stays in sync when you save settings. The Translate button shows the language your selection will be translated into. When two copies of LingoTap run in the same frame, only one set of translation controls appears. The GitHub release package includes eight interface languages.",
-  "release107": "The code branch adds eight-language support after the v1.0.7 tag. The tagged release improves popup copying, credential isolation and provider permission checks.",
   "qwhat": "What is LingoTap?",
   "qfree": "Is LingoTap free?",
   "qsetup": "How do I install LingoTap?",
@@ -246,7 +244,6 @@
       "answer": "Local translation is free. Cloud AI (BYOK) uses your own API key and may incur charges."
     }
   },
-  "release110": "New in 1.1.0 — On-device translation, local keywords, speech controls, eight more BYOK providers and a Thai interface. Upgrades keep your provider and vocabulary.",
   "geminiNotice": "Use Google AI Studio to create your own key. Select Google Gemini, enter the key and test a text model. Check eligibility (18+, professional or business use) and regional billing rules. Unpaid inputs and outputs may be reviewed by people and used to improve products. Avoid sensitive data.",
   "legacy": "Earlier versions may require an API key.",
   "compat": "Local translation requires desktop Chrome 138+ and a supported device and language pair. After the initial download you can translate offline while the models are available. To hear words, sentences or paragraphs for free, install a local voice for the source language.",

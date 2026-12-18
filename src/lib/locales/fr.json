@@ -45,8 +45,6 @@
   "history": "L’historique de navigation n’est pas enregistré. La traduction locale et le repérage des mots se font sur l’appareil. En mode BYOK, le fournisseur reçoit la sélection et peut recevoir le texte source et le sens pour le vocabulaire. L’URL et le titre ne sont pas joints. Chrome peut télécharger des modèles linguistiques auprès de Google. Un échec de traduction locale ne déclenche aucun envoi automatique vers le cloud. Le chargement des modèles et le test de connexion contactent le fournisseur choisi. Le test envoie une phrase prédéfinie.",
   "languages": "L’interface est disponible en français, anglais, chinois simplifié, thaï, japonais, coréen, espagnol et italien. La langue cible se règle séparément.",
   "speech": "Une voix locale installée lit le texte original ou un mot. En mode cloud, si vous activez la voix OpenAI, le texte à lire est transmis à OpenAI.",
-  "release108": "La langue cible par défaut s’applique immédiatement et se met à jour à l’enregistrement des réglages. Le bouton Traduire indique la langue dans laquelle le texte sélectionné sera traduit. Si deux copies de LingoTap s’exécutent dans le même cadre, les commandes de traduction ne s’affichent qu’une fois. Le paquet publié sur GitHub propose huit langues d’interface.",
-  "release107": "La branche code a intégré huit langues après le tag v1.0.7. Celui-ci améliore la copie, l’isolation des clés et la vérification des autorisations.",
   "qwhat": "Qu’est-ce que LingoTap ?",
   "qfree": "Est-ce gratuit ?",
   "qsetup": "Comment installer l’extension ?",
@@ -246,7 +244,6 @@
       "answer": "La traduction locale est gratuite. Cloud AI (BYOK) utilise votre propre clé API et peut entraîner des frais."
     }
   },
-  "release110": "La version 1.1.0 ajoute la traduction et les mots clés sur l’appareil, des commandes vocales, huit fournisseurs BYOK et une interface en thaï. La mise à jour conserve votre fournisseur et votre vocabulaire.",
   "geminiNotice": "Créez votre clé dans Google AI Studio. Choisissez Google Gemini, saisissez la clé et testez un modèle de texte. Vérifiez les conditions d’âge (18 ans), d’usage professionnel et de facturation dans votre région. Les entrées et réponses des services gratuits peuvent être examinées par des personnes et servir à améliorer les produits. Évitez les données sensibles.",
   "legacy": "Les versions précédentes peuvent nécessiter une clé API.",
   "compat": "La traduction locale exige Chrome 138 ou ultérieur sur ordinateur, un appareil et une paire de langues compatibles. Après le premier téléchargement, vous pouvez traduire hors connexion tant que les modèles restent disponibles. Installez une voix locale dans la langue source pour écouter gratuitement mots, phrases et paragraphes.",

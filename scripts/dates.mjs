@@ -1,5 +1,6 @@
 // Editorial dates for non-article routes; update when their visible content changes.
 import { readFileSync } from "node:fs";
+import releases from "../src/lib/changelog.json" with { type: "json" };
 export const dates = {
   home: "2026-12-16",
   "learn-english": "2026-12-16",
@@ -9,7 +10,7 @@ export const dates = {
   "byok-translator": "2026-12-16",
   contact: "2026-12-12",
   privacy: "2026-12-16",
-  changelog: "2026-12-16",
+  changelog: releases[0].date,
   about: "2026-12-12",
   guides: "2026-12-16",
 };
@@ -20,6 +21,7 @@ export function modified(url) {
   )
     ? parts.shift()
     : "en";
+  if (parts[0] === "changelog") return dates.changelog;
   if (prefix === "th" && (parts.length < 2 || parts[1] === "developer-english"))
     return "2026-12-16";
   if (parts[1] === "developer-english") return dates.guides;

@@ -45,8 +45,6 @@
   "history": "No guardamos el historial. La traducción local y la detección de palabras clave se ejecutan en tu dispositivo. Con BYOK, el proveedor recibe la selección y puede recibir el original y la definición al consultar palabras. No adjuntamos la URL ni el título. Chrome puede descargar modelos de idiomas de Google. Si falla la traducción local, no se envía ninguna solicitud automática a la nube. Cargar modelos y probar la conexión requiere contactar con el proveedor elegido. La prueba envía una frase fija.",
   "languages": "La interfaz está disponible en español, inglés, chino simplificado, tailandés, japonés, coreano, italiano y francés. El idioma de destino se elige por separado.",
   "speech": "Una voz instalada lee el original o una palabra. Si activas la voz de OpenAI en la nube, el texto se envía a OpenAI.",
-  "release108": "El idioma de destino predeterminado se aplica de inmediato y se actualiza al guardar los ajustes. El botón Traducir muestra el idioma al que se traducirá el texto seleccionado. Si dos copias de LingoTap se ejecutan en el mismo marco, los controles de traducción aparecen una sola vez. El paquete de GitHub incluye ocho idiomas de interfaz.",
-  "release107": "La rama code incorporó ocho idiomas después de la etiqueta v1.0.7. Esa versión mejoró la copia, el aislamiento de credenciales y el control de permisos.",
   "qwhat": "¿Qué es LingoTap?",
   "qfree": "¿Es gratis?",
   "qsetup": "¿Cómo se instala?",
@@ -246,7 +244,6 @@
       "answer": "La traducción local es gratuita. Cloud AI (BYOK) usa tu propia clave de API y puede generar cargos."
     }
   },
-  "release110": "La versión 1.1.0 añade traducción y palabras clave en el dispositivo, controles de voz, ocho proveedores BYOK y una interfaz en tailandés. Conserva tu proveedor y vocabulario al actualizar.",
   "geminiNotice": "Crea tu clave en Google AI Studio. Elige Google Gemini, introduce la clave y prueba un modelo de texto. Consulta los requisitos de edad (18 años), uso profesional o empresarial y pago regional. En servicios gratuitos se pueden revisar las entradas y respuestas manualmente y usarlas para mejorar productos. Evita datos sensibles.",
   "legacy": "Las versiones anteriores pueden requerir una clave API.",
   "compat": "La traducción local requiere Chrome 138 o posterior para ordenador, un dispositivo y un par de idiomas compatibles. Tras la descarga inicial puedes traducir sin conexión mientras los modelos estén disponibles. Instala una voz local del idioma original para escuchar palabras, frases y párrafos gratis.",
